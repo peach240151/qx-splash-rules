@@ -8,12 +8,12 @@
 # UPDATED: 2026-12-06 (auto-sync)
 # POLICY: REJECT
 # HOST : 45
-# HOST-SUFFIX : 418
+# HOST-SUFFIX : 420
 # HOST-KEYWORD : 20
 # IP-CIDR : 0
 # IP6-CIDR : 0
 # USER-AGENT : 0
-# TOTAL: 483
+# TOTAL: 485
 # DESC: 纯净开屏版：开屏广告 SDK + 墨鱼补充 + HTTPDNS 域名 + 运营商广告。仅需分流规则，无需 MITM。
 
 # ---------- HOST ----------
@@ -162,6 +162,7 @@ HOST-SUFFIX,atanx2.alicdn.com,REJECT
 HOST-SUFFIX,bdadsp.com,REJECT
 HOST-SUFFIX,bds.snssdk.com,REJECT
 HOST-SUFFIX,beacon.qq.com,REJECT
+HOST-SUFFIX,bhfczdyxxggdt.space,REJECT
 HOST-SUFFIX,bhs.canadashrooms.com,REJECT
 HOST-SUFFIX,btrace.qq.com,REJECT
 HOST-SUFFIX,bugdt-ica.rocks,REJECT
@@ -271,6 +272,7 @@ HOST-SUFFIX,kde.qq.com,REJECT
 HOST-SUFFIX,kuaishouzt.com,REJECT
 HOST-SUFFIX,leiki-doubleclick-proxy.appspot.com,REJECT
 HOST-SUFFIX,lf-static.tiktokpangle-cdn-us.com,REJECT
+HOST-SUFFIX,liveandhadapickup.org,REJECT
 HOST-SUFFIX,load.sst.lasadapippen.com,REJECT
 HOST-SUFFIX,log-hl.snssdk.com,REJECT
 HOST-SUFFIX,log-sdk.gifshow.com,REJECT
