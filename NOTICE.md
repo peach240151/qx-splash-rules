@@ -13,14 +13,10 @@
    - 原项目 README 声明「本库内容禁止公众号、自媒体进行任何形式的转载或发布」。
    - 本仓库仅作**个人使用**的规则合并引用，未用于公众号/自媒体发布；如需再分发请取得作者许可并注明出处。
 
-3. **DivineEngine（神机规则）**
-   - 原仓库已下架，采用第三方镜像 HengLiu2282/DivineEngine 的 `Quantumult/*/Guard/Advertising` 系列。
-   - 镜像来源未经原作者背书，使用需自行评估可信度。
-
-4. **ConnersHua/RuleGo**（分流版额外使用）
+3. **ConnersHua/RuleGo**（分流版额外使用）
    - 采用 Surge/Ruleset 下的 Direct+/Direct/Proxy/Proxy+ 列表。
 
-5. **KOP-XIAO/QuantumultX**（resource-parser.js）
+4. **KOP-XIAO/QuantumultX**（resource-parser.js）
    - 已固定到 commit `cce2996b0064361829b16c2866b5cfc98a1b13b9`。
 
 ## 远程可执行脚本
@@ -48,7 +44,7 @@
 
 ## 已停用脚本（永不触发的规则）
 
-以下 8 条 `script-*` 规则及其脚本已从构建产物中移除。原因是**它们本来就一条都不会触发**，
+以下 9 条 `script-*` 规则及其脚本已从构建产物中移除。原因是**它们本来就一条都不会触发**，
 删除前后实际拦截行为完全一致，只是去掉了死代码：
 
 | 脚本 | 原因 |
@@ -58,6 +54,7 @@
 | `12306.js` | 主机 `ad.12306.cn` 已被分流 `REJECT`，连接在 TLS 握手前就断了 |
 | `555Ad.js` / `amdc.js` | 上游模式 `[a-zA-Z0-9_-]+(\.[...]){1,4}` 是泛主机通配，没有具体 hostname 可 MITM |
 | `ahfs.js` / `fly.js` / `hanglvzongheng.js` | 上游模式 `.*(xbwpys\|ahhhhfs)\.com`、`.*flyert.*`、`.*umetrip\.com\.cn` 同为通配主机 |
+| `123pan.js` | 与开屏无关（123 云盘分享页解析），纯净开屏版不再包含 |
 
 如需恢复其中某条，向 `scripts/build.py` 的 `DEAD_SCRIPTS` 移除对应文件名，
 并确保该规则的主机能出现在 MITM 清单里，否则规则依旧不会生效。
