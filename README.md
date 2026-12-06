@@ -1,6 +1,6 @@
 # QX-Splash-AdBlock · 配置方法
 
-一份**大肥鱼**写的、面向 **Quantumult X** 的开屏广告拦截规则集（聚合 hwind / 墨鱼 / 神机 / 运营商广告 / 番茄小说）。
+一份**大肥鱼**写的、面向 **Quantumult X** 的**纯净开屏**广告拦截规则集（聚合 hwind / 墨鱼 / 运营商广告）。只处理开屏与启动页广告，不含联盟黑名单等非开屏内容，误杀更少。
 
 ## 一、Quantumult X
 
@@ -43,11 +43,9 @@
 
 ## 三、更新
 
-懒人配置直接订阅各家上游原始规则：hwind 的 Splash-Killer / BlockHttpDNS / AdBlock-Splash、墨鱼 StartUpAds、神机 Advertising、番茄 FanQieNovel，外加自建的运营商广告列表与 MITM 主机名列表。每条都写了 `update-interval=86400`，由 QX 每天自己拉上游最新版，导入后无需重新导入。
+懒人配置直接订阅各家上游原始规则：hwind 的 Splash-Killer / BlockHttpDNS / AdBlock-Splash、墨鱼 StartUpAds，外加自建的运营商广告列表与 MITM 主机名列表。每条都写了 `update-interval=86400`，由 QX 每天自己拉上游最新版，导入后无需重新导入。
 
-仓库里的快照（`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` 与 Shadowrocket 两件）由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成，供不想配多条订阅、或要用小火箭版的人使用。
-
-本仓库的合并快照（`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf`），由 GitHub Actions 每天 04:00（UTC+8）跟随上游重建，供「方式 B」手动订阅用；快照里引用的第三方 JS 已镜像到 `scripts/js/`，上游删库也不受影响（见 [NOTICE.md](NOTICE.md)）。懒人配置走上游链接时，脚本由上游实时提供。
+仓库里的快照（`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` 与 Shadowrocket 两件）由 GitHub Actions 每天 04:00（UTC+8）跟随上游重建，供「方式 B」手动订阅、或要用小火箭版的人使用；快照里引用的第三方 JS 已镜像到 `scripts/js/`，上游删库也不受影响（见 [NOTICE.md](NOTICE.md)）。懒人配置走上游链接时，脚本由上游实时提供。
 
 ---
 
@@ -55,10 +53,8 @@
 
 - [hwind2021/QuantumultX-AdBlock-CN](https://github.com/hwind2021/QuantumultX-AdBlock-CN)（Splash-Killer / BlockHttpDNS / AdBlock-Splash / MITM，每日更新）
 - [ddgksf2013/ddgksf2013](https://github.com/ddgksf2013/ddgksf2013) · [墨鱼去开屏 2.0 / StartUpAds.conf](https://ddgksf2013.top/rewrite/StartUpAds.conf)（已抓包 400 余应用去开屏）
-- 神机 DivineEngine（原仓库已下架，采用镜像 [HengLiu2282/DivineEngine](https://github.com/HengLiu2282/DivineEngine) 的 `Quantumult/*/Guard/Advertising` 系列）
 - [Orz-3/QuantumultX · Orz-3.conf](https://github.com/Orz-3/QuantumultX/blob/master/Orz-3.conf)（懒人配置结构参考）
 - [ConnersHua/RuleGo](https://github.com/ConnersHua/RuleGo)（国内外分流规则）
-- [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)（番茄小说去广告 FanQieNovel.snippet / qxrewrite）
 - 运营商广告/统计域名：从 [privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD) 的 anti-ad-domains.txt 筛出，另含常见 DNS 劫持域名 `wscdns.com/.net`
 - 上游：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD)
 
