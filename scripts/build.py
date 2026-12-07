@@ -2,7 +2,7 @@
 """
 Consolidated generator for the QX / Shadowrocket ad-block ruleset.
 
-Pulls every upstream subscription (hwind2021, 墨鱼)，纯净开屏版只保留开屏与启动页相关来源。
+Pulls every upstream subscription (hwind2021, 墨鱼, 神机/DivineEngine, 番茄小说/zqzess),
 merges + de-duplicates, applies the security/regex fixes, and rewrites:
   QX-Splash-AdBlock.list / QX-Splash-AdBlock.conf / QX-MITM-Hosts.conf
   shadowrocket/Shadowrocket-AdBlock.conf / .list / -Rewrite.conf
@@ -37,11 +37,22 @@ SOURCES = {
     'mitm':        (GH + '/hwind2021/QuantumultX-AdBlock-CN/main/quantumultx/mitm/MITM.list',
                     CDN + '/hwind2021/QuantumultX-AdBlock-CN@main/quantumultx/mitm/MITM.list'),
     'moyu':        ('https://ddgksf2013.top/rewrite/StartUpAds.conf', None),
+    'shenji_list': (GH + '/HengLiu2282/DivineEngine/master/Quantumult/Filter/Guard/Advertising.list',
+                    CDN + '/HengLiu2282/DivineEngine@master/Quantumult/Filter/Guard/Advertising.list'),
+    'shenji_rw':   (GH + '/HengLiu2282/DivineEngine/master/Quantumult/Rewrite/Block/Advertising.conf',
+                    CDN + '/HengLiu2282/DivineEngine@master/Quantumult/Rewrite/Block/Advertising.conf'),
+    'fanqie_snip': (GH + '/zqzess/rule_for_quantumultX/master/QuantumultX/snippet/FanQieNovel.snippet',
+                    CDN + '/zqzess/rule_for_quantumultX@master/QuantumultX/snippet/FanQieNovel.snippet'),
+    'fanqie_rw':   (GH + '/zqzess/rule_for_quantumultX/master/QuantumultX/rewrite/FanQieNovel.qxrewrite',
+                    CDN + '/zqzess/rule_for_quantumultX@master/QuantumultX/rewrite/FanQieNovel.qxrewrite'),
 }
 LOCAL_MAP = {
     'splash': 'Splash-Killer.list', 'httpdns': 'BlockHttpDNS.list',
     'splash_rw': 'AdBlock-Splash.conf', 'mitm': 'MITM.list',
-    'moyu': 'StartUpAds-QX-UA.txt',
+    'moyu': 'StartUpAds-QX-UA.txt', 'shenji_list': 'shenji-advertising.list',
+    'shenji_rw': 'shenji-advertising.conf',
+    'fanqie_snip': os.path.join('zqzess', 'FanQieNovel.snippet'),
+    'fanqie_rw': os.path.join('zqzess', 'FanQieNovel.qxrewrite'),
 }
 
 # ---------- hostname safety filter (same policy as review fix) ----------
@@ -225,7 +236,6 @@ DEAD_SCRIPTS = {
     'ahfs.js',             # 上游模式 .*(xbwpys|ahhhhfs)\.com 为通配主机
     'fly.js',              # 上游模式 .*flyert.* 为通配主机
     'hanglvzongheng.js',   # 上游模式 .*umetrip\.com\.cn 为通配主机
-    '123pan.js',           # 非开屏：123 云盘分享页解析，纯净开屏版移除
 }
 
 def script_name(s):
@@ -417,16 +427,17 @@ def parse_hostname_conf(text):
 # ---------- build merge ----------
 def build():
     splash = fetch('splash'); httpdns = fetch('httpdns'); splash_rw = fetch('splash_rw'); mitm = fetch('mitm')
-    moyu_txt = fetch('moyu')
+    moyu_txt = fetch('moyu'); shenji_list = fetch('shenji_list'); shenji_rw = fetch('shenji_rw')
+    fq_snip = fetch('fanqie_snip'); fq_rw = fetch('fanqie_rw')
 
     moyu_rw, moyu_filters, moyu_hosts = parse_userscript(moyu_txt)
 
     # ---- filter rules ----
     rule_sources = [
         ('hwind2021 Splash-Killer.list', parse_filter(splash)),
-        # 纯净开屏版：BlockHttpDNS 只保留域名（HOST / HOST-SUFFIX），丢弃 IP-CIDR / IP6-CIDR
-        ('hwind2021 BlockHttpDNS.list',
-         [r for r in parse_filter(httpdns) if r[0] in ('HOST', 'HOST-SUFFIX', 'HOST-KEYWORD')]),
+        ('hwind2021 BlockHttpDNS.list', parse_filter(httpdns)),
+        ('DivineEngine Advertising.list', parse_filter(shenji_list)),
+        ('zqzess FanQieNovel.snippet', parse_filter(fq_snip)),
     ]
     # self-hosted carrier list (optional, from repo)
     carrier_p = os.path.join(ROOT, 'QX-Carrier-Ads.list')
@@ -457,6 +468,8 @@ def build():
     rw_sources = [
         ('hwind2021 AdBlock-Splash.conf', parse_rewrites(splash_rw)),
         ('ddgksf2013 StartUpAds.conf (墨鱼去开屏2.0)', moyu_rw),
+        ('DivineEngine Advertising.conf (神机)', parse_rewrites(shenji_rw)),
+        ('zqzess FanQieNovel.qxrewrite', parse_rewrites(fq_rw)),
     ]
     rw_blocks = []
     seen_pat = set()
@@ -499,7 +512,9 @@ def build():
     # ---- hostnames: union upstream -> prune (only cover non-rejected rewrite) -> safety filter ----
     all_hosts = []
     all_hosts += parse_mitm_list(mitm)
+    all_hosts += parse_hostname_conf(shenji_rw)
     all_hosts += moyu_hosts
+    all_hosts += parse_hostname_conf(fq_rw)
     pruned, n_entries, n_tokens, n_ntok, risk = prune_hosts(all_hosts, buckets, rw_blocks)
     keep_hosts, host_drop = filter_hosts(pruned)
     # ---- 零风险：域已被分流 REJECT 的主机，MITM 永不触发，删除 ----
@@ -556,9 +571,11 @@ def emit(r):
         '# AUTHOR: qx-splash-rules (aggregated; see NOTICE.md)',
         '# SOURCES:',
         '#   - hwind2021/QuantumultX-AdBlock-CN  Splash-Killer.list (开屏 SDK 域名)',
-        '#   - hwind2021/QuantumultX-AdBlock-CN  BlockHttpDNS.list  (HTTPDNS 域名，纯净版只留域名)',
+        '#   - hwind2021/QuantumultX-AdBlock-CN  BlockHttpDNS.list  (阻断 HTTPDNS 绕过)',
         '#   - ddgksf2013/ddgksf2013  StartUpAds.conf  墨鱼去开屏2.0',
+        '#   - DivineEngine 神机规则  Advertising.list  (经 HengLiu2282/DivineEngine 镜像)',
         '#   - privacy-protection-tools/anti-AD  → 运营商广告/统计域名（QX-Carrier-Ads.list）',
+        '#   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告',
         '# UPDATED: %s (auto-sync)' % today,
         '# POLICY: REJECT',
         '# HOST : %d' % c['HOST'],
@@ -568,7 +585,7 @@ def emit(r):
         '# IP6-CIDR : %d' % c['IP6-CIDR'],
         '# USER-AGENT : %d' % c['USER-AGENT'],
         '# TOTAL: %d' % total,
-        '# DESC: 纯净开屏版：开屏广告 SDK + 墨鱼补充 + HTTPDNS 域名 + 运营商广告。仅需分流规则，无需 MITM。',
+        '# DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 运营商广告 + 番茄小说。仅需分流规则，无需 MITM。',
         '',
     ]
     body = []
@@ -595,7 +612,7 @@ def emit(r):
 
     # ---------- QX-MITM-Hosts.conf ----------
     mitm_txt = ('# NAME: QX 综合去开屏 MITM 主机名\n'
-                '# DESC: 纯净开屏版的 MITM 主机名清单（hwind + 墨鱼 合并后按覆盖需求精简），共 %d 个\n' % r['MH'] +
+                '# DESC: 综合去开屏规则所需的 MITM 主机名清单（hwind + 墨鱼 + 神机 + 番茄 合并后按仅广告相关收敛，共 %d 个）\n' % r['MH'] +
                 '# USAGE: 在 Quantumult X「设置 → 重写 → 添加资源」把本文件加为一条重写订阅即可；QX 会自动合并其中的 hostname 行，以后更新主机名无需重新导入整份配置\n' +
                 '# UPDATED: %s (auto-sync)\n' % today +
                 '# 占位重写（永不命中，仅用于确保本资源被识别为重写资源）\n' +
