@@ -15,6 +15,7 @@
 | 用途 | 地址 |
 |---|---|
 | 懒人配置（无节点，装了就能用） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy.conf` |
+| 本地单文件懒人配置（全量内联，不引用上游/远程链接） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy-Local.conf` |
 | 懒人配置·海外分流版（需机场订阅） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy-Global.conf` |
 | 分流规则快照（无需 MITM） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Splash-AdBlock.list` |
 | 重写规则快照（需 MITM，末尾自带主机名） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Splash-Rewrite.conf` |
@@ -24,7 +25,7 @@
 
 **方式 A · 一键导入懒人配置（推荐）**
 
-1. QX → 右下角「风车」→「配置文件」→ 右上角 `+` →「从 URL 下载」→ 粘贴上面的 `QX-Lazy.conf`（想海外走节点就用 `QX-Lazy-Global.conf`）。
+1. QX → 右下角「风车」→「配置文件」→ 右上角 `+` →「从 URL 下载」→ 粘贴上面的 `QX-Lazy.conf`（离线/无远程依赖可直接下载导入 `QX-Lazy-Local.conf`；想海外走节点就用 `QX-Lazy-Global.conf`）。
 2. 想让「秒跳过」生效：设置 → MITM → 开启 → 安装并信任证书（重写文件末尾已带 `hostname`，QX 会自动合并，无需再单独导入主机名）。
 
 **方式 B · 只订阅快照**
@@ -36,6 +37,7 @@
 
 - ⚠️ 导入「整份配置」会**替换你现有的全部配置**（节点、策略组、分流等），导入前先长按现有配置导出备份。只想合并规则：把 `[filter_remote]`、`[rewrite_remote]`、`[mitm]` 三段复制进你自己的 `.conf`。
 - 两份懒人配置**都只订阅本仓库的合并快照**（已做安全过滤与去重），不再直连各家上游原始规则；`[server_remote]` 默认为空，海外分流版请填入你自己的机场订阅，否则海外无节点可用。
+- **`QX-Lazy-Local.conf` 为纯本地单文件版**：将分流规则、QX 原生重写与收敛后的 MITM 主机全部内联，**`[filter_remote]` / `[rewrite_remote]` 为空且不含任何外部或远程脚本链接**（自动剔除需联网加载的 `script-*` 规则并同步收拢 MITM），适合无代理/直连 GitHub 受限环境直接本地导入；如需自动更新规则，可按需重新导入最新版或改用 `QX-Lazy.conf`。
 - 只想国内纯净去开屏、没有节点 → 用 `QX-Lazy.conf`；要海外走代理 → 用 `QX-Lazy-Global.conf`，两份互相独立。
 - 不想解密流量可只用分流（方式 B 第 1 步），或把 `[rewrite_remote]` 各条 `enabled` 改为 `false`。
 
@@ -52,6 +54,7 @@
 
 - **懒人配置 / 快照订阅**：都指向本仓库合并快照，`update-interval=86400`，QX / Shadowrocket 每天自动拉取最新版，导入后无需重新导入。
 - **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 两件，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
+- **本地单文件版重建**：`QX-Lazy-Local.conf` 随每日快照一同自动重建提交，保证本地内联规则与仓库快照同步。
 - **脚本防投毒**：快照里引用的第三方 JS 已镜像到 `scripts/js/`（见 [NOTICE.md](NOTICE.md)）。日常构建**只读**这些已提交镜像，不会自动覆盖；确需刷新上游脚本时，手动运行工作流并勾选 `sync_js`（或本地 `QX_SYNC_JS=1 python scripts/build.py`）后人工审核改动，避免上游被篡改时静默上线。
 
 ---

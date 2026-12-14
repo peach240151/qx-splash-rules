@@ -21,6 +21,7 @@
 - `QX-Splash-AdBlock.list`：1745 条（原 1830，去重后等价）。
 - `QX-Splash-Rewrite.conf`：685 条。
 - `QX-MITM-Hosts.conf`：472 个主机（原 418）。
+- `QX-Lazy-Local.conf`：新增纯本地单文件懒人配置，全量内联 1745 条分流规则、669 条 QX 原生重写与 467 个收敛 MITM 主机，零 `[filter_remote]` / `[rewrite_remote]`、零远程脚本或上游链接，离线导入即用。
 - `shadowrocket/Shadowrocket-AdBlock.conf`：规则 1745 + 重写 653（**按白名单**只保留 `reject`/`reject-200`/`reject-img`/`reject-dict` 并转为原生 `<pattern> - <action>` 语法，剔除 32 条 QX 专用动作；`[MITM]` 独立收拢至 459 个主机；`dns-server` 替换 `114.114.114.114` 为 `180.184.1.1`）。
 - `QX-Lazy.conf` / `QX-Lazy-Global.conf`：改为只订阅本仓库合并快照，不再直连上游、不再重复订阅 MITM 主机；`QX-Lazy.conf` 移除不再需要的 `resource_parser_url`。
 

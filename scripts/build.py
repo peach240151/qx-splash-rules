@@ -1046,6 +1046,97 @@ def emit(r):
     if write_if_changed(os.path.join(ROOT, 'QX-Splash-Rewrite.conf'), rwconf_txt):
         changed.append('QX-Splash-Rewrite.conf')
 
+    # ---------- QX-Lazy-Local.conf（全量内联单文件懒人配置，零上游/远程链接） ----------
+    local_rw_blocks = []
+    local_rw_pats = []
+    local_rw_count = 0
+    local_skipped_script = 0
+    for label, lines in r['rw_blocks']:
+        kept = []
+        for s in lines:
+            parts = re.split(r'\s+url\s+', s, maxsplit=1)
+            pat = parts[0].strip()
+            rhs = parts[1].strip() if len(parts) > 1 else ''
+            act = rhs.split()[0] if rhs else ''
+            # 本地单文件版不引用任何远程脚本 URL，仅保留 QX 原生离线可执行的重写动作
+            if act.startswith('script-') or 'http://' in rhs or 'https://' in rhs:
+                local_skipped_script += 1
+                continue
+            kept.append(s)
+            local_rw_pats.append(pat)
+            local_rw_count += 1
+        if kept:
+            local_rw_blocks.append((label, kept))
+    local_tokens = []
+    for pat in local_rw_pats:
+        if _needs_https(pat):
+            local_tokens.extend(_toks(pat))
+    local_keep_hosts = [h for h in r['keep_hosts'] if any(_covers(h, tk) for tk in local_tokens)]
+    local_mh = len(local_keep_hosts)
+
+    local_rw_body = []
+    for label, lines in local_rw_blocks:
+        local_rw_body.append('')
+        local_rw_body.append('# ---------- %s ----------' % label)
+        local_rw_body.extend(lines)
+
+    local_filter_body = '\n'.join(body).rstrip('\n')
+    local_lazy_txt = (
+        '# ============================================================\n'
+        '# NAME: QX-Lazy-Local\n'
+        '# DESC: Quantumult X 本地单文件懒人配置（全量规则内联，不引用任何上游或远程链接，离线导入即用）\n'
+        '# STATS: 分流规则 %d 条（全 REJECT）｜本地原生重写 %d 条（已剔除 %d 条需远程拉取的 JS 脚本）｜MITM 主机 %d 个\n'
+        % (total, local_rw_count, local_skipped_script, local_mh) +
+        '# USAGE: QX → 右下角「风车」→「配置文件」→ 右上角「+」→ 导入本文件（或本地直接打开）；\n'
+        '#        如需重写生效，请开启 MITM 并安装信任证书。本配置默认直连（final, direct），不接管代理。\n'
+        '# UPDATED: %s (auto-sync)\n' % today +
+        '# ============================================================\n\n'
+        '[general]\n'
+        'network_check_url = http://www.apple.com/library/test/success.html\n'
+        'server_check_url = http://cp.cloudflare.com/generate_204\n'
+        'dns_exclusion_list = *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, *.cmbchina.com\n'
+        'udp_drop_list = 443\n'
+        'fallback_udp_policy = reject\n'
+        'excluded_routes = 239.255.255.250/32\n'
+        'icmp_auto_reply = true\n\n'
+        '[dns]\n'
+        'server=119.29.29.29\n'
+        'server=180.184.1.1\n'
+        'server=223.5.5.5\n'
+        'server=/dl.google.com/119.29.29.29\n'
+        'server=/dl.l.google.com/119.29.29.29\n'
+        'server=/update.googleapis.com/119.29.29.29\n'
+        'server=/*.dl.playstation.net/119.29.29.29\n'
+        'circumvent-ipv4-answer = 127.0.0.1, 0.0.0.0, 61.160.148.90, 182.43.124.6, 124.236.16.201, 39.102.194.95, 106.74.25.198, 183.192.65.101, 36.135.17.248, 36.135.82.110, 39.105.1.17, 39.130.181.72, 39.130.181.73, 39.173.74.185, 47.92.198.202, 111.22.226.1, 111.28.0.32, 111.31.192.110, 111.44.246.131, 111.56.127.216, 111.63.132.170, 112.15.232.43, 112.17.14.211, 112.54.50.50, 117.156.25.11, 117.187.6.14, 117.187.10.42, 120.202.17.103, 120.204.204.201, 120.209.204.204, 120.222.19.204, 121.4.135.105, 183.203.36.19, 183.203.36.36, 183.207.72.18, 183.213.92.2, 183.220.145.129, 183.252.183.9, 211.137.54.227, 211.137.117.149, 211.137.133.69, 211.138.218.190, 211.139.25.61, 211.139.145.129, 218.201.25.129, 218.201.25.130, 218.203.122.98, 221.130.39.3, 221.180.160.221\n'
+        'circumvent-ipv6-answer = ::\n\n'
+        '[server_remote]\n\n'
+        '[filter_remote]\n\n'
+        '[rewrite_remote]\n\n'
+        '[server_local]\n\n'
+        '[filter_local]\n'
+        + local_filter_body + '\n\n'
+        '# ---------- 本地直连兜底 ----------\n'
+        'host-suffix, local, direct\n'
+        'ip-cidr, 192.168.0.0/16, direct\n'
+        'ip-cidr, 10.0.0.0/8, direct\n'
+        'ip-cidr, 172.16.0.0/12, direct\n'
+        'ip-cidr, 127.0.0.0/8, direct\n'
+        'ip-cidr, 100.64.0.0/10, direct\n'
+        'ip-cidr, 224.0.0.0/4, direct\n'
+        'ip6-cidr, fe80::/10, direct\n'
+        'geoip, cn, direct\n'
+        'final, direct\n\n'
+        '[rewrite_local]\n'
+        + '\n'.join(local_rw_body).lstrip('\n').rstrip('\n') + '\n\n'
+        '[task_local]\n\n'
+        '[http_backend]\n\n'
+        '[mitm]\n'
+        'skip_validating_cert = false\n'
+        'hostname = ' + ', '.join(local_keep_hosts) + '\n'
+    )
+    if write_if_changed(os.path.join(ROOT, 'QX-Lazy-Local.conf'), local_lazy_txt):
+        changed.append('QX-Lazy-Local.conf')
+
     # ---------- 清理未被引用的孤儿/停用脚本镜像 ----------
     jsd = os.path.join(ROOT, 'scripts', 'js')
     used_js = set()
@@ -1125,6 +1216,7 @@ def emit(r):
     update_readme(r, changed, sr_rule_count=len(sr_rules), sr_rw_count=len(rw_lines), sr_skipped=sr_skipped)
     update_shadowrocket_readme(r, changed, sr_rule_count=len(sr_rules), sr_rw_count=len(rw_lines), sr_skipped=sr_skipped, sr_mh=sr_mh)
     return dict(changed=changed, total=total, counts=c, rw=r['rw_count'], MH=r['MH'],
+                local_rw=local_rw_count, local_skipped_script=local_skipped_script, local_mh=local_mh,
                 sr_rw=len(rw_lines), sr_skipped=sr_skipped, sr_mh=sr_mh, orphan_js=orphan_js)
 
 
@@ -1199,5 +1291,6 @@ if __name__ == '__main__':
     print('bad_regex_dropped:', r['bad_regex_dropped'])
     print('js_mirror:', {k: (v if not isinstance(v, list) else len(v)) for k, v in r['mir'].items()})
     print('orphan_js_removed:', out['orphan_js'])
+    print('qx_lazy_local: rw=%d skipped_script=%d MH=%d' % (out['local_rw'], out['local_skipped_script'], out['local_mh']))
     print('shadowrocket: rw=%d skipped_nonreject=%d MH=%d' % (out['sr_rw'], out['sr_skipped'], out['sr_mh']))
     print('changed:', out['changed'] if out['changed'] else '(none)')
