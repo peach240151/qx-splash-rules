@@ -20,7 +20,11 @@
 4. **ConnersHua/RuleGo**（分流版额外使用）
    - 采用 Surge/Ruleset 下的 Direct+/Direct/Proxy/Proxy+ 列表。
 
-5. **KOP-XIAO/QuantumultX**（resource-parser.js）
+5. **TG-Twilight/AWAvenue-Ads-Rule（AWAvenue 秋风广告规则）**
+   - 采用其 `Filters/AWAvenue-Ads-Rule-QuantumultX.list`（**完整版**：广告 + 隐私埋点 + 不受欢迎三类合并）。
+   - 采用 **GPL-3.0** 许可。本仓库仅将其规则并入合并快照并注明来源；如再分发本仓库快照，请一并遵守 GPL-3.0 并保留上游署名。
+
+6. **KOP-XIAO/QuantumultX**（resource-parser.js）
    - 已固定到 commit `cce2996b0064361829b16c2866b5cfc98a1b13b9`。
 
 ## 远程可执行脚本

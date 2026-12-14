@@ -1,6 +1,6 @@
 # QX-Splash-AdBlock · 配置方法
 
-一份**大肥鱼**写的、面向 **Quantumult X** 的开屏广告拦截规则集（聚合 hwind / 墨鱼 / 神机 / 运营商广告 / 番茄小说）。
+一份**大肥鱼**写的、面向 **Quantumult X** 的开屏广告拦截规则集（聚合 hwind / 墨鱼 / 神机 / 运营商广告 / 番茄小说 / AWAvenue）。
 
 ## 一、Quantumult X
 
@@ -43,7 +43,7 @@
 
 ## 三、更新
 
-懒人配置直接订阅各家上游原始规则：hwind 的 Splash-Killer / BlockHttpDNS / AdBlock-Splash、墨鱼 StartUpAds、神机 Advertising、番茄 FanQieNovel，外加自建的运营商广告列表与 MITM 主机名列表。每条都写了 `update-interval=86400`，由 QX 每天自己拉上游最新版，导入后无需重新导入。
+懒人配置直接订阅各家上游原始规则：hwind 的 Splash-Killer / BlockHttpDNS / AdBlock-Splash、墨鱼 StartUpAds、神机 Advertising、番茄 FanQieNovel、[AWAvenue Ads Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（完整版），外加自建的运营商广告列表与 MITM 主机名列表。每条都写了 `update-interval=86400`，由 QX 每天自己拉上游最新版，导入后无需重新导入。
 
 仓库里的快照（`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` 与 Shadowrocket 两件）由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成，供不想配多条订阅、或要用小火箭版的人使用。
 
@@ -59,6 +59,7 @@
 - [Orz-3/QuantumultX · Orz-3.conf](https://github.com/Orz-3/QuantumultX/blob/master/Orz-3.conf)（懒人配置结构参考）
 - [ConnersHua/RuleGo](https://github.com/ConnersHua/RuleGo)（国内外分流规则）
 - [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)（番茄小说去广告 FanQieNovel.snippet / qxrewrite）
+- [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（AWAvenue 秋风广告规则·完整版：广告 + 隐私埋点 + 不受欢迎；GPL-3.0，仅作规则聚合引用，见 [NOTICE.md](NOTICE.md)）
 - 运营商广告/统计域名：从 [privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD) 的 anti-ad-domains.txt 筛出，另含常见 DNS 劫持域名 `wscdns.com/.net`
 - 上游：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD)
 

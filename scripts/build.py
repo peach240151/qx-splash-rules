@@ -2,7 +2,7 @@
 """
 Consolidated generator for the QX / Shadowrocket ad-block ruleset.
 
-Pulls every upstream subscription (hwind2021, 墨鱼, 神机/DivineEngine, 番茄小说/zqzess),
+Pulls every upstream subscription (hwind2021, 墨鱼, 神机/DivineEngine, 番茄小说/zqzess, AWAvenue),
 merges + de-duplicates, applies the security/regex fixes, and rewrites:
   QX-Splash-AdBlock.list / QX-Splash-AdBlock.conf / QX-MITM-Hosts.conf
   shadowrocket/Shadowrocket-AdBlock.conf / .list / -Rewrite.conf
@@ -45,6 +45,8 @@ SOURCES = {
                     CDN + '/zqzess/rule_for_quantumultX@master/QuantumultX/snippet/FanQieNovel.snippet'),
     'fanqie_rw':   (GH + '/zqzess/rule_for_quantumultX/master/QuantumultX/rewrite/FanQieNovel.qxrewrite',
                     CDN + '/zqzess/rule_for_quantumultX@master/QuantumultX/rewrite/FanQieNovel.qxrewrite'),
+    'awa':         (GH + '/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-QuantumultX.list',
+                    CDN + '/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-QuantumultX.list'),
 }
 LOCAL_MAP = {
     'splash': 'Splash-Killer.list', 'httpdns': 'BlockHttpDNS.list',
@@ -53,6 +55,7 @@ LOCAL_MAP = {
     'shenji_rw': 'shenji-advertising.conf',
     'fanqie_snip': os.path.join('zqzess', 'FanQieNovel.snippet'),
     'fanqie_rw': os.path.join('zqzess', 'FanQieNovel.qxrewrite'),
+    'awa': 'AWAvenue-Ads-Rule-QuantumultX.list',
 }
 
 # ---------- hostname safety filter (same policy as review fix) ----------
@@ -429,6 +432,7 @@ def build():
     splash = fetch('splash'); httpdns = fetch('httpdns'); splash_rw = fetch('splash_rw'); mitm = fetch('mitm')
     moyu_txt = fetch('moyu'); shenji_list = fetch('shenji_list'); shenji_rw = fetch('shenji_rw')
     fq_snip = fetch('fanqie_snip'); fq_rw = fetch('fanqie_rw')
+    awa = fetch('awa')
 
     moyu_rw, moyu_filters, moyu_hosts = parse_userscript(moyu_txt)
 
@@ -438,6 +442,7 @@ def build():
         ('hwind2021 BlockHttpDNS.list', parse_filter(httpdns)),
         ('DivineEngine Advertising.list', parse_filter(shenji_list)),
         ('zqzess FanQieNovel.snippet', parse_filter(fq_snip)),
+        ('TG-Twilight AWAvenue-Ads-Rule', parse_filter(awa)),
     ]
     # self-hosted carrier list (optional, from repo)
     carrier_p = os.path.join(ROOT, 'QX-Carrier-Ads.list')
@@ -576,6 +581,7 @@ def emit(r):
         '#   - DivineEngine 神机规则  Advertising.list  (经 HengLiu2282/DivineEngine 镜像)',
         '#   - privacy-protection-tools/anti-AD  → 运营商广告/统计域名（QX-Carrier-Ads.list）',
         '#   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告',
+        '#   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）',
         '# UPDATED: %s (auto-sync)' % today,
         '# POLICY: REJECT',
         '# HOST : %d' % c['HOST'],
@@ -585,7 +591,7 @@ def emit(r):
         '# IP6-CIDR : %d' % c['IP6-CIDR'],
         '# USER-AGENT : %d' % c['USER-AGENT'],
         '# TOTAL: %d' % total,
-        '# DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 运营商广告 + 番茄小说。仅需分流规则，无需 MITM。',
+        '# DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 运营商广告 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。',
         '',
     ]
     body = []
