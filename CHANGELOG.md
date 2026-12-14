@@ -1,0 +1,29 @@
+# 更新记录 / Changelog
+
+## 2026-12 全量重构（按审计建议）
+
+### 生成器 `scripts/build.py`
+- **修复 `_tok()` / `_toks()` 主机解析**：正确剥离端口（`:8083` / `\:8081` / `:\d{4}`），不再粗暴删除反斜杠（保留 `\d`/`\w` 转义），不在主机量词 `?` 处误截断（彻底根除 `ads.` 残缺 token），优先展开 `(a|b)` 交替，并支持 `.*domain.tld`、未转义点、可选路径分组 `(\/v\d)?` 与主机后紧接 `.*` 的写法 → 原本漏解析的 54 条带域名重写现已纳入 MITM 收敛与死规则检测。
+- **通配主机匹配改用 `fnmatch`**：正确识别中段 `*` 与 `?`（如 `api*.futunn.com`、`mage*.if.qidian.com`、`pic?.ajkimg.com`），自动剔除被通配覆盖的冗余精确主机。
+- **纯 `http://` 重写免 MITM**：仅在规则可能匹配 HTTPS 时才纳入 MITM 候选，不再为纯明文 HTTP 重写增加 TLS 解密面。
+- **修复 `dedupe_filter()` 方向错误**：`HOST-KEYWORD` 绝不再因“能被 HOST-SUFFIX 命中”而被删（那是收窄拦截的错误方向）；仅删除被更宽规则完全覆盖的冗余 `HOST` / `HOST-SUFFIX`（行为等价）。共去重 371 条冗余分流条目。
+- **零风险死规则清理**：删除「主机已被分流 `REJECT`」或「主机命中安全策略」的重写共 106 条 —— 这些规则本就永不触发，删除前后行为一致；并预建分流索引避免重复构集合。
+- **MITM 主机收敛 + 补全**：只保留“确实有未拦截 HTTPS 重写需要解密”的域；对仍有活重写的具体主机自动补全（本次补 52 个）。被分流拦截的 16 个主机、prune 收敛 278 个已剔除。
+- **安全过滤加固**：新增按 DNS 标签识别 `bank` / `pay`（如 `zjmbank`、`waitwaitpay`），并把 `medlive` / `medsci` / `dxy` 等医疗域纳入排除，避免 MITM 银行、支付、医疗域名；同时 hostname 令牌做语法校验。
+- **`dict.js` 用原生动作替代**：`$done({body:'{}'})` 等价 `url reject-dict`，改为原生动作，免 JS 引擎且多客户端生效。
+- **剔除无关规则（修复转义点漏网）**：匹配前还原 `\.` 并核对解析后的主机令牌，可靠剔除 `testflight.apple.com`、`beta-api.crunchyroll.com`、`itunes.apple.com`（共 3 条）。
+- **精准正则修复**：`fix_regex()` 仅修复紧跟 `\w`/`\d`/`\s` 后的非法 `-`（不再误伤 `[0-9]`/`[a-z]` 等合法范围）；顺手修复上游 `\s.youtube.com` 误转义与末尾 `/*` 写法；为以 `https?://` 开头但漏锚点的规则补 `^`。
+- **第三方 JS 镜像供应链加固 + 孤儿清理**：日常构建**只读** `scripts/js/`，绝不静默覆盖；仅 `QX_SYNC_JS=1` 时刷新，需人工审核；自动清理未被任何活重写引用的孤儿脚本（本次移除 `pinganads.js`）。
+- **抓取健壮性**：10 个上游并行抓取 + 重试；单一非核心源（墨鱼）临时失败可降级构建，不再整次同步失败。
+- **README 数字自动维护**：统计行改为可被构建稳定重写的格式，修复原来 7 条正则全部匹配 0 行的问题。
+
+### 产物
+- `QX-Splash-AdBlock.list`：1745 条（原 1830，去重后等价）。
+- `QX-Splash-Rewrite.conf`：685 条。
+- `QX-MITM-Hosts.conf`：472 个主机（原 418）。
+- `shadowrocket/Shadowrocket-AdBlock.conf`：规则 1745 + 重写 653（**按白名单**只保留 `reject`/`reject-200`/`reject-img`/`reject-dict` 并转为原生 `<pattern> - <action>` 语法，剔除 32 条 QX 专用动作；`[MITM]` 独立收拢至 459 个主机；`dns-server` 替换 `114.114.114.114` 为 `180.184.1.1`）。
+- `QX-Lazy.conf` / `QX-Lazy-Global.conf`：改为只订阅本仓库合并快照，不再直连上游、不再重复订阅 MITM 主机；`QX-Lazy.conf` 移除不再需要的 `resource_parser_url`。
+
+### 自动化
+- 工作流构建后**校验步骤**全面加固：校验 Shadowrocket 原生重写语法与零 QX 动作泄漏、QX 重写正则与坏字符类、零 offtopic 泄漏、MITM 主机合法性与零敏感域、JS 镜像完整且无孤儿、以及 README 统计数字一致性。
+- `workflow_dispatch` 新增 `sync_js` 开关用于人工刷新脚本镜像。

@@ -10,13 +10,13 @@
 #   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）
 # UPDATED: 2026-12-14 (auto-sync)
 # POLICY: REJECT
-# HOST : 933
-# HOST-SUFFIX : 807
-# HOST-KEYWORD : 25
+# HOST : 923
+# HOST-SUFFIX : 723
+# HOST-KEYWORD : 34
 # IP-CIDR : 60
 # IP6-CIDR : 4
 # USER-AGENT : 1
-# TOTAL: 1830
+# TOTAL: 1745
 # DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 运营商广告 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。
 
 # ---------- HOST ----------
@@ -82,9 +82,7 @@ HOST,ads.flurry.com,REJECT
 HOST,ads.storm8.com,REJECT
 HOST,ads.superawesome.tv,REJECT
 HOST,adsapi.manhuaren.com,REJECT
-HOST,adsdk.dmzj.com,REJECT
 HOST,adserver.pandora.com,REJECT
-HOST,adservice.tohsoft.com,REJECT
 HOST,adshow.58.com,REJECT
 HOST,adui.tg.meitu.com,REJECT
 HOST,adv.bandi.so,REJECT
@@ -353,7 +351,6 @@ HOST,ads.v3mh.com,REJECT
 HOST,ads.zhinengxiyifang.cn,REJECT
 HOST,adse.test.ximalaya.com,REJECT
 HOST,adsense.google.cn,REJECT
-HOST,adservice.sigmob.cn,REJECT
 HOST,adsfilebssdlbig.ali.kugou.com,REJECT
 HOST,adsfileretry.service.kugou.com,REJECT
 HOST,adsfs-sdkconfig.heytapimage.com,REJECT
@@ -426,7 +423,6 @@ HOST,apd-pcdnwxnat.teg.tencent-cloud.net,REJECT
 HOST,apd-pcdnwxstat.teg.tencent-cloud.net,REJECT
 HOST,api-ad-data.kajicam.com,REJECT
 HOST,api-ad-product.huxiu.com,REJECT
-HOST,api-adservices.apple.com,REJECT
 HOST,api-gd.hiaiabc.com,REJECT
 HOST,api-htp.beizi.biz,REJECT
 HOST,api.anythinktech.com,REJECT
@@ -489,7 +485,6 @@ HOST,c.sayhi.360.cn,REJECT
 HOST,catalog.fjwhcbsh.com,REJECT
 HOST,ccc-x.jd.com,REJECT
 HOST,ccs.umeng.com,REJECT
-HOST,cdn-ad.wtzw.com,REJECT
 HOST,cdn-ads.oss-cn-shanghai.aliyuncs.com,REJECT
 HOST,cdn-plugin-sync-upgrade-juui.hismarttv.com,REJECT
 HOST,cdn.chinaliftoff-creatives.io,REJECT
@@ -610,7 +605,6 @@ HOST,iadcontent.apple.com,REJECT
 HOST,iadctest.qwapi.com,REJECT
 HOST,iadmoo.apple.com,REJECT
 HOST,ifacelog.iqiyi.com,REJECT
-HOST,image-ad.sm.cn,REJECT
 HOST,image.hpplay.cn,REJECT
 HOST,images.outbrainimg.com,REJECT
 HOST,imdns.hpplay.cn,REJECT
@@ -903,11 +897,7 @@ HOST,upgrade-update.hismarttv.com,REJECT
 HOST,uranus.jd.com,REJECT
 HOST,utoken.umeng.com,REJECT
 HOST,v.110route.cn,REJECT
-HOST,v1-ad.video.yximgs.com,REJECT
-HOST,v2-ad.video.yximgs.com,REJECT
 HOST,v2-api-channel-launcher.hismarttv.com,REJECT
-HOST,v3-ad.video.yximgs.com,REJECT
-HOST,video-ad.sm.cn,REJECT
 HOST,video-dsp.pddpic.com,REJECT
 HOST,video.dispatch.tc.qq.com,REJECT
 HOST,video.market.xiaomi.com,REJECT
@@ -955,7 +945,6 @@ HOST,zjres-ad.kajicam.com,REJECT
 HOST,zxid-m.mobileservice.cn,REJECT
 
 # ---------- HOST-SUFFIX ----------
-HOST-SUFFIX,24x7adservice.com,REJECT
 HOST-SUFFIX,2m3gdt0gc.de,REJECT
 HOST-SUFFIX,61-nmobads.com,REJECT
 HOST-SUFFIX,a8cv.kuradashi.jp,REJECT
@@ -967,7 +956,6 @@ HOST-SUFFIX,ad.meizu.com,REJECT
 HOST-SUFFIX,ad.oppomobile.com,REJECT
 HOST-SUFFIX,ad.partner.gifshow.com,REJECT
 HOST-SUFFIX,ad.snssdk.com,REJECT
-HOST-SUFFIX,ad.toutiao.com,REJECT
 HOST-SUFFIX,ad.vivo.com.cn,REJECT
 HOST-SUFFIX,ad.xiaomi.com,REJECT
 HOST-SUFFIX,adapi.about.co.kr,REJECT
@@ -980,7 +968,6 @@ HOST-SUFFIX,adash-c.m.taobao.com,REJECT
 HOST-SUFFIX,adash-c.ut.taobao.com,REJECT
 HOST-SUFFIX,adash-emas.cn-hangzhou.aliyuncs.com,REJECT
 HOST-SUFFIX,adash.m.taobao.com,REJECT
-HOST-SUFFIX,adash.man.aliyuncs.com,REJECT
 HOST-SUFFIX,adashbc.m.taobao.com,REJECT
 HOST-SUFFIX,adashbc.ut.taobao.com,REJECT
 HOST-SUFFIX,adashx.m.taobao.com,REJECT
@@ -999,35 +986,13 @@ HOST-SUFFIX,adashxgc.ut.taobao.com,REJECT
 HOST-SUFFIX,adcolony.com,REJECT
 HOST-SUFFIX,adcom.gifshow.com,REJECT
 HOST-SUFFIX,adm.baidu.com,REJECT
-HOST-SUFFIX,admob-cn.com,REJECT
-HOST-SUFFIX,admob.com,REJECT
-HOST-SUFFIX,admob.xiaomi.com,REJECT
-HOST-SUFFIX,admobe.com,REJECT
-HOST-SUFFIX,admobile.top,REJECT
 HOST-SUFFIX,admost.com,REJECT
 HOST-SUFFIX,ads.adfox.ru,REJECT
 HOST-SUFFIX,ads.oppomobile.com,REJECT
 HOST-SUFFIX,ads.vivo.com.cn,REJECT
 HOST-SUFFIX,ads.weilitoutiao.net,REJECT
 HOST-SUFFIX,adscdn.baidu.com,REJECT
-HOST-SUFFIX,adsdk.9imobi.com,REJECT
-HOST-SUFFIX,adsdk.bing.net,REJECT
-HOST-SUFFIX,adsdk.com,REJECT
-HOST-SUFFIX,adsdk.microsoft.com,REJECT
-HOST-SUFFIX,adsdk.qq.com,REJECT
-HOST-SUFFIX,adsdk.vivo.com.cn,REJECT
-HOST-SUFFIX,adsdk.xiaomi.com,REJECT
-HOST-SUFFIX,adsdk.yandex.ru,REJECT
-HOST-SUFFIX,adservice.com,REJECT
-HOST-SUFFIX,adservice.gifshow.com,REJECT
-HOST-SUFFIX,adservice.google.com,REJECT
-HOST-SUFFIX,adservice.google.com.au,REJECT
-HOST-SUFFIX,adservice.google.com.hk,REJECT
-HOST-SUFFIX,adservicemedia.dk,REJECT
-HOST-SUFFIX,adserviceretry.kglink.cn,REJECT
-HOST-SUFFIX,adserviceretry.kugou.com,REJECT
 HOST-SUFFIX,adsfile.qq.com,REJECT
-HOST-SUFFIX,adshare.toutiao.com,REJECT
 HOST-SUFFIX,adslvfile.qq.com,REJECT
 HOST-SUFFIX,adsworld.qq.com,REJECT
 HOST-SUFFIX,alimama.alicdn.com,REJECT
@@ -1036,22 +1001,13 @@ HOST-SUFFIX,alimama.com,REJECT
 HOST-SUFFIX,amazon-adsystem.com,REJECT
 HOST-SUFFIX,analytics.pangle-ads.com,REJECT
 HOST-SUFFIX,analytics.snssdk.com,REJECT
-HOST-SUFFIX,analytics.virginmobileusa.com,REJECT
-HOST-SUFFIX,api-access.pangolin-sdk-toutiao2.com,REJECT
-HOST-SUFFIX,api-access.pangolin-sdk-toutiao3.com,REJECT
-HOST-SUFFIX,api-access.pangolin-sdk-toutiao4.com,REJECT
-HOST-SUFFIX,api-access.pangolin-sdk-toutiao5.com,REJECT
-HOST-SUFFIX,api.adapi.co.kr,REJECT
 HOST-SUFFIX,api.snssdk.com,REJECT
 HOST-SUFFIX,applog.snssdk.com,REJECT
-HOST-SUFFIX,applovin-array.com,REJECT
-HOST-SUFFIX,applovin.com,REJECT
 HOST-SUFFIX,applvn.com,REJECT
 HOST-SUFFIX,appnext.com,REJECT
 HOST-SUFFIX,atanx.alicdn.com,REJECT
 HOST-SUFFIX,atanx2.alicdn.com,REJECT
 HOST-SUFFIX,bdadsp.com,REJECT
-HOST-SUFFIX,bds.snssdk.com,REJECT
 HOST-SUFFIX,beacon.qq.com,REJECT
 HOST-SUFFIX,bhfczdyxxggdt.space,REJECT
 HOST-SUFFIX,bhs.canadashrooms.com,REJECT
@@ -1061,7 +1017,6 @@ HOST-SUFFIX,buy.toutiao.com,REJECT
 HOST-SUFFIX,bytecdn.cn,REJECT
 HOST-SUFFIX,c-adash.m.taobao.com,REJECT
 HOST-SUFFIX,cbjs.baidu.com,REJECT
-HOST-SUFFIX,cdn.adapi.fotoable.com,REJECT
 HOST-SUFFIX,chartboost.com,REJECT
 HOST-SUFFIX,chartboosts.com,REJECT
 HOST-SUFFIX,cm.ad.gifshow.com,REJECT
@@ -1075,31 +1030,19 @@ HOST-SUFFIX,csjplatform.com,REJECT
 HOST-SUFFIX,csjplatform.toutiao.com,REJECT
 HOST-SUFFIX,ctobsnssdk.com,REJECT
 HOST-SUFFIX,d.toutiao.com,REJECT
-HOST-SUFFIX,data0.virginmobile.ca,REJECT
-HOST-SUFFIX,data1.virginmobile.ca,REJECT
 HOST-SUFFIX,dftoutiao.com,REJECT
 HOST-SUFFIX,dir.minigame.qq.com,REJECT
 HOST-SUFFIX,dm-hl.toutiao.com,REJECT
 HOST-SUFFIX,dm.isnssdk.com,REJECT
-HOST-SUFFIX,dm.toutiao.com,REJECT
 HOST-SUFFIX,doubleclick-cn.net,REJECT
-HOST-SUFFIX,doubleclick.cn,REJECT
-HOST-SUFFIX,doubleclick.com,REJECT
-HOST-SUFFIX,doubleclick.ctfile.com,REJECT
-HOST-SUFFIX,doubleclick.net,REJECT
-HOST-SUFFIX,doubleclick.uk.net,REJECT
 HOST-SUFFIX,doubleclicks.biz,REJECT
 HOST-SUFFIX,dsp.toutiao.com,REJECT
 HOST-SUFFIX,e.kuaishou.cn,REJECT
 HOST-SUFFIX,e.kuaishou.com,REJECT
 HOST-SUFFIX,e.qq.com,REJECT
-HOST-SUFFIX,ebayadservices.com,REJECT
 HOST-SUFFIX,event.toggle.qq.com,REJECT
-HOST-SUFFIX,extlog.snssdk.com,REJECT
 HOST-SUFFIX,fgdtln.xyz,REJECT
 HOST-SUFFIX,fhgdtphvguxll.website,REJECT
-HOST-SUFFIX,fireworkadservices.com,REJECT
-HOST-SUFFIX,fireworkadservices1.com,REJECT
 HOST-SUFFIX,fm.qzone.qq.com,REJECT
 HOST-SUFFIX,frontier100-toutiao-lf.fqnovel.com,REJECT
 HOST-SUFFIX,fyber.com,REJECT
@@ -1114,16 +1057,11 @@ HOST-SUFFIX,gdtsxk.dedoles.pl,REJECT
 HOST-SUFFIX,gecko-hl.snssdk.com,REJECT
 HOST-SUFFIX,gecko-lq.snssdk.com,REJECT
 HOST-SUFFIX,gecko.snssdk.com,REJECT
-HOST-SUFFIX,goadservices.com,REJECT
 HOST-SUFFIX,google-analytics.com,REJECT
 HOST-SUFFIX,googleadapis.com,REJECT
-HOST-SUFFIX,googleadservices-cn.com,REJECT
-HOST-SUFFIX,googleadservices.com,REJECT
 HOST-SUFFIX,googlesyndication-cn.com,REJECT
 HOST-SUFFIX,googlesyndication.com,REJECT
 HOST-SUFFIX,googletagservices.com,REJECT
-HOST-SUFFIX,googletraveladservices-cn.com,REJECT
-HOST-SUFFIX,googletraveladservices.com,REJECT
 HOST-SUFFIX,gtm.trycanadashrm.com,REJECT
 HOST-SUFFIX,h-adashx.ut.alibaba.com,REJECT
 HOST-SUFFIX,h-adashx.ut.amap.com,REJECT
@@ -1147,12 +1085,6 @@ HOST-SUFFIX,ic.snssdk.com,REJECT
 HOST-SUFFIX,ichannel.isnssdk.com,REJECT
 HOST-SUFFIX,imapi-sg.isnssdk.com,REJECT
 HOST-SUFFIX,impressiondesk.com,REJECT
-HOST-SUFFIX,inmobi.cn,REJECT
-HOST-SUFFIX,inmobi.com,REJECT
-HOST-SUFFIX,inmobi.net,REJECT
-HOST-SUFFIX,inmobicdn.cn,REJECT
-HOST-SUFFIX,inmobicdn.com,REJECT
-HOST-SUFFIX,inmobicdn.net,REJECT
 HOST-SUFFIX,inner-active.mobi,REJECT
 HOST-SUFFIX,ironsrc.com,REJECT
 HOST-SUFFIX,itadapi.ithome.com.tw,REJECT
@@ -1196,7 +1128,6 @@ HOST-SUFFIX,mobads-logs.baidu.com,REJECT
 HOST-SUFFIX,mobads-logs.bcebos.com,REJECT
 HOST-SUFFIX,mobads-pre-config.cdn.bcebos.com,REJECT
 HOST-SUFFIX,mobads.baidu.cn,REJECT
-HOST-SUFFIX,mobads.baidu.com,REJECT
 HOST-SUFFIX,mobads4app.com,REJECT
 HOST-SUFFIX,mobvista.com,REJECT
 HOST-SUFFIX,mon.isnssdk.com,REJECT
@@ -1212,12 +1143,6 @@ HOST-SUFFIX,njujzrcqgdtkz.online,REJECT
 HOST-SUFFIX,nngdtjuftbkzb.website,REJECT
 HOST-SUFFIX,open.isnssdk.com,REJECT
 HOST-SUFFIX,open.snssdk.com,REJECT
-HOST-SUFFIX,openx.net,REJECT
-HOST-SUFFIX,openxadexchange.com,REJECT
-HOST-SUFFIX,openxcdn.net,REJECT
-HOST-SUFFIX,openxenterprise.com,REJECT
-HOST-SUFFIX,openxmarket.asia,REJECT
-HOST-SUFFIX,openxt.cn,REJECT
 HOST-SUFFIX,os-mon.snssdk.com,REJECT
 HOST-SUFFIX,p.store.qq.com,REJECT
 HOST-SUFFIX,p4gdt4um6.com,REJECT
@@ -1230,9 +1155,6 @@ HOST-SUFFIX,pangolin-dsp-toutiao.com,REJECT
 HOST-SUFFIX,pangolin-hl.snssdk.com,REJECT
 HOST-SUFFIX,pangolin-lf.snssdk.com,REJECT
 HOST-SUFFIX,pangolin-lq.snssdk.com,REJECT
-HOST-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
-HOST-SUFFIX,pangolin-sdk-toutiao.com,REJECT
-HOST-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 HOST-SUFFIX,pangolin.snssdk.com,REJECT
 HOST-SUFFIX,pangolin16.isnssdk.com,REJECT
 HOST-SUFFIX,pangolin16.sgsnssdk.com,REJECT
@@ -1244,8 +1166,6 @@ HOST-SUFFIX,pgdt.gtimg.cn,REJECT
 HOST-SUFFIX,pgdt.gtimg.com,REJECT
 HOST-SUFFIX,pglstatp-sdk-toutiao.com,REJECT
 HOST-SUFFIX,pglstatp-snssdk-toutiao.com,REJECT
-HOST-SUFFIX,pglstatp-toutiao-b.com,REJECT
-HOST-SUFFIX,pglstatp-toutiao.com,REJECT
 HOST-SUFFIX,pingfore.qq.com,REJECT
 HOST-SUFFIX,pos.baidu.com,REJECT
 HOST-SUFFIX,promotion-partner.kuaishou.com,REJECT
@@ -1256,10 +1176,8 @@ HOST-SUFFIX,quatanxuan2022.com,REJECT
 HOST-SUFFIX,rsgdtlpixkack.site,REJECT
 HOST-SUFFIX,rtlog.isnssdk.com,REJECT
 HOST-SUFFIX,s-adashx.ut.uc.cn,REJECT
-HOST-SUFFIX,sdfp.snssdk.com,REJECT
 HOST-SUFFIX,sdgdtz.cn,REJECT
 HOST-SUFFIX,sdk.mobads.adwangmai.com,REJECT
-HOST-SUFFIX,servedbyopenx.com,REJECT
 HOST-SUFFIX,servertadashi.unifast.com.br,REJECT
 HOST-SUFFIX,sf1-ttcdn-tos.pstatp.com,REJECT
 HOST-SUFFIX,sf3-ttcdn-tos.pstatp.com,REJECT
@@ -1273,7 +1191,6 @@ HOST-SUFFIX,sopwmgdtpscnd.space,REJECT
 HOST-SUFFIX,sst.lampadashop.it,REJECT
 HOST-SUFFIX,startapp.com,REJECT
 HOST-SUFFIX,statistic.qzone.qq.com,REJECT
-HOST-SUFFIX,stats.g.doubleclick.net.iberostar.com,REJECT
 HOST-SUFFIX,stjzh.gdtarget.com,REJECT
 HOST-SUFFIX,sukientanxuan2022.com,REJECT
 HOST-SUFFIX,supersonicads.com,REJECT
@@ -1306,7 +1223,6 @@ HOST-SUFFIX,toutiao.jxnews.com.cn,REJECT
 HOST-SUFFIX,toutiaopage.com,REJECT
 HOST-SUFFIX,trace.qq.com,REJECT
 HOST-SUFFIX,track.toutiao.com,REJECT
-HOST-SUFFIX,trk1.17admob.com,REJECT
 HOST-SUFFIX,tsearch.snssdk.com,REJECT
 HOST-SUFFIX,ug.snssdk.com,REJECT
 HOST-SUFFIX,ugdtimg.com,REJECT
@@ -1332,7 +1248,6 @@ HOST-SUFFIX,v6-adashx.ut.ele.me,REJECT
 HOST-SUFFIX,v6-adashx.ut.taobao.com,REJECT
 HOST-SUFFIX,vas-hl-x.snssdk.com,REJECT
 HOST-SUFFIX,video-cn.snssdk.com,REJECT
-HOST-SUFFIX,visit-server.inmobi-choice.io,REJECT
 HOST-SUFFIX,vtwqzbrohcgdt.online,REJECT
 HOST-SUFFIX,vungle.cn,REJECT
 HOST-SUFFIX,vungle.com,REJECT
@@ -1432,7 +1347,6 @@ HOST-SUFFIX,ad-maven.com,REJECT
 HOST-SUFFIX,admicro.vn,REJECT
 HOST-SUFFIX,ad-move.jp,REJECT
 HOST-SUFFIX,adnetwork.vn,REJECT
-HOST-SUFFIX,adnxs.com,REJECT
 HOST-SUFFIX,adnyg.com,REJECT
 HOST-SUFFIX,ad-plus.cn,REJECT
 HOST-SUFFIX,adpushup.com,REJECT
@@ -1446,7 +1360,6 @@ HOST-SUFFIX,adserve.work,REJECT
 HOST-SUFFIX,adsmediabox.com,REJECT
 HOST-SUFFIX,ads-pixiv.net,REJECT
 HOST-SUFFIX,ad-srv.co,REJECT
-HOST-SUFFIX,adsrvr.org,REJECT
 HOST-SUFFIX,ad-stir.com,REJECT
 HOST-SUFFIX,ads-twitter.com,REJECT
 HOST-SUFFIX,adswizz.com,REJECT
@@ -1457,7 +1370,6 @@ HOST-SUFFIX,adtarget.me,REJECT
 HOST-SUFFIX,adtdp.com,REJECT
 HOST-SUFFIX,adthor.com,REJECT
 HOST-SUFFIX,adtrace.org,REJECT
-HOST-SUFFIX,advertising.com,REJECT
 HOST-SUFFIX,adwhirl.com,REJECT
 HOST-SUFFIX,adwo.com,REJECT
 HOST-SUFFIX,adxadserv.com,REJECT
@@ -1490,15 +1402,12 @@ HOST-SUFFIX,clotfun.mobi,REJECT
 HOST-SUFFIX,clotfun.online,REJECT
 HOST-SUFFIX,cloudmobi.net,REJECT
 HOST-SUFFIX,comscore.com,REJECT
-HOST-SUFFIX,crispadvertising.com,REJECT
 HOST-SUFFIX,criteo.net,REJECT
 HOST-SUFFIX,crwdcntrl.net,REJECT
 HOST-SUFFIX,ctrmi.com,REJECT
 HOST-SUFFIX,domob.cn,REJECT
 HOST-SUFFIX,dotomi.com,REJECT
 HOST-SUFFIX,doubleverify.com,REJECT
-HOST-SUFFIX,eroadvertising.com,REJECT
-HOST-SUFFIX,ero-advertising.com,REJECT
 HOST-SUFFIX,exdynsrv.com,REJECT
 HOST-SUFFIX,exosrv.com,REJECT
 HOST-SUFFIX,go2cloud.org,REJECT
@@ -1531,7 +1440,6 @@ HOST-SUFFIX,nexage.com,REJECT
 HOST-SUFFIX,o333o.com,REJECT
 HOST-SUFFIX,okjhb.xyz,REJECT
 HOST-SUFFIX,open-adx.com,REJECT
-HOST-SUFFIX,openx.com,REJECT
 HOST-SUFFIX,outbrain.com,REJECT
 HOST-SUFFIX,qchannel01.cn,REJECT
 HOST-SUFFIX,rayjump.com,REJECT
@@ -1688,7 +1596,6 @@ HOST-SUFFIX,zxrtb.com,REJECT
 HOST-SUFFIX,ad.cmvideo.cn,REJECT
 HOST-SUFFIX,ad.daum.net,REJECT
 HOST-SUFFIX,ad.g.daum.net,REJECT
-HOST-SUFFIX,iadsdk.apple.com,REJECT
 HOST-SUFFIX,ads.internal.unity3d.com,REJECT
 HOST-SUFFIX,ads.prd.ie.internal.unity3d.com,REJECT
 HOST-SUFFIX,atm.youku.com,REJECT
@@ -1719,7 +1626,6 @@ HOST-SUFFIX,aty.sohu.com,REJECT
 HOST-SUFFIX,l.qq.com,REJECT
 HOST-SUFFIX,adserver.yahoo.com,REJECT
 HOST-SUFFIX,adspecs.yahoo.com,REJECT
-HOST-SUFFIX,advertising.yahoo.com,REJECT
 HOST-SUFFIX,gemini.yahoo.com,REJECT
 HOST-SUFFIX,zijieapi.com,REJECT
 HOST-SUFFIX,default.ixigua.com,REJECT
@@ -1768,20 +1674,29 @@ HOST-KEYWORD,-adapi,REJECT
 HOST-KEYWORD,.adapi,REJECT
 HOST-KEYWORD,ad-server,REJECT
 HOST-KEYWORD,ad-union,REJECT
+HOST-KEYWORD,ad.toutiao.com,REJECT
+HOST-KEYWORD,adash.man.aliyuncs.com,REJECT
 HOST-KEYWORD,admob,REJECT
 HOST-KEYWORD,adnxs,REJECT
 HOST-KEYWORD,adsdk,REJECT
 HOST-KEYWORD,adservice,REJECT
+HOST-KEYWORD,adshare.toutiao.com,REJECT
 HOST-KEYWORD,adsrvr,REJECT
 HOST-KEYWORD,advertising.,REJECT
 HOST-KEYWORD,advertisingapi,REJECT
 HOST-KEYWORD,adxapi,REJECT
+HOST-KEYWORD,afpapi.alimama.com,REJECT
 HOST-KEYWORD,applovin,REJECT
+HOST-KEYWORD,bds.snssdk.com,REJECT
+HOST-KEYWORD,dm.toutiao.com,REJECT
 HOST-KEYWORD,doubleclick.,REJECT
+HOST-KEYWORD,extlog.snssdk.com,REJECT
 HOST-KEYWORD,inmobi,REJECT
+HOST-KEYWORD,mobads.baidu.com,REJECT
 HOST-KEYWORD,openx,REJECT
 HOST-KEYWORD,pangolin-sdk-toutiao,REJECT
 HOST-KEYWORD,pglstatp-toutiao,REJECT
+HOST-KEYWORD,sdfp.snssdk.com,REJECT
 HOST-KEYWORD,splashad,REJECT
 HOST-KEYWORD,union-ad,REJECT
 HOST-KEYWORD,stsdk.vivo.com.cn,REJECT

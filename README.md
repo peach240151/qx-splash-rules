@@ -1,6 +1,12 @@
 # QX-Splash-AdBlock · 配置方法
 
-一份**大肥鱼**写的、面向 **Quantumult X** 的开屏广告拦截规则集（聚合 hwind / 墨鱼 / 神机 / 运营商广告 / 番茄小说 / AWAvenue）。
+一份面向 **Quantumult X** 与 **Shadowrocket** 的开屏广告拦截规则集（聚合 hwind2021 / 墨鱼 / 神机 DivineEngine / 运营商广告 / 番茄小说 / AWAvenue）。
+
+## 零、规则规模
+
+每日由 GitHub Actions 重建合并快照：共去重分流规则 **1745** 条（HOST 923 / HOST-SUFFIX 723 / HOST-KEYWORD 34 / IP-CIDR 60 / IP6-CIDR 4 / USER-AGENT 1），URL 重写 **685** 条，MITM 主机 **472** 个。
+
+规则来源与许可见 [NOTICE.md](NOTICE.md)，版本更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 一、Quantumult X
 
@@ -11,14 +17,15 @@
 | 懒人配置（无节点，装了就能用） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy.conf` |
 | 懒人配置·海外分流版（需机场订阅） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy-Global.conf` |
 | 分流规则快照（无需 MITM） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Splash-AdBlock.list` |
-| 重写规则快照（需 MITM） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Splash-Rewrite.conf` |
+| 重写规则快照（需 MITM，末尾自带主机名） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Splash-Rewrite.conf` |
+| MITM 主机名清单（可选单独订阅） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-MITM-Hosts.conf` |
 
 ### 配置步骤
 
 **方式 A · 一键导入懒人配置（推荐）**
 
 1. QX → 右下角「风车」→「配置文件」→ 右上角 `+` →「从 URL 下载」→ 粘贴上面的 `QX-Lazy.conf`（想海外走节点就用 `QX-Lazy-Global.conf`）。
-2. 想让「秒跳过」生效：设置 → MITM → 开启 → 安装并信任证书。
+2. 想让「秒跳过」生效：设置 → MITM → 开启 → 安装并信任证书（重写文件末尾已带 `hostname`，QX 会自动合并，无需再单独导入主机名）。
 
 **方式 B · 只订阅快照**
 
@@ -28,7 +35,7 @@
 ### 注意
 
 - ⚠️ 导入「整份配置」会**替换你现有的全部配置**（节点、策略组、分流等），导入前先长按现有配置导出备份。只想合并规则：把 `[filter_remote]`、`[rewrite_remote]`、`[mitm]` 三段复制进你自己的 `.conf`。
-- 分流版导入后，请把 `[server_remote]` 里的占位注释换成自己的机场订阅链接，否则海外无节点可用。
+- 两份懒人配置**都只订阅本仓库的合并快照**（已做安全过滤与去重），不再直连各家上游原始规则；`[server_remote]` 默认为空，海外分流版请填入你自己的机场订阅，否则海外无节点可用。
 - 只想国内纯净去开屏、没有节点 → 用 `QX-Lazy.conf`；要海外走代理 → 用 `QX-Lazy-Global.conf`，两份互相独立。
 - 不想解密流量可只用分流（方式 B 第 1 步），或把 `[rewrite_remote]` 各条 `enabled` 改为 `false`。
 
@@ -41,13 +48,11 @@
 
 导入步骤与注意事项见 [shadowrocket/README.md](shadowrocket/README.md)。
 
-## 三、更新
+## 三、更新机制
 
-懒人配置直接订阅各家上游原始规则：hwind 的 Splash-Killer / BlockHttpDNS / AdBlock-Splash、墨鱼 StartUpAds、神机 Advertising、番茄 FanQieNovel、[AWAvenue Ads Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（完整版），外加自建的运营商广告列表与 MITM 主机名列表。每条都写了 `update-interval=86400`，由 QX 每天自己拉上游最新版，导入后无需重新导入。
-
-仓库里的快照（`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` 与 Shadowrocket 两件）由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成，供不想配多条订阅、或要用小火箭版的人使用。
-
-本仓库的合并快照（`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf`），由 GitHub Actions 每天 04:00（UTC+8）跟随上游重建，供「方式 B」手动订阅用；快照里引用的第三方 JS 已镜像到 `scripts/js/`，上游删库也不受影响（见 [NOTICE.md](NOTICE.md)）。懒人配置走上游链接时，脚本由上游实时提供。
+- **懒人配置 / 快照订阅**：都指向本仓库合并快照，`update-interval=86400`，QX / Shadowrocket 每天自动拉取最新版，导入后无需重新导入。
+- **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 两件，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
+- **脚本防投毒**：快照里引用的第三方 JS 已镜像到 `scripts/js/`（见 [NOTICE.md](NOTICE.md)）。日常构建**只读**这些已提交镜像，不会自动覆盖；确需刷新上游脚本时，手动运行工作流并勾选 `sync_js`（或本地 `QX_SYNC_JS=1 python scripts/build.py`）后人工审核改动，避免上游被篡改时静默上线。
 
 ---
 

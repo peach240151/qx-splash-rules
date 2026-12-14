@@ -4,7 +4,12 @@ on:
   schedule:
     # 04:00 Asia/Shanghai (UTC+8) every day
     - cron: '0 20 * * *'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      sync_js:
+        description: "同时刷新 scripts/js/ 第三方脚本镜像（会改动已提交脚本，需人工审核 diff）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,7 +33,127 @@ jobs:
       - name: Rebuild rules from upstream
         env:
           QX_ROOT: ${{ github.workspace }}
+          QX_SYNC_JS: ${{ (github.event_name == 'workflow_dispatch' && inputs.sync_js) && '1' || '0' }}
         run: python scripts/build.py
+
+      - name: Validate generated snapshots (guard against regressions)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import re, sys, os
+          sys.path.insert(0, 'scripts')
+          import build
+
+          errs = []
+
+          # 1) 输出文件存在且非空
+          req_files = [
+              'QX-Splash-AdBlock.list', 'QX-Splash-Rewrite.conf', 'QX-MITM-Hosts.conf',
+              'shadowrocket/Shadowrocket-AdBlock.conf', 'shadowrocket/Shadowrocket-AdBlock.list',
+          ]
+          for f in req_files:
+              if not os.path.exists(f) or os.path.getsize(f) < 200:
+                  errs.append(f'{f} missing or too small')
+          if errs:
+              print('\n'.join(errs)); sys.exit(1)
+
+          # 2) Shadowrocket: 禁 QX 专用动作、仅允许原生 "<pat> - <reject*>"、正则可编译
+          bad_qx_act = re.compile(r'(?:url|-)\s+(script-\S+|response-body|response-header|jsonjq-\S+|request-body)')
+          sr_rw_count = 0
+          sr_rule_count = 0
+          sr_mitm_hosts = []
+          sec = ''
+          for i, raw in enumerate(open('shadowrocket/Shadowrocket-AdBlock.conf', encoding='utf-8'), 1):
+              s = raw.strip()
+              if not s or s.startswith('#'):
+                  continue
+              if s.startswith('[') and s.endswith(']'):
+                  sec = s
+                  continue
+              if bad_qx_act.search(s):
+                  errs.append(f'Shadowrocket-AdBlock.conf:{i} QX-only action leaked: {s[:80]}')
+              if sec == '[Rule]' and not s.startswith('FINAL,'):
+                  sr_rule_count += 1
+              elif sec == '[URL Rewrite]':
+                  sr_rw_count += 1
+                  parts = s.rsplit(' - ', 1)
+                  if len(parts) != 2 or parts[1].strip() not in build.SR_RW_ACTIONS:
+                      errs.append(f'Shadowrocket-AdBlock.conf:{i} non-native rewrite syntax: {s[:80]}')
+                  else:
+                      try:
+                          re.compile(parts[0].strip())
+                      except re.error as e:
+                          errs.append(f'Shadowrocket-AdBlock.conf:{i} invalid regex: {e}')
+              elif sec == '[MITM]' and s.lower().startswith('hostname'):
+                  sr_mitm_hosts = [h.strip() for h in s.split('=', 1)[1].split(',') if h.strip()]
+
+          # 3) QX 重写: 正则合法、无坏字符类、无 offtopic 泄漏、JS 镜像完整无孤儿
+          badcls = re.compile(r'\[[^]]*\\[wdsWDS]-\.')
+          qx_rw_count = 0
+          used_js = set()
+          for i, raw in enumerate(open('QX-Splash-Rewrite.conf', encoding='utf-8'), 1):
+              s = raw.strip()
+              if ' url ' in s and not s.startswith('#') and not s.lower().startswith('hostname'):
+                  qx_rw_count += 1
+                  pat = re.split(r'\s+url\s+', s, maxsplit=1)[0].strip()
+                  if badcls.search(pat):
+                      errs.append(f'QX-Splash-Rewrite.conf:{i} bad char class: {pat[:60]}')
+                  try:
+                      re.compile(pat)
+                  except re.error as e:
+                      errs.append(f'QX-Splash-Rewrite.conf:{i} invalid regex: {e}: {pat[:60]}')
+                  s_norm = s.lower().replace('\\.', '.')
+                  for ot in build.OFFTOPIC_HOSTS:
+                      if ot in s_norm:
+                          errs.append(f'QX-Splash-Rewrite.conf:{i} offtopic leaked ({ot}): {s[:80]}')
+                  for m in re.finditer(r'scripts/js/([\w.\-]+\.js)', s):
+                      used_js.add(m.group(1))
+
+          js_dir = 'scripts/js'
+          disk_js = {f for f in os.listdir(js_dir) if f.endswith('.js')} if os.path.isdir(js_dir) else set()
+          missing_js = sorted(used_js - disk_js)
+          orphan_js = sorted(disk_js - used_js)
+          if missing_js:
+              errs.append(f'missing scripts/js mirrors: {missing_js}')
+          if orphan_js:
+              errs.append(f'orphan scripts/js files: {orphan_js}')
+
+          # 4) MITM 主机合法性 & 零敏感域/零 offtopic
+          qx_mitm_hosts = []
+          for raw in open('QX-MITM-Hosts.conf', encoding='utf-8'):
+              if raw.strip().lower().startswith('hostname'):
+                  qx_mitm_hosts = [h.strip() for h in raw.split('=', 1)[1].split(',') if h.strip()]
+                  break
+          for name, hosts in [('QX-MITM-Hosts.conf', qx_mitm_hosts), ('Shadowrocket [MITM]', sr_mitm_hosts)]:
+              if not hosts:
+                  errs.append(f'{name} empty hostname list')
+              for h in hosts:
+                  if not build._valid_hostname_token(h):
+                      errs.append(f'{name} invalid hostname token: {h}')
+                  reason = build.bad_host(h)
+                  if reason:
+                      errs.append(f'{name} sensitive/bad host ({reason}): {h}')
+                  if h.lower() in build.OFFTOPIC_HOSTS:
+                      errs.append(f'{name} offtopic host leaked: {h}')
+
+          # 5) README 统计数字一致性
+          qx_filter_count = sum(
+              1 for l in open('QX-Splash-AdBlock.list', encoding='utf-8')
+              if l.strip() and not l.strip().startswith('#')
+          )
+          rd = open('README.md', encoding='utf-8').read()
+          expect_qx = f'共去重分流规则 **{qx_filter_count}** 条'
+          if expect_qx not in rd or f'URL 重写 **{qx_rw_count}** 条，MITM 主机 **{len(qx_mitm_hosts)}** 个' not in rd:
+              errs.append('README.md stats out of sync with snapshots')
+          srd = open('shadowrocket/README.md', encoding='utf-8').read()
+          expect_sr = f'规则 **{sr_rule_count}** 条｜URL 重写 **{sr_rw_count}** 条｜MITM 主机 **{len(sr_mitm_hosts)}** 个'
+          if expect_sr not in srd:
+              errs.append(f'shadowrocket/README.md stats out of sync (expected: {expect_sr})')
+
+          if errs:
+              print('\n'.join(errs)); sys.exit(1)
+          print(f'validation OK (filter={qx_filter_count}, qx_rw={qx_rw_count}, qx_mh={len(qx_mitm_hosts)}, sr_rw={sr_rw_count}, sr_mh={len(sr_mitm_hosts)}, js={len(used_js)})')
+          PY
 
       - name: Commit changes if any
         run: |

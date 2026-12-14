@@ -36,6 +36,14 @@
 
 这些脚本在 Quantumult X 本地执行，可读取解密后的请求/响应报文。请仅在信任上述来源时启用。
 
+## 安全策略（敏感域名不做 MITM）
+
+构建时对 MITM 主机名与重写做统一安全过滤，命中以下任一类别即**不解密、不落地其重写**：
+银行（ccb/boc/icbc/… 及 955xx，并按 DNS 标签识别 `bank`）、政务（`gov.cn`/`nhsa`/`122.gov`）、医疗（`91160`/`hospital`/`dxy`/`medlive`/`medsci`/`haodf`/`jk.cn`…）、
+支付（`unionpay`/`alipay`/`tenpay`/`paypal`…，并按 DNS 标签识别 `pay`）、**证券基金**（`eastmoney`/`chinastock`/`10jqka`/`xueqiu`/`jr.jd.com`…）、
+**邮箱**（`mail.163.com`/`mail.10086.cn`/`mail.qq.com`…）、**SSO 登录**（`sso.ifanr.com`/`passport.`/`oauth.`）、**网盘**（`pan.baidu.com`）。
+同时剔除：主机被分流层 `REJECT` 的重写（TLS 握手前已断，MITM 永不触发）、纯明文 `http://` 重写对应的 MITM 主机、以及 `testflight.apple.com`/`beta-api.crunchyroll.com`/`itunes.apple.com` 等与去开屏无关的规则。
+
 ## 本仓库自身
 
 本仓库的脚本、配置骨架与文档编排代码采用 MIT 许可（见 LICENSE）。规则数据不在 MIT 覆盖范围内。
@@ -48,7 +56,7 @@
 - `ddgksf2013/Scripts`（多为 `master` 分支下的 js，如 coolapk.js、startup.js、zhihu_openads.js 等）
 - `app2smile/rules`（`js/baidumap.js`）
 
-`scripts/build.py` 每次构建会自动同步这些文件：下载失败时沿用仓库已有镜像，网络仍失败才回退指向上游地址。
+`scripts/js/` 是**已提交的镜像**。日常 GitHub Actions 构建**只读**这里、不会自动覆盖（防止上游脚本被投毒时静默上线）；快照里引用的第三方 JS 一律指向本仓库镜像地址，缺失时保留上游地址并告警。确需刷新上游脚本时，手动触发工作流并勾选 `sync_js`（或本地 `QX_SYNC_JS=1 python scripts/build.py`），人工审核 diff 后再提交。
 
 ## 已停用脚本（永不触发的规则）
 
