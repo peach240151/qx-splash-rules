@@ -48,7 +48,8 @@ jobs:
 
           # 1) 输出文件存在且非空
           req_files = [
-              'QX-Splash-AdBlock.list', 'QX-Splash-Rewrite.conf', 'QX-MITM-Hosts.conf', 'QX-Lazy-Local.conf',
+              'QX-Splash-AdBlock.list', 'QX-Splash-Rewrite.conf', 'QX-MITM-Hosts.conf',
+              'QX-Lazy-Local.conf', 'QX-Lazy-Global-Local.conf',
               'shadowrocket/Shadowrocket-AdBlock.conf', 'shadowrocket/Shadowrocket-AdBlock.list',
           ]
           for f in req_files:
@@ -125,56 +126,62 @@ jobs:
                   qx_mitm_hosts = [h.strip() for h in raw.split('=', 1)[1].split(',') if h.strip()]
                   break
 
-          # 4b) QX-Lazy-Local.conf：零远程/上游链接、全量内联、纯本地重写、MITM 合法
-          ll_sec = ''
-          ll_filter_reject = 0
-          ll_filter_tail = ''
-          ll_rw_count = 0
-          ll_mitm_hosts = []
-          for i, raw in enumerate(open('QX-Lazy-Local.conf', encoding='utf-8'), 1):
-              s = raw.strip()
-              if not s or s.startswith('#'):
-                  continue
-              if s.startswith('[') and s.endswith(']'):
-                  ll_sec = s.lower()
-                  continue
-              if ll_sec in ('[filter_remote]', '[rewrite_remote]'):
-                  errs.append(f'QX-Lazy-Local.conf:{i} must not have remote entries in {ll_sec}: {s[:80]}')
-              elif ll_sec == '[general]' and s.lower().startswith('resource_parser_url'):
-                  errs.append(f'QX-Lazy-Local.conf:{i} must not reference resource_parser_url')
-              elif ll_sec == '[filter_local]':
-                  ll_filter_tail = s.lower()
-                  if s.upper().endswith(',REJECT'):
-                      ll_filter_reject += 1
-              elif ll_sec == '[rewrite_local]':
-                  if ' url ' not in s:
-                      errs.append(f'QX-Lazy-Local.conf:{i} invalid rewrite line: {s[:80]}')
+          # 4b) 本地单文件配置（国内直连版 / 海外分流版）：零远程/上游链接、全量内联、纯本地重写、MITM 合法
+          ll_stats = {}
+          for ll_file, ll_expect_tail in [('QX-Lazy-Local.conf', 'final, direct'), ('QX-Lazy-Global-Local.conf', 'final, proxy')]:
+              ll_sec = ''
+              ll_filter_reject = 0
+              ll_filter_tail = ''
+              ll_rw_count = 0
+              ll_mitm_hosts = []
+              for i, raw in enumerate(open(ll_file, encoding='utf-8'), 1):
+                  s = raw.strip()
+                  if not s or s.startswith('#'):
                       continue
-                  ll_rw_count += 1
-                  pat, rhs = re.split(r'\s+url\s+', s, maxsplit=1)
-                  pat, rhs = pat.strip(), rhs.strip()
-                  act = rhs.split()[0] if rhs else ''
-                  if act.startswith('script-') or 'http://' in rhs or 'https://' in rhs:
-                      errs.append(f'QX-Lazy-Local.conf:{i} remote script/URL leaked: {s[:80]}')
-                  if badcls.search(pat):
-                      errs.append(f'QX-Lazy-Local.conf:{i} bad char class: {pat[:60]}')
-                  try:
-                      re.compile(pat)
-                  except re.error as e:
-                      errs.append(f'QX-Lazy-Local.conf:{i} invalid regex: {e}: {pat[:60]}')
-                  s_norm = s.lower().replace('\\.', '.')
-                  for ot in build.OFFTOPIC_HOSTS:
-                      if ot in s_norm:
-                          errs.append(f'QX-Lazy-Local.conf:{i} offtopic leaked ({ot}): {s[:80]}')
-              elif ll_sec == '[mitm]' and s.lower().startswith('hostname'):
-                  ll_mitm_hosts = [h.strip() for h in s.split('=', 1)[1].split(',') if h.strip()]
+                  if s.startswith('[') and s.endswith(']'):
+                      ll_sec = s.lower()
+                      continue
+                  if ll_sec in ('[filter_remote]', '[rewrite_remote]'):
+                      errs.append(f'{ll_file}:{i} must not have remote entries in {ll_sec}: {s[:80]}')
+                  elif ll_sec == '[general]' and s.lower().startswith('resource_parser_url'):
+                      errs.append(f'{ll_file}:{i} must not reference resource_parser_url')
+                  elif ll_sec == '[filter_local]':
+                      ll_filter_tail = s.lower()
+                      if s.upper().endswith(',REJECT'):
+                          ll_filter_reject += 1
+                  elif ll_sec == '[rewrite_local]':
+                      if ' url ' not in s:
+                          errs.append(f'{ll_file}:{i} invalid rewrite line: {s[:80]}')
+                          continue
+                      ll_rw_count += 1
+                      pat, rhs = re.split(r'\s+url\s+', s, maxsplit=1)
+                      pat, rhs = pat.strip(), rhs.strip()
+                      act = rhs.split()[0] if rhs else ''
+                      if act.startswith('script-') or 'http://' in rhs or 'https://' in rhs:
+                          errs.append(f'{ll_file}:{i} remote script/URL leaked: {s[:80]}')
+                      if badcls.search(pat):
+                          errs.append(f'{ll_file}:{i} bad char class: {pat[:60]}')
+                      try:
+                          re.compile(pat)
+                      except re.error as e:
+                          errs.append(f'{ll_file}:{i} invalid regex: {e}: {pat[:60]}')
+                      s_norm = s.lower().replace('\\.', '.')
+                      for ot in build.OFFTOPIC_HOSTS:
+                          if ot in s_norm:
+                              errs.append(f'{ll_file}:{i} offtopic leaked ({ot}): {s[:80]}')
+                  elif ll_sec == '[mitm]' and s.lower().startswith('hostname'):
+                      ll_mitm_hosts = [h.strip() for h in s.split('=', 1)[1].split(',') if h.strip()]
 
-          if ll_filter_tail != 'final, direct':
-              errs.append(f'QX-Lazy-Local.conf [filter_local] must end with "final, direct" (got: {ll_filter_tail})')
-          if ll_rw_count == 0:
-              errs.append('QX-Lazy-Local.conf [rewrite_local] is empty')
+              if ll_filter_tail != ll_expect_tail:
+                  errs.append(f'{ll_file} [filter_local] must end with "{ll_expect_tail}" (got: {ll_filter_tail})')
+              if ll_rw_count == 0:
+                  errs.append(f'{ll_file} [rewrite_local] is empty')
+              ll_stats[ll_file] = dict(reject=ll_filter_reject, rw=ll_rw_count, mh=len(ll_mitm_hosts), hosts=ll_mitm_hosts)
 
-          for name, hosts in [('QX-MITM-Hosts.conf', qx_mitm_hosts), ('QX-Lazy-Local.conf [mitm]', ll_mitm_hosts), ('Shadowrocket [MITM]', sr_mitm_hosts)]:
+          for name, hosts in [('QX-MITM-Hosts.conf', qx_mitm_hosts),
+                              ('QX-Lazy-Local.conf [mitm]', ll_stats['QX-Lazy-Local.conf']['hosts']),
+                              ('QX-Lazy-Global-Local.conf [mitm]', ll_stats['QX-Lazy-Global-Local.conf']['hosts']),
+                              ('Shadowrocket [MITM]', sr_mitm_hosts)]:
               if not hosts:
                   errs.append(f'{name} empty hostname list')
               for h in hosts:
@@ -191,8 +198,9 @@ jobs:
               1 for l in open('QX-Splash-AdBlock.list', encoding='utf-8')
               if l.strip() and not l.strip().startswith('#')
           )
-          if ll_filter_reject != qx_filter_count:
-              errs.append(f'QX-Lazy-Local.conf reject rule count mismatch: {ll_filter_reject} != {qx_filter_count}')
+          for ll_file, st in ll_stats.items():
+              if st['reject'] != qx_filter_count:
+                  errs.append(f'{ll_file} reject rule count mismatch: {st["reject"]} != {qx_filter_count}')
           rd = open('README.md', encoding='utf-8').read()
           expect_qx = f'共去重分流规则 **{qx_filter_count}** 条'
           if expect_qx not in rd or f'URL 重写 **{qx_rw_count}** 条，MITM 主机 **{len(qx_mitm_hosts)}** 个' not in rd:
@@ -204,7 +212,7 @@ jobs:
 
           if errs:
               print('\n'.join(errs)); sys.exit(1)
-          print(f'validation OK (filter={qx_filter_count}, qx_rw={qx_rw_count}, qx_mh={len(qx_mitm_hosts)}, ll_rw={ll_rw_count}, ll_mh={len(ll_mitm_hosts)}, sr_rw={sr_rw_count}, sr_mh={len(sr_mitm_hosts)}, js={len(used_js)})')
+          print(f'validation OK (filter={qx_filter_count}, qx_rw={qx_rw_count}, qx_mh={len(qx_mitm_hosts)}, ll_rw={ll_stats["QX-Lazy-Local.conf"]["rw"]}, ll_mh={ll_stats["QX-Lazy-Local.conf"]["mh"]}, gl_rw={ll_stats["QX-Lazy-Global-Local.conf"]["rw"]}, gl_mh={ll_stats["QX-Lazy-Global-Local.conf"]["mh"]}, sr_rw={sr_rw_count}, sr_mh={len(sr_mitm_hosts)}, js={len(used_js)})')
           PY
 
       - name: Commit changes if any

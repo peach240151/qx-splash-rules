@@ -22,9 +22,10 @@
 - `QX-Splash-Rewrite.conf`：685 条。
 - `QX-MITM-Hosts.conf`：472 个主机（原 418）。
 - `QX-Lazy-Local.conf`：新增纯本地单文件懒人配置，全量内联 1745 条分流规则、669 条 QX 原生重写与 467 个收敛 MITM 主机，零 `[filter_remote]` / `[rewrite_remote]`、零远程脚本或上游链接，离线导入即用。
+- `QX-Lazy-Global-Local.conf`：新增**海外分流·本地单文件**版，同样全量内联 1745 条分流规则 / 669 条原生重写 / 467 个 MITM 主机、零上游或远程链接；默认 `final, proxy`（国内 `geoip,cn` 直连、其余走代理），机场订阅与 `proxy` 策略组由用户自填。
 - `shadowrocket/Shadowrocket-AdBlock.conf`：规则 1745 + 重写 653（**按白名单**只保留 `reject`/`reject-200`/`reject-img`/`reject-dict` 并转为原生 `<pattern> - <action>` 语法，剔除 32 条 QX 专用动作；`[MITM]` 独立收拢至 459 个主机；`dns-server` 替换 `114.114.114.114` 为 `180.184.1.1`）。
 - `QX-Lazy.conf` / `QX-Lazy-Global.conf`：改为只订阅本仓库合并快照，不再直连上游、不再重复订阅 MITM 主机；`QX-Lazy.conf` 移除不再需要的 `resource_parser_url`。
 
 ### 自动化
-- 工作流构建后**校验步骤**全面加固：校验 Shadowrocket 原生重写语法与零 QX 动作泄漏、QX 重写正则与坏字符类、零 offtopic 泄漏、MITM 主机合法性与零敏感域、JS 镜像完整且无孤儿、以及 README 统计数字一致性。
+- 工作流构建后**校验步骤**全面加固：校验 Shadowrocket 原生重写语法与零 QX 动作泄漏、QX 重写正则与坏字符类、零 offtopic 泄漏、MITM 主机合法性与零敏感域、JS 镜像完整且无孤儿、以及 README 统计数字一致性；两个本地单文件版（`QX-Lazy-Local.conf` / `QX-Lazy-Global-Local.conf`）均校验零远程/上游链接、内联分流条数与快照一致、结尾分别为 `final, direct` / `final, proxy`。
 - `workflow_dispatch` 新增 `sync_js` 开关用于人工刷新脚本镜像。

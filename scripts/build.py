@@ -1081,16 +1081,8 @@ def emit(r):
         local_rw_body.extend(lines)
 
     local_filter_body = '\n'.join(body).rstrip('\n')
-    local_lazy_txt = (
-        '# ============================================================\n'
-        '# NAME: QX-Lazy-Local\n'
-        '# DESC: Quantumult X 本地单文件懒人配置（全量规则内联，不引用任何上游或远程链接，离线导入即用）\n'
-        '# STATS: 分流规则 %d 条（全 REJECT）｜本地原生重写 %d 条（已剔除 %d 条需远程拉取的 JS 脚本）｜MITM 主机 %d 个\n'
-        % (total, local_rw_count, local_skipped_script, local_mh) +
-        '# USAGE: QX → 右下角「风车」→「配置文件」→ 右上角「+」→ 导入本文件（或本地直接打开）；\n'
-        '#        如需重写生效，请开启 MITM 并安装信任证书。本配置默认直连（final, direct），不接管代理。\n'
-        '# UPDATED: %s (auto-sync)\n' % today +
-        '# ============================================================\n\n'
+    _common_stats = (total, local_rw_count, local_skipped_script, local_mh)
+    _common_general = (
         '[general]\n'
         'network_check_url = http://www.apple.com/library/test/success.html\n'
         'server_check_url = http://cp.cloudflare.com/generate_204\n'
@@ -1109,7 +1101,8 @@ def emit(r):
         'server=/*.dl.playstation.net/119.29.29.29\n'
         'circumvent-ipv4-answer = 127.0.0.1, 0.0.0.0, 61.160.148.90, 182.43.124.6, 124.236.16.201, 39.102.194.95, 106.74.25.198, 183.192.65.101, 36.135.17.248, 36.135.82.110, 39.105.1.17, 39.130.181.72, 39.130.181.73, 39.173.74.185, 47.92.198.202, 111.22.226.1, 111.28.0.32, 111.31.192.110, 111.44.246.131, 111.56.127.216, 111.63.132.170, 112.15.232.43, 112.17.14.211, 112.54.50.50, 117.156.25.11, 117.187.6.14, 117.187.10.42, 120.202.17.103, 120.204.204.201, 120.209.204.204, 120.222.19.204, 121.4.135.105, 183.203.36.19, 183.203.36.36, 183.207.72.18, 183.213.92.2, 183.220.145.129, 183.252.183.9, 211.137.54.227, 211.137.117.149, 211.137.133.69, 211.138.218.190, 211.139.25.61, 211.139.145.129, 218.201.25.129, 218.201.25.130, 218.203.122.98, 221.130.39.3, 221.180.160.221\n'
         'circumvent-ipv6-answer = ::\n\n'
-        '[server_remote]\n\n'
+    )
+    _common_tail = (
         '[filter_remote]\n\n'
         '[rewrite_remote]\n\n'
         '[server_local]\n\n'
@@ -1125,7 +1118,8 @@ def emit(r):
         'ip-cidr, 224.0.0.0/4, direct\n'
         'ip6-cidr, fe80::/10, direct\n'
         'geoip, cn, direct\n'
-        'final, direct\n\n'
+    )
+    _common_rw_mitm = (
         '[rewrite_local]\n'
         + '\n'.join(local_rw_body).lstrip('\n').rstrip('\n') + '\n\n'
         '[task_local]\n\n'
@@ -1134,8 +1128,53 @@ def emit(r):
         'skip_validating_cert = false\n'
         'hostname = ' + ', '.join(local_keep_hosts) + '\n'
     )
+
+    # 国内直连版（无节点、装了就能用）
+    local_lazy_txt = (
+        '# ============================================================\n'
+        '# NAME: QX-Lazy-Local\n'
+        '# DESC: Quantumult X 国内直连·本地单文件懒人配置（全量规则内联，不引用任何上游或远程链接，离线导入即用）\n'
+        '# STATS: 分流规则 %d 条（全 REJECT）｜本地原生重写 %d 条（已剔除 %d 条需远程拉取的 JS 脚本）｜MITM 主机 %d 个\n'
+        % _common_stats +
+        '# USAGE: QX → 右下角「风车」→「配置文件」→ 右上角「+」→ 导入本文件（或本地直接打开）；\n'
+        '#        如需重写生效，请开启 MITM 并安装信任证书。本配置默认直连（final, direct），不接管代理。\n'
+        '# UPDATED: %s (auto-sync)\n' % today +
+        '# ============================================================\n\n'
+        + _common_general +
+        '[server_remote]\n\n'
+        '[policy]\n\n'
+        + _common_tail +
+        'final, direct\n\n'
+        + _common_rw_mitm
+    )
     if write_if_changed(os.path.join(ROOT, 'QX-Lazy-Local.conf'), local_lazy_txt):
         changed.append('QX-Lazy-Local.conf')
+
+    # 海外分流版（国内直连、境外走代理；同样零上游/远程规则链接，机场订阅由用户自填）
+    local_global_txt = (
+        '# ============================================================\n'
+        '# NAME: QX-Lazy-Global-Local\n'
+        '# DESC: Quantumult X 海外分流·本地单文件懒人配置（全量规则内联，不引用任何上游或远程规则链接；国内直连、境外走代理）\n'
+        '# STATS: 分流规则 %d 条（全 REJECT）｜本地原生重写 %d 条（已剔除 %d 条需远程拉取的 JS 脚本）｜MITM 主机 %d 个\n'
+        % _common_stats +
+        '# USAGE: 1) 在 [server_remote] 填入你的机场订阅；2) 在 [policy] 定义名为 proxy 的策略组（或改 final 指向你的策略）；\n'
+        '#        3) QX →「风车」→「配置文件」→「+」→ 导入本文件。默认 final, proxy：国内 geoip,cn 直连，其余走代理。\n'
+        '# NOTE: 本文件不含任何上游规则或远程脚本链接；机场节点需你自行填写，未填则代理不可用（规则仍生效）。\n'
+        '# UPDATED: %s (auto-sync)\n' % today +
+        '# ============================================================\n\n'
+        + _common_general +
+        '[server_remote]\n'
+        '# 在此填入你的机场订阅（示例，取消注释并替换）：\n'
+        '# https://example.com/sub?token=xxx, tag=机场, enabled=true\n\n'
+        '[policy]\n'
+        '# 定义一个名为 proxy 的策略组供 final, proxy 使用（示例，取消注释并按需修改）：\n'
+        '# static=proxy, 机场, direct\n\n'
+        + _common_tail +
+        'final, proxy\n\n'
+        + _common_rw_mitm
+    )
+    if write_if_changed(os.path.join(ROOT, 'QX-Lazy-Global-Local.conf'), local_global_txt):
+        changed.append('QX-Lazy-Global-Local.conf')
 
     # ---------- 清理未被引用的孤儿/停用脚本镜像 ----------
     jsd = os.path.join(ROOT, 'scripts', 'js')
