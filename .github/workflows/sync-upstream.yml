@@ -144,7 +144,9 @@ jobs:
                   if ll_sec in ('[filter_remote]', '[rewrite_remote]'):
                       errs.append(f'{ll_file}:{i} must not have remote entries in {ll_sec}: {s[:80]}')
                   elif ll_sec == '[general]' and s.lower().startswith('resource_parser_url'):
-                      errs.append(f'{ll_file}:{i} must not reference resource_parser_url')
+                      # 允许且仅允许内置的官方资源解析器，防止塞入任意远程 JS
+                      if s.split('=', 1)[1].strip() != build.RESOURCE_PARSER_URL:
+                          errs.append(f'{ll_file}:{i} resource_parser_url must be the bundled parser ({build.RESOURCE_PARSER_URL}); got: {s[:120]}')
                   elif ll_sec == '[filter_local]':
                       ll_filter_tail = s.lower()
                       if s.upper().endswith(',REJECT'):

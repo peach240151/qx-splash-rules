@@ -1,5 +1,9 @@
 # 更新记录 / Changelog
 
+## 2026-12-14 本地单文件版内置资源解析器
+- 按需求给两个本地单文件版 `QX-Lazy-Local.conf` / `QX-Lazy-Global-Local.conf` 的 `[general]` 增加 `resource_parser_url`（KOP-XIAO `resource-parser.js`，pin commit），用于解析远程资源版本。`[filter_remote]` / `[rewrite_remote]` 仍为空，规则与重写依旧零远程依赖；该解析器可选、删除不影响分流/重写。
+- CI 校验相应放宽：允许且仅允许这一条已知 `resource_parser_url`，其他任意远程 JS 一律拦截。
+
 ## 2026-12 全量重构（按审计建议）
 
 ### 生成器 `scripts/build.py`

@@ -32,6 +32,10 @@ UA_QX = 'Quantumult-X/1.0'
 GH = 'https://raw.githubusercontent.com'
 CDN = 'https://cdn.jsdelivr.net/gh'
 
+# 资源解析器（QX 解析远程资源版本用）；本地单文件版仅内置这一条解析器 JS，
+# 不订阅任何上游规则/重写链接（resource_parser_url 不参与分流/重写规则内容）。
+RESOURCE_PARSER_URL = CDN + '/KOP-XIAO/QuantumultX@cce2996b0064361829b16c2866b5cfc98a1b13b9/Scripts/resource-parser.js'
+
 # 本仓库地址：用于把重写里引用的第三方 JS 指向仓库内镜像（scripts/js/）
 SELF_REPO = os.environ.get('GITHUB_REPOSITORY') or 'peach240151/qx-splash-rules'
 SELF_RAW = GH + '/' + SELF_REPO + '/main'
@@ -1084,6 +1088,7 @@ def emit(r):
     _common_stats = (total, local_rw_count, local_skipped_script, local_mh)
     _common_general = (
         '[general]\n'
+        'resource_parser_url = ' + RESOURCE_PARSER_URL + '\n'
         'network_check_url = http://www.apple.com/library/test/success.html\n'
         'server_check_url = http://cp.cloudflare.com/generate_204\n'
         'dns_exclusion_list = *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, *.cmbchina.com\n'
@@ -1133,7 +1138,7 @@ def emit(r):
     local_lazy_txt = (
         '# ============================================================\n'
         '# NAME: QX-Lazy-Local\n'
-        '# DESC: Quantumult X 国内直连·本地单文件懒人配置（全量规则内联，不引用任何上游或远程链接，离线导入即用）\n'
+        '# DESC: Quantumult X 国内直连·本地单文件懒人配置（全量规则内联，不订阅任何上游或远程规则/重写链接，仅内置资源解析器 JS，离线导入即用）\n'
         '# STATS: 分流规则 %d 条（全 REJECT）｜本地原生重写 %d 条（已剔除 %d 条需远程拉取的 JS 脚本）｜MITM 主机 %d 个\n'
         % _common_stats +
         '# USAGE: QX → 右下角「风车」→「配置文件」→ 右上角「+」→ 导入本文件（或本地直接打开）；\n'
@@ -1154,12 +1159,12 @@ def emit(r):
     local_global_txt = (
         '# ============================================================\n'
         '# NAME: QX-Lazy-Global-Local\n'
-        '# DESC: Quantumult X 海外分流·本地单文件懒人配置（全量规则内联，不引用任何上游或远程规则链接；国内直连、境外走代理）\n'
+        '# DESC: Quantumult X 海外分流·本地单文件懒人配置（全量规则内联，不订阅任何上游或远程规则/重写链接，仅内置资源解析器 JS；国内直连、境外走代理）\n'
         '# STATS: 分流规则 %d 条（全 REJECT）｜本地原生重写 %d 条（已剔除 %d 条需远程拉取的 JS 脚本）｜MITM 主机 %d 个\n'
         % _common_stats +
         '# USAGE: 1) 在 [server_remote] 填入你的机场订阅；2) 在 [policy] 定义名为 proxy 的策略组（或改 final 指向你的策略）；\n'
         '#        3) QX →「风车」→「配置文件」→「+」→ 导入本文件。默认 final, proxy：国内 geoip,cn 直连，其余走代理。\n'
-        '# NOTE: 本文件不含任何上游规则或远程脚本链接；机场节点需你自行填写，未填则代理不可用（规则仍生效）。\n'
+        '# NOTE: 本文件不含任何上游规则或远程重写脚本链接（仅内置一条资源解析器 JS）；机场节点需你自行填写，未填则代理不可用（规则仍生效）。\n'
         '# UPDATED: %s (auto-sync)\n' % today +
         '# ============================================================\n\n'
         + _common_general +
