@@ -15,9 +15,9 @@
 | 用途 | 地址 |
 |---|---|
 | 懒人配置（无节点，装了就能用） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy.conf` |
-| 本地单文件懒人配置（全量内联，不订阅上游/远程规则链接，内置资源解析器） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy-Local.conf` |
+| 懒人配置·三订阅直连版（分流/重写/MITM 三条本仓库订阅，内置资源解析器） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy-Local.conf` |
 | 懒人配置·海外分流版（需机场订阅） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy-Global.conf` |
-| 本地单文件·海外分流版（全量内联、不订阅上游/远程规则链接、内置资源解析器，机场订阅自填） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy-Global-Local.conf` |
+| 懒人配置·三订阅海外分流版（分流/重写/MITM 三条本仓库订阅，内置资源解析器，机场订阅自填） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lazy-Global-Local.conf` |
 | 分流规则快照（无需 MITM） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Splash-AdBlock.list` |
 | 重写规则快照（需 MITM，末尾自带主机名） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Splash-Rewrite.conf` |
 | MITM 主机名清单（可选单独订阅） | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-MITM-Hosts.conf` |
@@ -26,7 +26,9 @@
 
 **方式 A · 一键导入懒人配置（推荐）**
 
-1. QX → 右下角「风车」→「配置文件」→ 右上角 `+` →「从 URL 下载」→ 粘贴上面的 `QX-Lazy.conf`（离线/无远程依赖可直接下载导入 `QX-Lazy-Local.conf`；想海外走节点就用 `QX-Lazy-Global.conf`，若还要零上游/远程链接则用 `QX-Lazy-Global-Local.conf`）。
+1. QX → 右下角「风车」→「配置文件」→ 右上角 `+` →「从 URL 下载」→ 粘贴上面的懒人配置链接：
+   - 国内纯去广告：`QX-Lazy.conf`（两条订阅），或带独立 MITM 订阅与资源解析器的 `QX-Lazy-Local.conf`（分流 + 重写 + MITM 三条订阅）。
+   - 海外走代理：`QX-Lazy-Global.conf`（附带 ConnersHua 国内外分流），或仅订本仓库三条地址、靠 `geoip,cn` 直连 + `final, proxy` 的精简版 `QX-Lazy-Global-Local.conf`。
 2. 想让「秒跳过」生效：设置 → MITM → 开启 → 安装并信任证书（重写文件末尾已带 `hostname`，QX 会自动合并，无需再单独导入主机名）。
 
 **方式 B · 只订阅快照**
@@ -37,10 +39,10 @@
 ### 注意
 
 - ⚠️ 导入「整份配置」会**替换你现有的全部配置**（节点、策略组、分流等），导入前先长按现有配置导出备份。只想合并规则：把 `[filter_remote]`、`[rewrite_remote]`、`[mitm]` 三段复制进你自己的 `.conf`。
-- 两份懒人配置**都只订阅本仓库的合并快照**（已做安全过滤与去重），不再直连各家上游原始规则；`[server_remote]` 默认为空，海外分流版请填入你自己的机场订阅，否则海外无节点可用。
-- **`QX-Lazy-Local.conf`（国内直连）/ `QX-Lazy-Global-Local.conf`（海外分流）为纯本地单文件版**：将分流规则、QX 原生重写与收敛后的 MITM 主机全部内联，**`[filter_remote]` / `[rewrite_remote]` 为空、不含任何上游规则或远程重写脚本链接**（自动剔除需联网加载的 `script-*` 规则并同步收拢 MITM）；`[general]` 仅内置一条 `resource_parser_url` 资源解析器 JS（用于解析远程资源版本，可删除，不影响规则）。适合无代理/直连 GitHub 受限环境直接本地导入；如需自动更新规则，可按需重新导入最新版或改用对应的远程版 `QX-Lazy.conf` / `QX-Lazy-Global.conf`。
-- **海外分流·本地版** `QX-Lazy-Global-Local.conf` 默认 `final, proxy`：国内 `geoip,cn` 直连、其余走代理。因不含任何远程规则链接，**机场落点需你在 `[server_remote]` 自填订阅、并在 `[policy]` 定义名为 `proxy` 的策略组**（或把 `final` 改成你的策略名）；未填则代理不可用，但去广告规则仍生效。
-- 只想国内纯净去开屏、没有节点 → 用 `QX-Lazy.conf`；要海外走代理 → 用 `QX-Lazy-Global.conf`；既要海外分流又要本地单文件 → 用 `QX-Lazy-Global-Local.conf`。三者互相独立。
+- 懒人配置**都只订阅本仓库的合并快照**（已做安全过滤与去重），不再直连各家上游原始去广告规则；`[server_remote]` 默认为空，海外分流版请填入你自己的机场订阅，否则海外无节点可用。
+- **`QX-Lazy-Local.conf`（国内直连）/ `QX-Lazy-Global-Local.conf`（海外分流）为三订阅懒人配置**：显式订阅本仓库的**分流（`QX-Splash-AdBlock.list`）+ 重写（`QX-Splash-Rewrite.conf`）+ MITM 主机（`QX-MITM-Hosts.conf`）**三条地址，并在 `[general]` 内置 `resource_parser_url` 资源解析器，不订阅任何第三方上游规则。
+- **三订阅海外分流版** `QX-Lazy-Global-Local.conf` 默认 `final, proxy`（国内 `geoip,cn` 直连、其余走代理），**机场落点需你在 `[server_remote]` 自填订阅、并在 `[policy]` 定义名为 `proxy` 的策略组**（或把 `final` 改成你的策略名）；未填则代理不可用，但去广告规则仍生效。
+- 国内直连版与海外分流版互相独立，按需择一导入即可。
 - 不想解密流量可只用分流（方式 B 第 1 步），或把 `[rewrite_remote]` 各条 `enabled` 改为 `false`。
 
 ## 二、Shadowrocket（小火箭）
@@ -56,7 +58,7 @@
 
 - **懒人配置 / 快照订阅**：都指向本仓库合并快照，`update-interval=86400`，QX / Shadowrocket 每天自动拉取最新版，导入后无需重新导入。
 - **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 两件，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
-- **本地单文件版重建**：`QX-Lazy-Local.conf` 与 `QX-Lazy-Global-Local.conf` 随每日快照一同自动重建提交，保证本地内联规则与仓库快照同步。
+- **三订阅懒人配置同步**：`QX-Lazy-Local.conf` 与 `QX-Lazy-Global-Local.conf` 随每日构建同步更新头部统计与订阅校验，导入后每天自动拉取最新分流、重写与 MITM 主机清单。
 - **脚本防投毒**：快照里引用的第三方 JS 已镜像到 `scripts/js/`（见 [NOTICE.md](NOTICE.md)）。日常构建**只读**这些已提交镜像，不会自动覆盖；确需刷新上游脚本时，手动运行工作流并勾选 `sync_js`（或本地 `QX_SYNC_JS=1 python scripts/build.py`）后人工审核改动，避免上游被篡改时静默上线。
 
 ---

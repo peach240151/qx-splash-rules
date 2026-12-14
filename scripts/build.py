@@ -1050,42 +1050,8 @@ def emit(r):
     if write_if_changed(os.path.join(ROOT, 'QX-Splash-Rewrite.conf'), rwconf_txt):
         changed.append('QX-Splash-Rewrite.conf')
 
-    # ---------- QX-Lazy-Local.conf（全量内联单文件懒人配置，零上游/远程链接） ----------
-    local_rw_blocks = []
-    local_rw_pats = []
-    local_rw_count = 0
-    local_skipped_script = 0
-    for label, lines in r['rw_blocks']:
-        kept = []
-        for s in lines:
-            parts = re.split(r'\s+url\s+', s, maxsplit=1)
-            pat = parts[0].strip()
-            rhs = parts[1].strip() if len(parts) > 1 else ''
-            act = rhs.split()[0] if rhs else ''
-            # 本地单文件版不引用任何远程脚本 URL，仅保留 QX 原生离线可执行的重写动作
-            if act.startswith('script-') or 'http://' in rhs or 'https://' in rhs:
-                local_skipped_script += 1
-                continue
-            kept.append(s)
-            local_rw_pats.append(pat)
-            local_rw_count += 1
-        if kept:
-            local_rw_blocks.append((label, kept))
-    local_tokens = []
-    for pat in local_rw_pats:
-        if _needs_https(pat):
-            local_tokens.extend(_toks(pat))
-    local_keep_hosts = [h for h in r['keep_hosts'] if any(_covers(h, tk) for tk in local_tokens)]
-    local_mh = len(local_keep_hosts)
-
-    local_rw_body = []
-    for label, lines in local_rw_blocks:
-        local_rw_body.append('')
-        local_rw_body.append('# ---------- %s ----------' % label)
-        local_rw_body.extend(lines)
-
-    local_filter_body = '\n'.join(body).rstrip('\n')
-    _common_stats = (total, local_rw_count, local_skipped_script, local_mh)
+    # ---------- QX-Lazy-Local.conf / QX-Lazy-Global-Local.conf（分流/重写/MITM 三订阅懒人配置） ----------
+    _common_stats = (total, r['rw_count'], r['MH'])
     _common_general = (
         '[general]\n'
         'resource_parser_url = ' + RESOURCE_PARSER_URL + '\n'
@@ -1108,11 +1074,16 @@ def emit(r):
         'circumvent-ipv6-answer = ::\n\n'
     )
     _common_tail = (
-        '[filter_remote]\n\n'
-        '[rewrite_remote]\n\n'
+        '[filter_remote]\n'
+        '# 1) 分流规则订阅（本仓库合并快照，已安全过滤与去重）\n'
+        + SELF_RAW + '/QX-Splash-AdBlock.list, tag=QX综合去开屏, force-policy=reject, update-interval=86400, enabled=true\n\n'
+        '[rewrite_remote]\n'
+        '# 2) 重写规则订阅（本仓库合并快照）\n'
+        + SELF_RAW + '/QX-Splash-Rewrite.conf, tag=QX开屏重写, update-interval=86400, enabled=true\n'
+        '# 3) MITM 主机名订阅（自带占位重写行，QX 自动合并其中 hostname）\n'
+        + SELF_RAW + '/QX-MITM-Hosts.conf, tag=QX开屏MITM主机, update-interval=86400, enabled=true\n\n'
         '[server_local]\n\n'
         '[filter_local]\n'
-        + local_filter_body + '\n\n'
         '# ---------- 本地直连兜底 ----------\n'
         'host-suffix, local, direct\n'
         'ip-cidr, 192.168.0.0/16, direct\n'
@@ -1125,23 +1096,21 @@ def emit(r):
         'geoip, cn, direct\n'
     )
     _common_rw_mitm = (
-        '[rewrite_local]\n'
-        + '\n'.join(local_rw_body).lstrip('\n').rstrip('\n') + '\n\n'
+        '[rewrite_local]\n\n'
         '[task_local]\n\n'
         '[http_backend]\n\n'
         '[mitm]\n'
         'skip_validating_cert = false\n'
-        'hostname = ' + ', '.join(local_keep_hosts) + '\n'
     )
 
-    # 国内直连版（无节点、装了就能用）
+    # 国内直连版（无节点、装了就能用；分流/重写/MITM 三订阅指向本仓库快照）
     local_lazy_txt = (
         '# ============================================================\n'
         '# NAME: QX-Lazy-Local\n'
-        '# DESC: Quantumult X 国内直连·本地单文件懒人配置（全量规则内联，不订阅任何上游或远程规则/重写链接，仅内置资源解析器 JS，离线导入即用）\n'
-        '# STATS: 分流规则 %d 条（全 REJECT）｜本地原生重写 %d 条（已剔除 %d 条需远程拉取的 JS 脚本）｜MITM 主机 %d 个\n'
+        '# DESC: Quantumult X 国内直连·三订阅懒人配置（分流 / 重写 / MITM 三条均指向本仓库合并快照，不订阅第三方上游，内置资源解析器）\n'
+        '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
         % _common_stats +
-        '# USAGE: QX → 右下角「风车」→「配置文件」→ 右上角「+」→ 导入本文件（或本地直接打开）；\n'
+        '# USAGE: QX → 右下角「风车」→「配置文件」→ 右上角「+」→「从 URL 下载」或本地导入本文件；\n'
         '#        如需重写生效，请开启 MITM 并安装信任证书。本配置默认直连（final, direct），不接管代理。\n'
         '# UPDATED: %s (auto-sync)\n' % today +
         '# ============================================================\n\n'
@@ -1155,16 +1124,16 @@ def emit(r):
     if write_if_changed(os.path.join(ROOT, 'QX-Lazy-Local.conf'), local_lazy_txt):
         changed.append('QX-Lazy-Local.conf')
 
-    # 海外分流版（国内直连、境外走代理；同样零上游/远程规则链接，机场订阅由用户自填）
+    # 海外分流版（国内直连、境外走代理；分流/重写/MITM 三订阅指向本仓库快照，不订阅第三方上游，机场订阅由用户自填）
     local_global_txt = (
         '# ============================================================\n'
         '# NAME: QX-Lazy-Global-Local\n'
-        '# DESC: Quantumult X 海外分流·本地单文件懒人配置（全量规则内联，不订阅任何上游或远程规则/重写链接，仅内置资源解析器 JS；国内直连、境外走代理）\n'
-        '# STATS: 分流规则 %d 条（全 REJECT）｜本地原生重写 %d 条（已剔除 %d 条需远程拉取的 JS 脚本）｜MITM 主机 %d 个\n'
+        '# DESC: Quantumult X 海外分流·三订阅懒人配置（分流 / 重写 / MITM 三条均指向本仓库合并快照，不订阅第三方上游，内置资源解析器；国内直连、境外走代理）\n'
+        '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
         % _common_stats +
         '# USAGE: 1) 在 [server_remote] 填入你的机场订阅；2) 在 [policy] 定义名为 proxy 的策略组（或改 final 指向你的策略）；\n'
         '#        3) QX →「风车」→「配置文件」→「+」→ 导入本文件。默认 final, proxy：国内 geoip,cn 直连，其余走代理。\n'
-        '# NOTE: 本文件不含任何上游规则或远程重写脚本链接（仅内置一条资源解析器 JS）；机场节点需你自行填写，未填则代理不可用（规则仍生效）。\n'
+        '# NOTE: 分流 / 重写 / MITM 三条均只订阅本仓库快照（不订第三方上游）；机场节点需你自行填写，未填则代理不可用（去广告规则仍生效）。\n'
         '# UPDATED: %s (auto-sync)\n' % today +
         '# ============================================================\n\n'
         + _common_general +
@@ -1260,7 +1229,6 @@ def emit(r):
     update_readme(r, changed, sr_rule_count=len(sr_rules), sr_rw_count=len(rw_lines), sr_skipped=sr_skipped)
     update_shadowrocket_readme(r, changed, sr_rule_count=len(sr_rules), sr_rw_count=len(rw_lines), sr_skipped=sr_skipped, sr_mh=sr_mh)
     return dict(changed=changed, total=total, counts=c, rw=r['rw_count'], MH=r['MH'],
-                local_rw=local_rw_count, local_skipped_script=local_skipped_script, local_mh=local_mh,
                 sr_rw=len(rw_lines), sr_skipped=sr_skipped, sr_mh=sr_mh, orphan_js=orphan_js)
 
 
@@ -1335,6 +1303,5 @@ if __name__ == '__main__':
     print('bad_regex_dropped:', r['bad_regex_dropped'])
     print('js_mirror:', {k: (v if not isinstance(v, list) else len(v)) for k, v in r['mir'].items()})
     print('orphan_js_removed:', out['orphan_js'])
-    print('qx_lazy_local: rw=%d skipped_script=%d MH=%d' % (out['local_rw'], out['local_skipped_script'], out['local_mh']))
     print('shadowrocket: rw=%d skipped_nonreject=%d MH=%d' % (out['sr_rw'], out['sr_skipped'], out['sr_mh']))
     print('changed:', out['changed'] if out['changed'] else '(none)')

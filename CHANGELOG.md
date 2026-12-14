@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-14 `QX-Lazy-Local` / `QX-Lazy-Global-Local` 改为三订阅懒人配置
+- 将 `QX-Lazy-Local.conf`（国内直连 `final, direct`）与 `QX-Lazy-Global-Local.conf`（海外分流 `final, proxy`）从全量内联单文件改为**分流 / 重写 / MITM 三条本仓库订阅地址**：
+  - `[filter_remote]`：`QX-Splash-AdBlock.list`（分流）
+  - `[rewrite_remote]`：`QX-Splash-Rewrite.conf`（重写）+ `QX-MITM-Hosts.conf`（MITM 主机，自带占位重写由 QX 自动合并 `hostname`）
+- 保留 `[general]` 中的 `resource_parser_url`，清空 `[filter_local]` 内联广告条、`[rewrite_local]` 与 `[mitm]` 内联 `hostname`，不订阅任何第三方上游规则。
+- 同步更新 `scripts/build.py`、`.github/workflows/sync-upstream.yml`（精确校验 3 条本仓库订阅、`resource_parser_url`、结尾策略与零残留内联）与 `README.md`。
+
 ## 2026-12-14 本地单文件版内置资源解析器
 - 按需求给两个本地单文件版 `QX-Lazy-Local.conf` / `QX-Lazy-Global-Local.conf` 的 `[general]` 增加 `resource_parser_url`（KOP-XIAO `resource-parser.js`，pin commit），用于解析远程资源版本。`[filter_remote]` / `[rewrite_remote]` 仍为空，规则与重写依旧零远程依赖；该解析器可选、删除不影响分流/重写。
 - CI 校验相应放宽：允许且仅允许这一条已知 `resource_parser_url`，其他任意远程 JS 一律拦截。
