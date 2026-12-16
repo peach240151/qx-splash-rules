@@ -1,5 +1,10 @@
 # 更新记录 / Changelog
 
+## 2026-12-16 `QX-Lazy.conf` / `QX-Lazy-Global.conf` 改回上游链接
+- 两个懒人配置恢复直连各家上游原始订阅：hwind2021 的 Splash-Killer.list / BlockHttpDNS.list / AdBlock-Splash.conf、ddgksf2013 的 StartUpAds.conf、HengLiu2282/DivineEngine 的 Advertising.list / Advertising.conf、zqzess 的 FanQieNovel.snippet / qxrewrite、TG-Twilight 的 AWAvenue-Ads-Rule-QuantumultX.list，并保留本仓库的 QX-Carrier-Ads.list 与 QX-MITM-Hosts.conf；QX-Lazy-Global.conf 仍带 ConnersHua 四条分流。
+- `QX-Lazy.conf` 重新加入 `resource_parser_url`（`opt-parser=true` 的上游规则需要）；`QX-Lazy-Local.conf` / `QX-Lazy-Global-Local.conf` 的三订阅本仓库快照版保持不变。
+- 同步更新 README 的订阅说明与更新机制表述。
+
 ## 2026-12-14 `QX-Lazy-Local` / `QX-Lazy-Global-Local` 改为三订阅懒人配置
 - 将 `QX-Lazy-Local.conf`（国内直连 `final, direct`）与 `QX-Lazy-Global-Local.conf`（海外分流 `final, proxy`）从全量内联单文件改为**分流 / 重写 / MITM 三条本仓库订阅地址**：
   - `[filter_remote]`：`QX-Splash-AdBlock.list`（分流）

@@ -27,9 +27,9 @@
 **方式 A · 一键导入懒人配置（推荐）**
 
 1. QX → 右下角「风车」→「配置文件」→ 右上角 `+` →「从 URL 下载」→ 粘贴上面的懒人配置链接：
-   - 国内纯去广告：`QX-Lazy.conf`（两条订阅），或带独立 MITM 订阅与资源解析器的 `QX-Lazy-Local.conf`（分流 + 重写 + MITM 三条订阅）。
-   - 海外走代理：`QX-Lazy-Global.conf`（附带 ConnersHua 国内外分流），或仅订本仓库三条地址、靠 `geoip,cn` 直连 + `final, proxy` 的精简版 `QX-Lazy-Global-Local.conf`。
-2. 想让「秒跳过」生效：设置 → MITM → 开启 → 安装并信任证书（重写文件末尾已带 `hostname`，QX 会自动合并，无需再单独导入主机名）。
+   - 国内纯去广告：`QX-Lazy.conf`（直连各家上游订阅），或带独立 MITM 订阅与资源解析器的 `QX-Lazy-Local.conf`（分流 + 重写 + MITM 三条订阅）。
+   - 海外走代理：`QX-Lazy-Global.conf`（直连上游订阅 + 附带 ConnersHua 国内外分流），或仅订本仓库三条地址、靠 `geoip,cn` 直连 + `final, proxy` 的精简版 `QX-Lazy-Global-Local.conf`。
+2. 想让「秒跳过」生效：设置 → MITM → 开启 → 安装并信任证书（懒人配置均已订阅 `QX-MITM-Hosts.conf` 主机名清单，QX 会自动合并，无需再单独导入主机名）。
 
 **方式 B · 只订阅快照**
 
@@ -39,7 +39,7 @@
 ### 注意
 
 - ⚠️ 导入「整份配置」会**替换你现有的全部配置**（节点、策略组、分流等），导入前先长按现有配置导出备份。只想合并规则：把 `[filter_remote]`、`[rewrite_remote]`、`[mitm]` 三段复制进你自己的 `.conf`。
-- 懒人配置**都只订阅本仓库的合并快照**（已做安全过滤与去重），不再直连各家上游原始去广告规则；`[server_remote]` 默认为空，海外分流版请填入你自己的机场订阅，否则海外无节点可用。
+- **`QX-Lazy.conf` / `QX-Lazy-Global.conf` 直接订阅上游原始链接**（hwind 的 Splash-Killer / BlockHttpDNS / AdBlock-Splash、墨鱼 StartUpAds、神机 Advertising、番茄 FanQieNovel、AWAvenue，并附带本仓库的 `QX-Carrier-Ads.list` 运营商广告与 `QX-MITM-Hosts.conf` MITM 主机名）；上游规则未做本仓库的安全过滤与去重。`QX-Lazy-Local.conf` / `QX-Lazy-Global-Local.conf` 则只订阅本仓库合并快照。`[server_remote]` 默认为空，海外分流版请填入你自己的机场订阅，否则海外无节点可用。
 - **`QX-Lazy-Local.conf`（国内直连）/ `QX-Lazy-Global-Local.conf`（海外分流）为三订阅懒人配置**：显式订阅本仓库的**分流（`QX-Splash-AdBlock.list`）+ 重写（`QX-Splash-Rewrite.conf`）+ MITM 主机（`QX-MITM-Hosts.conf`）**三条地址，并在 `[general]` 内置 `resource_parser_url` 资源解析器，不订阅任何第三方上游规则。
 - **三订阅海外分流版** `QX-Lazy-Global-Local.conf` 默认 `final, proxy`（国内 `geoip,cn` 直连、其余走代理），**机场落点需你在 `[server_remote]` 自填订阅、并在 `[policy]` 定义名为 `proxy` 的策略组**（或把 `final` 改成你的策略名）；未填则代理不可用，但去广告规则仍生效。
 - 国内直连版与海外分流版互相独立，按需择一导入即可。
@@ -56,7 +56,7 @@
 
 ## 三、更新机制
 
-- **懒人配置 / 快照订阅**：都指向本仓库合并快照，`update-interval=86400`，QX / Shadowrocket 每天自动拉取最新版，导入后无需重新导入。
+- **懒人配置 / 快照订阅**：所有订阅条目均带 `update-interval=86400`，QX / Shadowrocket 每天自动拉取最新版，导入后无需重新导入：`QX-Lazy.conf` / `QX-Lazy-Global.conf` 直连各家上游原始链接，`QX-Lazy-Local.conf` / `QX-Lazy-Global-Local.conf` 与快照订阅指向本仓库合并快照。
 - **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 两件，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
 - **三订阅懒人配置同步**：`QX-Lazy-Local.conf` 与 `QX-Lazy-Global-Local.conf` 随每日构建同步更新头部统计与订阅校验，导入后每天自动拉取最新分流、重写与 MITM 主机清单。
 - **脚本防投毒**：快照里引用的第三方 JS 已镜像到 `scripts/js/`（见 [NOTICE.md](NOTICE.md)）。日常构建**只读**这些已提交镜像，不会自动覆盖；确需刷新上游脚本时，手动运行工作流并勾选 `sync_js`（或本地 `QX_SYNC_JS=1 python scripts/build.py`）后人工审核改动，避免上游被篡改时静默上线。
