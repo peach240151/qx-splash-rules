@@ -1050,7 +1050,7 @@ def emit(r):
     if write_if_changed(os.path.join(ROOT, 'QX-Splash-Rewrite.conf'), rwconf_txt):
         changed.append('QX-Splash-Rewrite.conf')
 
-    # ---------- QX-Lazy-Local.conf / QX-Lazy-Global-Local.conf（分流/重写/MITM 三订阅懒人配置） ----------
+    # ---------- QX-Lazy-Global-Local.conf（分流/重写/MITM 三订阅懒人配置） ----------
     _common_stats = (total, r['rw_count'], r['MH'])
     _common_general = (
         '[general]\n'
@@ -1102,27 +1102,6 @@ def emit(r):
         '[mitm]\n'
         'skip_validating_cert = false\n'
     )
-
-    # 国内直连版（无节点、装了就能用；分流/重写/MITM 三订阅指向本仓库快照）
-    local_lazy_txt = (
-        '# ============================================================\n'
-        '# NAME: QX-Lazy-Local\n'
-        '# DESC: Quantumult X 国内直连·三订阅懒人配置（分流 / 重写 / MITM 三条均指向本仓库合并快照，不订阅第三方上游，内置资源解析器）\n'
-        '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
-        % _common_stats +
-        '# USAGE: QX → 右下角「风车」→「配置文件」→ 右上角「+」→「从 URL 下载」或本地导入本文件；\n'
-        '#        如需重写生效，请开启 MITM 并安装信任证书。本配置默认直连（final, direct），不接管代理。\n'
-        '# UPDATED: %s (auto-sync)\n' % today +
-        '# ============================================================\n\n'
-        + _common_general +
-        '[server_remote]\n\n'
-        '[policy]\n\n'
-        + _common_tail +
-        'final, direct\n\n'
-        + _common_rw_mitm
-    )
-    if write_if_changed(os.path.join(ROOT, 'QX-Lazy-Local.conf'), local_lazy_txt):
-        changed.append('QX-Lazy-Local.conf')
 
     # 海外分流版（国内直连、境外走代理；分流/重写/MITM 三订阅指向本仓库快照，不订阅第三方上游，机场订阅由用户自填）
     local_global_txt = (

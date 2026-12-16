@@ -1,7 +1,10 @@
 # 更新记录 / Changelog
 
+## 2026-12-16 删除三订阅直连版 QX-Lazy-Local.conf
+- 删除「懒人配置·三订阅直连版」`QX-Lazy-Local.conf`，并移除 `scripts/build.py` 的生成逻辑、`.github/workflows/sync-upstream.yml` 的对应校验与 `README.md` 的订阅地址及说明。
+
 ## 2026-12-16 删除无节点懒人配置 QX-Lazy.conf
-- 删除无节点版 `QX-Lazy.conf`（原「懒人配置（无节点，装了就能用）」）；国内直连请改用 `QX-Lazy-Local.conf`，海外分流版 `QX-Lazy-Global.conf` 保留。
+- 删除无节点版 `QX-Lazy.conf`（原「懒人配置（无节点，装了就能用）」）；海外分流版 `QX-Lazy-Global.conf` 保留。
 - 同步移除 README 中该文件的订阅地址与相关说明。
 
 ## 2026-12-16 `QX-Lazy.conf` / `QX-Lazy-Global.conf` 改回上游链接

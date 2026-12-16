@@ -49,7 +49,7 @@ jobs:
           # 1) 输出文件存在且非空
           req_files = [
               'QX-Splash-AdBlock.list', 'QX-Splash-Rewrite.conf', 'QX-MITM-Hosts.conf',
-              'QX-Lazy-Local.conf', 'QX-Lazy-Global-Local.conf',
+              'QX-Lazy-Global-Local.conf',
               'shadowrocket/Shadowrocket-AdBlock.conf', 'shadowrocket/Shadowrocket-AdBlock.list',
           ]
           for f in req_files:
@@ -126,7 +126,7 @@ jobs:
                   qx_mitm_hosts = [h.strip() for h in raw.split('=', 1)[1].split(',') if h.strip()]
                   break
 
-          # 4b) 三订阅懒人配置（QX-Lazy-Local.conf / QX-Lazy-Global-Local.conf）：
+          # 4b) 三订阅懒人配置（QX-Lazy-Global-Local.conf）：
           #     校验分流/重写/MITM 三条订阅均指向本仓库快照、内置已知资源解析器、无第三方上游与残留内联规则
           expect_filter_subs = [build.SELF_RAW + '/QX-Splash-AdBlock.list']
           expect_rw_subs = [
@@ -134,7 +134,7 @@ jobs:
               build.SELF_RAW + '/QX-MITM-Hosts.conf',
           ]
           ll_sub_counts = {}
-          for ll_file, ll_expect_tail in [('QX-Lazy-Local.conf', 'final, direct'), ('QX-Lazy-Global-Local.conf', 'final, proxy')]:
+          for ll_file, ll_expect_tail in [('QX-Lazy-Global-Local.conf', 'final, proxy')]:
               ll_sec = ''
               ll_has_parser = False
               ll_filter_remotes = []
@@ -203,7 +203,7 @@ jobs:
 
           if errs:
               print('\n'.join(errs)); sys.exit(1)
-          print(f'validation OK (filter={qx_filter_count}, qx_rw={qx_rw_count}, qx_mh={len(qx_mitm_hosts)}, ll_subs={ll_sub_counts["QX-Lazy-Local.conf"]}, gl_subs={ll_sub_counts["QX-Lazy-Global-Local.conf"]}, sr_rw={sr_rw_count}, sr_mh={len(sr_mitm_hosts)}, js={len(used_js)})')
+          print(f'validation OK (filter={qx_filter_count}, qx_rw={qx_rw_count}, qx_mh={len(qx_mitm_hosts)}, gl_subs={ll_sub_counts["QX-Lazy-Global-Local.conf"]}, sr_rw={sr_rw_count}, sr_mh={len(sr_mitm_hosts)}, js={len(used_js)})')
           PY
 
       - name: Commit changes if any
