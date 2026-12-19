@@ -1,7 +1,7 @@
 # QX-Splash-AdBlock · Shadowrocket 版
 # 由 QX 综合去开屏规则转换
-# 规则 1744 条（全 REJECT）｜URL 重写 653 条｜MITM 主机 459 个
-# UPDATED: 2026-12-14 · 详见 NOTICE.md / LICENSE
+# 规则 1746 条（全 REJECT）｜URL 重写 653 条｜MITM 主机 459 个
+# UPDATED: 2026-12-19 · 详见 NOTICE.md / LICENSE
 
 DOMAIN,adapi.inlcorp.com,REJECT
 DOMAIN,ads-sdk.is.com,REJECT
@@ -1156,6 +1156,7 @@ DOMAIN-SUFFIX,quatanxuan2022.com,REJECT
 DOMAIN-SUFFIX,rsgdtlpixkack.site,REJECT
 DOMAIN-SUFFIX,rtlog.isnssdk.com,REJECT
 DOMAIN-SUFFIX,s-adashx.ut.uc.cn,REJECT
+DOMAIN-SUFFIX,s-adashx.ut.youku.com,REJECT
 DOMAIN-SUFFIX,sdgdtz.cn,REJECT
 DOMAIN-SUFFIX,sdk.mobads.adwangmai.com,REJECT
 DOMAIN-SUFFIX,servertadashi.unifast.com.br,REJECT
@@ -1226,6 +1227,7 @@ DOMAIN-SUFFIX,uyjmbaiogdtkgwt.com,REJECT
 DOMAIN-SUFFIX,v6-adashx.ut.amap.com,REJECT
 DOMAIN-SUFFIX,v6-adashx.ut.ele.me,REJECT
 DOMAIN-SUFFIX,v6-adashx.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,v6-adashx.ut.youku.com,REJECT
 DOMAIN-SUFFIX,vas-hl-x.snssdk.com,REJECT
 DOMAIN-SUFFIX,video-cn.snssdk.com,REJECT
 DOMAIN-SUFFIX,vtwqzbrohcgdt.online,REJECT

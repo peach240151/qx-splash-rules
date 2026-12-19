@@ -8,15 +8,15 @@
 #   - privacy-protection-tools/anti-AD  → 运营商广告/统计域名（QX-Carrier-Ads.list）
 #   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告
 #   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）
-# UPDATED: 2026-12-14 (auto-sync)
+# UPDATED: 2026-12-19 (auto-sync)
 # POLICY: REJECT
 # HOST : 923
-# HOST-SUFFIX : 722
+# HOST-SUFFIX : 724
 # HOST-KEYWORD : 34
 # IP-CIDR : 60
 # IP6-CIDR : 4
 # USER-AGENT : 1
-# TOTAL: 1744
+# TOTAL: 1746
 # DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 运营商广告 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。
 
 # ---------- HOST ----------
@@ -1175,6 +1175,7 @@ HOST-SUFFIX,quatanxuan2022.com,REJECT
 HOST-SUFFIX,rsgdtlpixkack.site,REJECT
 HOST-SUFFIX,rtlog.isnssdk.com,REJECT
 HOST-SUFFIX,s-adashx.ut.uc.cn,REJECT
+HOST-SUFFIX,s-adashx.ut.youku.com,REJECT
 HOST-SUFFIX,sdgdtz.cn,REJECT
 HOST-SUFFIX,sdk.mobads.adwangmai.com,REJECT
 HOST-SUFFIX,servertadashi.unifast.com.br,REJECT
@@ -1245,6 +1246,7 @@ HOST-SUFFIX,uyjmbaiogdtkgwt.com,REJECT
 HOST-SUFFIX,v6-adashx.ut.amap.com,REJECT
 HOST-SUFFIX,v6-adashx.ut.ele.me,REJECT
 HOST-SUFFIX,v6-adashx.ut.taobao.com,REJECT
+HOST-SUFFIX,v6-adashx.ut.youku.com,REJECT
 HOST-SUFFIX,vas-hl-x.snssdk.com,REJECT
 HOST-SUFFIX,video-cn.snssdk.com,REJECT
 HOST-SUFFIX,vtwqzbrohcgdt.online,REJECT
