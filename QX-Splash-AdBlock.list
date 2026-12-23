@@ -8,15 +8,15 @@
 #   - privacy-protection-tools/anti-AD  → 运营商广告/统计域名（QX-Carrier-Ads.list）
 #   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告
 #   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）
-# UPDATED: 2026-12-19 (auto-sync)
+# UPDATED: 2026-12-23 (auto-sync)
 # POLICY: REJECT
 # HOST : 923
-# HOST-SUFFIX : 724
+# HOST-SUFFIX : 725
 # HOST-KEYWORD : 34
 # IP-CIDR : 60
 # IP6-CIDR : 4
 # USER-AGENT : 1
-# TOTAL: 1746
+# TOTAL: 1747
 # DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 运营商广告 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。
 
 # ---------- HOST ----------
@@ -1166,6 +1166,7 @@ HOST-SUFFIX,pgdt.gtimg.com,REJECT
 HOST-SUFFIX,pglstatp-sdk-toutiao.com,REJECT
 HOST-SUFFIX,pglstatp-snssdk-toutiao.com,REJECT
 HOST-SUFFIX,pingfore.qq.com,REJECT
+HOST-SUFFIX,plwifvmjvgdtv.website,REJECT
 HOST-SUFFIX,pos.baidu.com,REJECT
 HOST-SUFFIX,promotion-partner.kuaishou.com,REJECT
 HOST-SUFFIX,pubmatic.co.jp,REJECT

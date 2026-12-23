@@ -1,7 +1,7 @@
 # QX-Splash-AdBlock · Shadowrocket 版
 # 由 QX 综合去开屏规则转换
-# 规则 1746 条（全 REJECT）｜URL 重写 653 条｜MITM 主机 459 个
-# UPDATED: 2026-12-19 · 详见 NOTICE.md / LICENSE
+# 规则 1747 条（全 REJECT）｜URL 重写 653 条｜MITM 主机 459 个
+# UPDATED: 2026-12-23 · 详见 NOTICE.md / LICENSE
 
 DOMAIN,adapi.inlcorp.com,REJECT
 DOMAIN,ads-sdk.is.com,REJECT
@@ -1147,6 +1147,7 @@ DOMAIN-SUFFIX,pgdt.gtimg.com,REJECT
 DOMAIN-SUFFIX,pglstatp-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pglstatp-snssdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pingfore.qq.com,REJECT
+DOMAIN-SUFFIX,plwifvmjvgdtv.website,REJECT
 DOMAIN-SUFFIX,pos.baidu.com,REJECT
 DOMAIN-SUFFIX,promotion-partner.kuaishou.com,REJECT
 DOMAIN-SUFFIX,pubmatic.co.jp,REJECT
