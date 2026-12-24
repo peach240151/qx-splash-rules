@@ -87,7 +87,7 @@ class ReleaseTests(unittest.TestCase):
         for version in ('Pro', 'Lite'):
             profile = Path(f'QX-{version}.conf').read_text()
             groups = set(re.findall(r'^(?:available|static)=([^,]+)', profile.lower(), re.M))
-            self.assertTrue((policies | {'default', 'failover'}) <= groups | {'direct', 'reject'})
+            self.assertTrue((policies | {'default', 'failover', 'manual'}) <= groups | {'direct', 'reject'})
             self.assertNotIn('force-policy', profile)
             self.assertEqual('[mitm]' in profile, version == 'Pro')
             self.assertEqual('[rewrite_remote]' in profile, version == 'Pro')
@@ -99,7 +99,7 @@ class ReleaseTests(unittest.TestCase):
         for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf'):
             text = Path(name).read_text()
             groups = re.findall(r'^static=([^,]+),', text, re.M)
-            self.assertCountEqual(groups, expected | {'proxy'})
+            self.assertCountEqual(groups, expected | {'Nodes'})
             self.assertIn('geoip, cn, direct\nfinal, proxy', text)
             if name == 'QX-Lazy-Global.conf':
                 self.assertEqual(text.count('force-policy=Overseas'), 2)
@@ -134,3 +134,17 @@ class ReleaseTests(unittest.TestCase):
                                      ('icloud.com', 'Apple'), ('steamcommunity.com', 'Games')]:
                 policy = next(p for _, h, p in rules if domain == h or domain.endswith('.' + h))
                 self.assertEqual(policy, expected, f'{name}:{domain}')
+
+    def test_qx_policy_syntax(self):
+        for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf', 'QX-Pro.conf', 'QX-Lite.conf'):
+            text = Path(name).read_text(encoding='utf-8')
+            body = text.split('[policy]\n', 1)[1].split('\n[', 1)[0]
+            lines = [l.strip() for l in body.splitlines() if l.strip() and not l.startswith('#')]
+            self.assertTrue(lines, name)
+            for line in lines:
+                _, rhs = line.split('=', 1)
+                items = [x.strip() for x in rhs.split(',') if x.strip()]
+                self.assertNotIn(items[0].lower(), ('proxy', 'direct', 'reject'), f'{name}: {line}')
+                has_regex = any(it.startswith(('server-tag-regex=', 'resource-tag-regex=')) for it in items[1:])
+                positional = [it for it in items[1:] if '=' not in it]
+                self.assertFalse(has_regex and positional, f'{name} mixes regex and candidates: {line}')

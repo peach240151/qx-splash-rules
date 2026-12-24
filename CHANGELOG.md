@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 2026-12-24 修复 QX 导入配置文件语法错误
+
+- 修复 `QX-Lazy-Global.conf` / `QX-Lazy-Global-Local.conf` 中重定义 QX 内置策略名 `proxy`，以及在 `[policy]` 中混用候选策略名与 `server-tag-regex` 导致的导入语法错误；改用独立的 `static=Nodes, server-tag-regex=.+` 供各服务组引用。
+- 修复 `QX-Pro.conf` / `QX-Lite.conf` 中混用候选策略名与 `resource-tag-regex` 的问题，拆出 `static=Manual, resource-tag-regex=^Airport$`，并补齐标准配置段落。
+- 在 `scripts/validate.py` 与 `tests/test_release.py` 增加 QX `[policy]` 严格语法校验。
+
 ## 2026-12-24 Shadowrocket 优化
 
 - 修复 `Shadowrocket-AdBlock.list` 与 `Shadowrocket-AdBlock.conf` 中 IPv6 规则误用 QX 语法 `IP6-CIDR` 的问题，统一改为 Shadowrocket/Surge 标准的 `IP-CIDR6`。

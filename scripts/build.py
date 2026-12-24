@@ -1107,11 +1107,11 @@ LAZY_REMOTE = SELF_RAW + '/QX-Lazy-Services.list, tag=独立服务分流, update
 
 
 def lazy_policies():
-    # Match the existing node names independently of the subscription's tag.
-    lines = ['static=proxy, server-tag-regex=.+']
+    # QX forbids redefining built-in "proxy" or mixing candidate names with server-tag-regex.
+    lines = ['static=Nodes, server-tag-regex=.+']
     for group in LAZY_GROUPS:
-        default = 'direct, proxy' if group in ('Apple', 'Games', 'Downloads') else 'proxy'
-        lines.append(f'static={group}, {default}, server-tag-regex=.+')
+        choices = 'direct, proxy, Nodes' if group in ('Apple', 'Games', 'Downloads') else 'proxy, Nodes, direct'
+        lines.append(f'static={group}, {choices}')
     return lines
 
 
@@ -1137,7 +1137,7 @@ def routing_local_rules(inline=True):
 def lazy_setup():
     return ('[server_remote]\n# 请替换订阅地址并取消注释，已有订阅可沿用原标签\n'
             '# https://example.com/sub, tag=机场, enabled=true\n\n'
-            '[policy]\n# proxy 用于兜底，各服务可单独选节点\n'
+            '[policy]\n# Nodes 汇总全部节点；proxy 为 QX 内置兜底策略，各服务组可单独切换\n'
             + '\n'.join(lazy_policies()) + '\n\n')
 
 
@@ -1237,10 +1237,11 @@ def advanced_profiles(list_txt):
     rules += ['# Service routing'] + services
     files = {'QX-Service.list': '# QX-Service (Pro / Lite only)\n' + '\n'.join(rules) + '\n'}
     policies = ['available=Failover, resource-tag-regex=^Airport$',
+                'static=Manual, resource-tag-regex=^Airport$',
                 '# 可选测速，替换下行两个节点名后取消注释，并在需要的 static 组追加 Fastest',
                 '# url-latency-benchmark=Fastest, NodeA, NodeB, check-interval=600, alive-checking=false, tolerance=50']
     for group in sorted({p for _, p in routes} - {'direct'} | {'Default'}):
-        choices = 'Failover, resource-tag-regex=^Airport$'
+        choices = 'Failover, Manual, proxy'
         if group in ('Games', 'Downloads', 'Apple'):
             choices = 'direct, ' + choices
         policies.append(f'static={group}, {choices}')
@@ -1259,13 +1260,15 @@ def advanced_profiles(list_txt):
                   'server = /*.lan/system', 'server = /*.local/system', 'server = /*.home.arpa/system',
                   '', '[server_remote]', '# https://example.com/sub, tag=Airport, enabled=true',
                   '', '[policy]', *policies, '', '[filter_remote]',
-                  SELF_RAW + '/QX-Service.list, tag=Services, update-interval=86400, enabled=true',
-                  '', '[filter_local]', *lan, 'geoip, cn, direct', 'final, Default']
+                  SELF_RAW + '/QX-Service.list, tag=Services, update-interval=86400, enabled=true']
         if version == 'Pro':
             lines += ['', '[rewrite_remote]',
                       SELF_RAW + '/QX-Splash-Rewrite.conf, tag=Rewrite, update-interval=86400, enabled=true',
-                      SELF_RAW + '/QX-MITM-Hosts.conf, tag=Hosts, update-interval=86400, enabled=true',
-                      '', '[mitm]', 'skip_validating_cert = false']
+                      SELF_RAW + '/QX-MITM-Hosts.conf, tag=Hosts, update-interval=86400, enabled=true']
+        lines += ['', '[server_local]', '', '[filter_local]', *lan, 'geoip, cn, direct', 'final, Default',
+                  '', '[rewrite_local]', '', '[task_local]', '', '[http_backend]']
+        if version == 'Pro':
+            lines += ['', '[mitm]', 'skip_validating_cert = false']
         files[f'QX-{version}.conf'] = '\n'.join(lines) + '\n'
     return files
 

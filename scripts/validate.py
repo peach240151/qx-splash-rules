@@ -215,6 +215,34 @@ for rule in build.routing_local_rules():
     elif rule != 'geoip, cn, direct':
         errs.append(f'unexpected rule: {rule}')
 
+# 4d) 严格校验所有 QX 配置的 [policy] 语法（禁止重定义内置策略、禁止混用候选策略与 regex 筛选）
+for qx_conf in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf', 'QX-Pro.conf', 'QX-Lite.conf'):
+    pol_lines = section(qx_conf, 'policy')
+    defined = set()
+    parsed_pols = []
+    for line in pol_lines:
+        if '=' not in line:
+            errs.append(f'{qx_conf} malformed policy line: {line}')
+            continue
+        kind, rhs = [x.strip() for x in line.split('=', 1)]
+        items = [x.strip() for x in rhs.split(',') if x.strip()]
+        if not items:
+            errs.append(f'{qx_conf} empty policy: {line}')
+            continue
+        name, rest = items[0], items[1:]
+        if name.lower() in ('proxy', 'direct', 'reject'):
+            errs.append(f'{qx_conf} cannot redefine built-in policy: {name}')
+        defined.add(name)
+        has_regex = any(it.startswith(('server-tag-regex=', 'resource-tag-regex=')) for it in rest)
+        positional = [it for it in rest if '=' not in it]
+        if has_regex and positional:
+            errs.append(f'{qx_conf} policy mixes candidates with tag-regex: {line}')
+        parsed_pols.append((name, positional))
+    for name, positional in parsed_pols:
+        for cand in positional:
+            if cand.lower() not in ('proxy', 'direct', 'reject') and cand not in defined:
+                errs.append(f'{qx_conf} policy {name} references undefined candidate: {cand}')
+
 for name, hosts in [('QX-MITM-Hosts.conf', qx_mitm_hosts), ('Shadowrocket [MITM]', sr_mitm_hosts)]:
     if not hosts:
         errs.append(f'{name} empty hostname list')
