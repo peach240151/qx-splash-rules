@@ -1036,10 +1036,7 @@ def write_if_changed(path, text):
 
 # ============================================================
 # 分流策略（国内外流量划分）
-# [filter_local] 分层：① 本机/局域网直连 → ② 国内域名直连 → ③ 直连白名单（境外但国内可直连/大流量）
-# → ④ 海外域名走 proxy → ⑤ geoip, cn 兜底直连 → final
-# 关键点：海外域名的 host-suffix 规则先于 geoip 判定命中，QX 直接把域名交给节点解析，
-# 既不做本地 DNS 解析（免延迟），也避免本地 DNS 被污染返回国内 IP 后 geoip 误判成直连。
+# 两份懒人配置共用服务分组，原版在通用远程规则之前加载，三订阅版内联。
 # 维护：直接增删下面的域名即可；所有 host-suffix 规则均为「域名后缀匹配」。
 # ============================================================
 LAN_DOMAINS = ('local', 'lan', 'home.arpa', 'localdomain')
@@ -1105,40 +1102,43 @@ PROXY_DOMAIN_GROUPS = [
 ]
 
 
-def _flat(groups):
-    return [d for _, doms in groups for d in doms]
+LAZY_GROUPS = ('AI', 'Apple', 'Media', 'Telegram', 'Dev', 'Games', 'Downloads', 'Overseas')
+LAZY_REMOTE = SELF_RAW + '/QX-Lazy-Services.list, tag=独立服务分流, update-interval=86400, enabled=true'
 
 
-def routing_local_rules():
-    """[filter_local] 的分流规则块（不含广告 REJECT 与 final 行）。"""
-    out = ['# ---------- 1) 本机 / 局域网：直连（no-resolve 不触发 DNS 解析） ----------']
+def lazy_policies():
+    # Match the existing node names independently of the subscription's tag.
+    lines = ['static=proxy, server-tag-regex=.+']
+    for group in LAZY_GROUPS:
+        default = 'direct, proxy' if group in ('Apple', 'Games', 'Downloads') else 'proxy'
+        lines.append(f'static={group}, {default}, server-tag-regex=.+')
+    return lines
+
+
+def lazy_services():
+    # Keep the two ad-only Google suffixes out of the proxy groups.
+    return [f'host-suffix, {host}, {group}' for host, group in service_routes() if group != 'direct'
+            and host not in ('google-analytics.com', 'googlesyndication.com')]
+
+
+def routing_local_rules(inline=True):
+    out = ['# 局域网直连']
     out += ['host-suffix, %s, direct' % d for d in LAN_DOMAINS]
     out += ['ip-cidr, %s, direct, no-resolve' % c for c in LAN_CIDRS]
     out += ['ip6-cidr, %s, direct, no-resolve' % c for c in LAN6_CIDRS]
-
-    out.append('')
-    out.append('# ---------- 2) 国内域名：直连（域名命中即直连，免本地 DNS 解析） ----------')
-    out.append('host-suffix, cn, direct')
-    for label, doms in CN_DIRECT_GROUPS:
-        out.append('# %s' % label)
-        out += ['host-suffix, %s, direct' % d for d in doms]
-
-    out.append('')
-    out.append('# ---------- 3) 直连白名单：境外但在国内可直连 / 大流量下载（Apple、微软、Steam 等） ----------')
-    for label, doms in DIRECT_OVERSEAS_GROUPS:
-        out.append('# %s' % label)
-        out += ['host-suffix, %s, direct' % d for d in doms]
-
-    out.append('')
-    out.append('# ---------- 4) 海外域名：走代理（域名直接交给节点解析，避免本地 DNS 污染导致 geoip 误判 + 免解析） ----------')
-    for label, doms in PROXY_DOMAIN_GROUPS:
-        out.append('# %s' % label)
-        out += ['host-suffix, %s, proxy' % d for d in doms]
-
-    out.append('')
-    out.append('# ---------- 5) 兜底：国内 IP 直连，其余走代理 ----------')
-    out.append('geoip, cn, direct')
+    if inline:
+        out += ['', '# 独立服务分流'] + lazy_services()
+    out += ['', '# 国内域名及其他直连服务']
+    out += [f'host-suffix, {h}, direct' for h, group in service_routes() if group == 'direct']
+    out += ['', '# 国内 IP 直连，其余交给 proxy', 'geoip, cn, direct']
     return out
+
+
+def lazy_setup():
+    return ('[server_remote]\n# 请替换订阅地址并取消注释，已有订阅可沿用原标签\n'
+            '# https://example.com/sub, tag=机场, enabled=true\n\n'
+            '[policy]\n# proxy 用于兜底，各服务可单独选节点\n'
+            + '\n'.join(lazy_policies()) + '\n\n')
 
 
 def render_lazy_local_conf(today, total, rw_count, mitm_count):
@@ -1185,29 +1185,18 @@ def render_lazy_local_conf(today, total, rw_count, mitm_count):
         '[mitm]\n'
         'skip_validating_cert = false\n'
     )
-    cn_n = 1 + len(_flat(CN_DIRECT_GROUPS))
-    ov_n = len(_flat(DIRECT_OVERSEAS_GROUPS))
-    px_n = len(_flat(PROXY_DOMAIN_GROUPS))
     return (
         '# ============================================================\n'
         '# NAME: QX-Lazy-Global-Local\n'
         '# DESC: Quantumult X 海外分流·三订阅懒人配置（分流 / 重写 / MITM 三条均指向本仓库合并快照，不订阅第三方上游，内置资源解析器；国内直连、境外走代理）\n'
         '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
         % stats +
-        '# ROUTING: 局域网直连 → 国内域名直连 %d 条 → 直连白名单 %d 条（Apple / 微软 / Steam）→ 海外域名代理 %d 条 → geoip, cn 兜底 → final, proxy\n'
-        % (cn_n, ov_n, px_n) +
-        '# USAGE: 1) 在 [server_remote] 填入你的机场订阅；2) 在 [policy] 定义名为 proxy 的策略组（或把下文所有 proxy 改成你的策略名）；\n'
-        '#        3) QX →「风车」→「配置文件」→「+」→ 导入本文件。默认 final, proxy：国内 geoip,cn 直连，其余走代理。\n'
+        '# ROUTING: 局域网直连 → 独立服务分流 → 国内直连 → geoip, cn → final, proxy\n'
+        '# USAGE: 填写 [server_remote] 后在策略组中选择节点。\n'
         '# NOTE: 分流 / 重写 / MITM 三条均只订阅本仓库快照（不订第三方上游）；机场节点需你自行填写，未填则代理不可用（去广告规则仍生效）。\n'
         '# UPDATED: %s (auto-sync)\n' % today +
         '# ============================================================\n\n'
-        + general +
-        '[server_remote]\n'
-        '# 在此填入你的机场订阅（示例，取消注释并替换）：\n'
-        '# https://example.com/sub?token=xxx, tag=机场, enabled=true\n\n'
-        '[policy]\n'
-        '# 定义一个名为 proxy 的策略组供 filter_local 中的 proxy / final, proxy 使用（示例，取消注释并按需修改）：\n'
-        '# static=proxy, 机场, direct\n\n'
+        + general + lazy_setup()
         + tail +
         'final, proxy\n\n'
         + rw_mitm
@@ -1364,18 +1353,23 @@ def emit(r):
         if write_if_changed(os.path.join(ROOT, filename), data):
             changed.append(filename)
 
-    # ---------- 同步 QX-Lazy-Global.conf（静态文件）中的 [filter_local] 分流块（与 build.py 定义同源） ----------
+    # Keep original upstream URLs. Service policies take precedence over broad RuleGo routes.
+    filename = 'QX-Lazy-Services.list'
+    if write_if_changed(os.path.join(ROOT, filename), '\n'.join(lazy_services()) + '\n'):
+        changed.append(filename)
     gpath = os.path.join(ROOT, 'QX-Lazy-Global.conf')
-    if os.path.exists(gpath):
-        with io.open(gpath, 'r', encoding='utf-8') as f:
-            gtxt = f.read()
-        _m1, _m2 = '[filter_local]\n', '\nfinal, proxy\n'
-        _a = gtxt.find(_m1)
-        _b = gtxt.find(_m2, _a) if _a >= 0 else -1
-        if _a >= 0 and _b >= 0:
-            _blk = _m1 + '\n'.join(routing_local_rules()) + '\nfinal, proxy\n'
-            if write_if_changed(gpath, gtxt[:_a] + _blk + gtxt[_b + len(_m2):]):
-                changed.append('QX-Lazy-Global.conf')
+    with open(gpath, encoding='utf-8') as f:
+        original = f.read()
+    header, sections = original.split('[server_remote]\n')
+    remotes, rest = sections.split('[filter_remote]\n')[1].split('[filter_local]\n')
+    lines = [line for line in remotes.splitlines() if '/QX-Lazy-Services.list,' not in line]
+    first = next(i for i, line in enumerate(lines) if '/ConnersHua/RuleGo/' in line)
+    lines.insert(first, LAZY_REMOTE)
+    tail = rest.split('\nfinal, proxy\n')[1]
+    text = (header + lazy_setup() + '[filter_remote]\n' + '\n'.join(lines) + '\n[filter_local]\n'
+            + '\n'.join(routing_local_rules(inline=False)) + '\nfinal, proxy\n' + tail)
+    if write_if_changed(gpath, text):
+        changed.append('QX-Lazy-Global.conf')
 
     # ---------- Shadowrocket ----------
     conv = {'HOST': 'DOMAIN', 'HOST-SUFFIX': 'DOMAIN-SUFFIX', 'HOST-KEYWORD': 'DOMAIN-KEYWORD', 'USER-AGENT': 'USER-AGENT'}

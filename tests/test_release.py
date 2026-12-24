@@ -91,3 +91,24 @@ class ReleaseTests(unittest.TestCase):
             self.assertNotIn('force-policy', profile)
             self.assertEqual('[mitm]' in profile, version == 'Pro')
             self.assertEqual('[rewrite_remote]' in profile, version == 'Pro')
+
+    def test_lazy_services(self):
+        expected = {'AI', 'Apple', 'Media', 'Telegram', 'Dev', 'Games', 'Downloads', 'Overseas'}
+        rules = [s.split(', ') for s in Path('QX-Lazy-Services.list').read_text().splitlines()]
+        self.assertEqual({p for _, _, p in rules}, expected)
+        for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf'):
+            text = Path(name).read_text()
+            groups = re.findall(r'^static=([^,]+),', text, re.M)
+            self.assertCountEqual(groups, expected | {'proxy'})
+            self.assertIn('geoip, cn, direct\nfinal, proxy', text)
+            if name == 'QX-Lazy-Global.conf':
+                self.assertEqual(text.count('force-policy=Overseas'), 2)
+                self.assertLess(text.index('QX-Lazy-Services.list'), text.index('/ConnersHua/'))
+            else:
+                self.assertIn(Path('QX-Lazy-Services.list').read_text(), text)
+        for domain, expected in [('gemini.google.com', 'AI'), ('dl.google.com', 'Downloads'),
+                                 ('www.google.com', 'Overseas'), ('youtube.com', 'Media'),
+                                 ('github.com', 'Dev'), ('t.me', 'Telegram'),
+                                 ('icloud.com', 'Apple'), ('steamcommunity.com', 'Games')]:
+            policy = next(p for _, h, p in rules if domain == h or domain.endswith('.' + h))
+            self.assertEqual(policy, expected, domain)

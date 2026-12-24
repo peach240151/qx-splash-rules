@@ -44,7 +44,7 @@
 **方式 A · 一键导入懒人配置（推荐）**
 
 1. QX → 右下角「风车」→「配置文件」→ 右上角 `+` →「从 URL 下载」→ 粘贴上面的懒人配置链接：
-   - 海外走代理：`QX-Lazy-Global.conf`（直连上游订阅 + 附带 ConnersHua 国内外分流），或仅订本仓库三条地址、靠 `geoip,cn` 直连 + `final, proxy` 的精简版 `QX-Lazy-Global-Local.conf`。
+   - 两份懒人配置均带独立策略组。先备份当前配置，在新配置的 `[server_remote]` 填入节点订阅，再为 `proxy` 选择节点。已有订阅标签可沿用，其他服务组可单独选节点。
 2. 想让「秒跳过」生效：设置 → MITM → 开启 → 安装并信任证书（懒人配置均已订阅 `QX-MITM-Hosts.conf` 主机名清单，QX 会自动合并，无需再单独导入主机名）。
 
 **方式 B · 只订阅快照**
@@ -57,7 +57,6 @@
 - ⚠️ 导入「整份配置」会**替换你现有的全部配置**（节点、策略组、分流等），导入前先长按现有配置导出备份。只想合并规则：把 `[filter_remote]`、`[rewrite_remote]`、`[mitm]` 三段复制进你自己的 `.conf`。
 - **`QX-Lazy-Global.conf` 直接订阅上游原始链接**（hwind 的 Splash-Killer / BlockHttpDNS / AdBlock-Splash、墨鱼 StartUpAds、神机 Advertising、番茄 FanQieNovel、AWAvenue，并附带本仓库的 `QX-MITM-Hosts.conf` MITM 主机名）；上游规则未做本仓库的安全过滤与去重。`QX-Lazy-Global-Local.conf` 则只订阅本仓库合并快照。`[server_remote]` 默认为空，海外分流版请填入你自己的机场订阅，否则海外无节点可用。
 - **`QX-Lazy-Global-Local.conf`（海外分流）为三订阅懒人配置**：显式订阅本仓库的**分流（`QX-Splash-AdBlock.list`）+ 重写（`QX-Splash-Rewrite.conf`）+ MITM 主机（`QX-MITM-Hosts.conf`）**三条地址，并在 `[general]` 内置 `resource_parser_url` 资源解析器，不订阅任何第三方上游规则。
-- **三订阅海外分流版** `QX-Lazy-Global-Local.conf` 默认 `final, proxy`（国内 `geoip,cn` 直连、其余走代理），**机场落点需你在 `[server_remote]` 自填订阅、并在 `[policy]` 定义名为 `proxy` 的策略组**（或把 `final` 改成你的策略名）；未填则代理不可用，但去广告规则仍生效。
 - `QX-Lazy-Global.conf` 与 `QX-Lazy-Global-Local.conf` 互相独立，按需择一导入即可。
 - 不想解密流量可只用分流（方式 B 第 1 步），或把 `[rewrite_remote]` 各条 `enabled` 改为 `false`。
 
@@ -74,24 +73,30 @@
 
 - **资源更新**。QX 快照默认每 24 小时检查更新，原版 ConnersHua 分流每 48 小时检查。Shadowrocket 的更新频率取决于客户端设置。
 - **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 两件，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
-- **三订阅懒人配置同步**：`QX-Lazy-Global-Local.conf` 随每日构建同步更新头部统计、`[filter_local]` 分流分层与订阅校验，导入后每天自动拉取最新分流、重写与 MITM 主机清单；`QX-Lazy-Global.conf` 的 `[filter_local]` 分流块也由构建同步刷新（其余部分为静态）。
+- 两份懒人配置由同一生成器维护。客户端刷新资源不会替换已导入的策略组或本地规则。
 - **脚本镜像**。日常构建不会下载、删除或覆盖脚本。来源不符或缺少镜像会阻止发布。手动运行工作流并勾选 `sync_js` 可生成待审核的 `review-js` 压缩包，该模式不推送。也可在本地运行 `QX_SYNC_JS=1 python3 scripts/build.py`，人工审核脚本差异后再提交。
 
-## 四、分流策略（`[filter_local]` 分层）
+## 四、懒人配置的独立分流
 
-原版两份配置的 `[filter_local]` 由同一份定义生成。远程广告规则与本地直连有域名重叠，实际命中以客户端日志为准。新版 Pro 和 Lite 把广告和服务域名放在同一订阅中。
+两份原版配置都保留 `geoip, cn, direct` 和 `final, proxy`。每个服务组都可以指定单独节点，或选择 `proxy` 跟随兜底组。Apple、Games 和 Downloads 还提供直连选项，默认排在首位。
 
-| 顺序 | 分层 | 策略 | 说明 |
-|---|---|---|---|
-| ① | 本机 / 局域网：`local` `lan` `home.arpa` `localdomain`、RFC1918、回环、链路本地、组播（IPv4/IPv6，均带 `no-resolve`） | direct | 不触发 DNS 解析 |
-| ② | 国内域名：`.cn` 及腾讯 / 微信、阿里 / 蚂蚁、字节跳动、百度、网易、哔哩哔哩、微博、电商、本地生活、手机硬件、社区资讯等主要域名 | direct | 按域名选择直连，无需通过 GeoIP 判断 |
-| ③ | 直连白名单：Apple、Microsoft（Windows 更新 / Office / Bing / Xbox）、Steam 下载 | direct | 境外但国内可直连 / 大流量下载，省代理流量 |
-| ④ | 海外域名：Google / YouTube、Meta / Instagram / WhatsApp、X、Telegram、GitHub、AI 服务、维基 / Reddit / Discord、流媒体 / 音乐、开发 / 云服务、国际媒体 | proxy | 域名规则先于 GeoIP 命中，域名直接交给节点解析：既免本地 DNS 解析，也不会因本地 DNS 被污染返回国内 IP 而被 `geoip, cn` 误判成直连 |
-| ⑤ | 兜底 | `geoip, cn, direct` → `final, proxy` | 未列出的域名按 GeoIP 国内直连、其余走代理 |
+| 策略组 | 典型服务 |
+|---|---|
+| AI | ChatGPT、Claude、Gemini |
+| Apple | Apple、iCloud、App Store |
+| Media | YouTube、Netflix、Disney+、Spotify |
+| Telegram | Telegram 域名，直接访问 IP 的连接按其他规则处理 |
+| Dev | GitHub、Docker、npm、PyPI |
+| Games | Steam 社区、Xbox、PlayStation |
+| Downloads | Steam 内容、Windows 更新、Google 下载 |
+| Overseas | 其他已列出的海外服务 |
+| proxy | 未匹配且不属于国内 IP 的流量 |
 
-- **改策略组名**：`[filter_local]` 里第 ④ 层的 `proxy` 与 `final, proxy` 是同一个策略组名，请一并替换为你自己的策略（如 `static=proxy, 机场, direct`）。
-- **增删域名**：改 `scripts/build.py` 里的 `LAN_DOMAINS` / `CN_DIRECT_GROUPS` / `DIRECT_OVERSEAS_GROUPS` / `PROXY_DOMAIN_GROUPS`（或 `LAN_CIDRS` / `LAN6_CIDRS`），下次构建时 `QX-Lazy-Global-Local.conf` 与 `QX-Lazy-Global.conf` 的 `[filter_local]` 会一起更新；手工编辑也可，但需两份配置保持一致，否则 CI 校验会报错。
-- **冲突检查**：CI 会拒绝重复域名、同一域名同时出现在直连与代理两层、以及父子后缀冲突（如 `google.com` 代理却把 `mail.google.com` 直连）的写法。
+**旧版升级**。导出备份，使用原地址下载为新配置。迁移节点订阅和本地个性化设置，避免重复定义 `proxy`，再更新资源并选择节点。仅刷新远程规则不会新增策略组。
+
+- `QX-Lazy-Global.conf` 在广告订阅之后、四条 ConnersHua 规则之前加载 [独立服务分流](QX-Lazy-Services.list)。请保留文件内的不同策略。ConnersHua 的两条代理列表交给 Overseas。
+- `QX-Lazy-Global-Local.conf` 将服务规则写入 `[filter_local]`，仍只订阅三条快照。服务域名调整后需重新下载配置或同步该段。
+- 两版均沿用原有 DNS、广告、重写和 MITM 设置。实际命中可在 QX 请求日志中检查。服务域名由 `scripts/build.py` 的 `service_routes()` 管理，具体子域优先于父域。
 
 ---
 

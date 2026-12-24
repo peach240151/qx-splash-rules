@@ -131,48 +131,54 @@ for ll_file, ll_expect_tail in [('QX-Lazy-Global-Local.conf', 'final, proxy')]:
         errs.append(f'{ll_file} [filter_local] must end with "{ll_expect_tail}" (got: {ll_filter_tail})')
     ll_sub_counts[ll_file] = len(ll_filter_remotes) + len(ll_rw_remotes)
 
-# 4c) 分流策略：[filter_local] 必须与 build.routing_local_rules() 同源（两份懒人配置一致），且无重复 / 冲突
-def _lf_lines(path):
-    sec = ''
-    out = []
-    for raw in open(path, encoding='utf-8'):
-        s = raw.strip()
-        if not s or s.startswith('#'):
-            continue
-        if s.startswith('[') and s.endswith(']'):
-            sec = s.lower()
-            continue
-        if sec == '[filter_local]':
-            out.append(s)
-    return out
+# 4c) Shared policies and the two delivery modes of the service rules.
+def section(path, name):
+    body = Path(path).read_text().split(f'[{name}]\n', 1)[1].split('\n[', 1)[0]
+    return [line.strip() for line in body.splitlines() if line.strip() and not line.startswith('#')]
 
-expect_local = [l.strip() for l in build.routing_local_rules()
-                if l.strip() and not l.strip().startswith('#')] + ['final, proxy']
+
 for path in ('QX-Lazy-Global-Local.conf', 'QX-Lazy-Global.conf'):
-    got = _lf_lines(path)
-    if got != expect_local:
-        errs.append(f'{path} [filter_local] out of sync with build.routing_local_rules() (got {len(got)} rules, expected {len(expect_local)})')
+    inline = path.endswith('-Local.conf')
+    expected = [s for s in build.routing_local_rules(inline) if s and not s.startswith('#')]
+    if section(path, 'filter_local') != expected + ['final, proxy']:
+        errs.append(f'{path} local routing mismatch')
+    if section(path, 'policy') != build.lazy_policies():
+        errs.append(f'{path} policy mismatch')
+    if not inline:
+        remotes = section(path, 'filter_remote')
+        if remotes.count(build.LAZY_REMOTE) != 1:
+            errs.append('Missing or duplicated service list')
+        else:
+            pos = remotes.index(build.LAZY_REMOTE)
+            if (not pos or len(remotes[pos+1:]) != 4
+                    or any('force-policy=reject' not in l for l in remotes[:pos])
+                    or any('/ConnersHua/RuleGo/' not in l for l in remotes[pos+1:])):
+                errs.append('Expected ad filters, service routes, then four RuleGo lists')
+
+if Path('QX-Lazy-Services.list').read_text().splitlines() != build.lazy_services():
+    errs.append('Stale lazy services list')
 seen = {}
-for rule in expect_local:
+for rule in build.routing_local_rules():
+    if not rule or rule.startswith('#'):
+        continue
     parts = [x.strip() for x in rule.split(',')]
-    kind = parts[0].lower()
+    kind = parts[0]
     if kind == 'host-suffix':
-        if len(parts) != 3 or parts[2] not in ('direct', 'proxy'):
+        if len(parts) != 3 or parts[2] not in ('direct', *build.LAZY_GROUPS):
             errs.append(f'routing rule malformed: {rule}')
             continue
         dom, pol = parts[1].lower(), parts[2]
-        if dom in seen and seen[dom] != pol:
-            errs.append(f'routing domain conflict: {dom} -> {seen[dom]} / {pol}')
+        if dom in seen:
+            errs.append(f'duplicate domain: {dom}')
+        for parent, policy in seen.items():
+            if policy != pol and dom.endswith('.' + parent):
+                errs.append(f'{parent} shadows {dom}')
         seen[dom] = pol
     elif kind in ('ip-cidr', 'ip6-cidr'):
-        if len(parts) != 4 or parts[3] != 'no-resolve' or parts[2] not in ('direct', 'proxy'):
+        if len(parts) != 4 or parts[3] != 'no-resolve' or parts[2] != 'direct':
             errs.append(f'routing cidr rule malformed: {rule}')
-    elif kind not in ('geoip', 'final'):
-        errs.append(f'routing rule kind unexpected: {rule}')
-for a, pa in seen.items():
-    for b, pb in seen.items():
-        if a != b and pa != pb and (a.endswith('.' + b) or b.endswith('.' + a)):
-            errs.append(f'routing suffix conflict: {a} ({pa}) vs {b} ({pb})')
+    elif rule != 'geoip, cn, direct':
+        errs.append(f'unexpected rule: {rule}')
 
 for name, hosts in [('QX-MITM-Hosts.conf', qx_mitm_hosts), ('Shadowrocket [MITM]', sr_mitm_hosts)]:
     if not hosts:
