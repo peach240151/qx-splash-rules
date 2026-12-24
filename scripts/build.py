@@ -972,6 +972,187 @@ def write_if_changed(path, text):
     return True
 
 
+# ============================================================
+# 分流策略（国内外流量划分）
+# [filter_local] 分层：① 本机/局域网直连 → ② 国内域名直连 → ③ 直连白名单（境外但国内可直连/大流量）
+# → ④ 海外域名走 proxy → ⑤ geoip, cn 兜底直连 → final
+# 关键点：海外域名的 host-suffix 规则先于 geoip 判定命中，QX 直接把域名交给节点解析，
+# 既不做本地 DNS 解析（免延迟），也避免本地 DNS 被污染返回国内 IP 后 geoip 误判成直连。
+# 维护：直接增删下面的域名即可；所有 host-suffix 规则均为「域名后缀匹配」。
+# ============================================================
+LAN_DOMAINS = ('local', 'lan', 'home.arpa', 'localdomain')
+LAN_CIDRS = ('10.0.0.0/8', '100.64.0.0/10', '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12',
+             '192.168.0.0/16', '224.0.0.0/4', '255.255.255.255/32')
+LAN6_CIDRS = ('::1/128', 'fc00::/7', 'fe80::/10', 'ff00::/8')
+
+CN_DIRECT_GROUPS = [
+    ('腾讯 / 微信', ('qq.com', 'tencent.com', 'qcloud.com', 'myqcloud.com', 'gtimg.com',
+                  'weixin.com', 'wechat.com', 'weixinbridge.com', 'tenpay.com')),
+    ('阿里 / 蚂蚁', ('taobao.com', 'tmall.com', 'alicdn.com', 'alipay.com', 'alipayobjects.com', 'aliyun.com',
+                  'aliyuncs.com', 'amap.com', 'autonavi.com', 'dingtalk.com', '1688.com', 'youku.com', 'ele.me')),
+    ('字节跳动', ('bytedance.com', 'douyin.com', 'douyincdn.com', 'douyinvod.com', 'douyinpic.com', 'toutiao.com',
+               'toutiaoimg.com', 'pstatp.com', 'snssdk.com', 'ixigua.com', 'byteimg.com', 'bytednsdoc.com')),
+    ('百度', ('baidu.com', 'bdstatic.com', 'bdimg.com', 'bcebos.com', 'baidupcs.com')),
+    ('网易', ('163.com', '126.com', 'netease.com', '126.net', '127.net', 'ydstatic.com', 'youdao.com')),
+    ('哔哩哔哩', ('bilibili.com', 'hdslb.com', 'bilivideo.com', 'biliimg.com', 'biliapi.net', 'biliapi.com', 'acgvideo.com')),
+    ('微博', ('weibo.com', 'weibocdn.com')),
+    ('电商', ('jd.com', '360buyimg.com', 'jdcloud.com', 'pinduoduo.com', 'yangkeduo.com', 'pddpic.com')),
+    ('本地生活 / 出行', ('meituan.com', 'meituan.net', 'dianping.com', 'sankuai.com', 'ctrip.com', 'qunar.com')),
+    ('手机 / 硬件', ('mi.com', 'xiaomi.com', 'xiaomi.net', 'miui.com', 'huawei.com', 'hicloud.com', 'vmall.com')),
+    ('社区 / 资讯', ('zhihu.com', 'zhimg.com', 'douban.com', 'doubanio.com', 'kuaishou.com', 'douyu.com', 'huya.com',
+                  'iqiyi.com', 'ximalaya.com', 'ifeng.com', 'sohu.com', 'csdn.net', 'gitee.com', 'oschina.net', 'cnblogs.com')),
+]
+
+DIRECT_OVERSEAS_GROUPS = [
+    ('Apple', ('apple.com', 'icloud.com', 'mzstatic.com', 'aaplimg.com', 'cdn-apple.com', 'apple-dns.net', 'itunes.com')),
+    ('Microsoft', ('microsoft.com', 'microsoftonline.com', 'windowsupdate.com', 'windows.com', 'windows.net',
+                   'msftconnecttest.com', 'msftncsi.com', 'office.com', 'office365.com', 'live.com', 'msn.com',
+                   'bing.com', 'bing.net', 'xbox.com', 'xboxlive.com', 'sharepoint.com', 'visualstudio.com',
+                   'msedge.net')),
+    ('Steam 下载', ('steampowered.com', 'steamstatic.com', 'steamcontent.com')),
+]
+
+PROXY_DOMAIN_GROUPS = [
+    ('Google / YouTube', ('google.com', 'google.com.hk', 'googleapis.com', 'gstatic.com', 'googleusercontent.com',
+                          'google-analytics.com', 'googleadservices.com', 'googlesyndication.com', 'googletagmanager.com',
+                          'googlevideo.com', 'gmail.com', 'youtube.com', 'youtu.be', 'ytimg.com', 'ggpht.com',
+                          'gvt1.com', 'gvt2.com', 'g.co', 'goo.gl', 'googlesource.com', 'recaptcha.net', 'withgoogle.com',
+                          'android.com', 'blogger.com', 'blogspot.com', 'appspot.com', 'deepmind.com')),
+    ('Meta / Instagram / WhatsApp', ('facebook.com', 'fb.com', 'fb.me', 'fbcdn.net', 'fbsbx.com', 'instagram.com',
+                                     'cdninstagram.com', 'whatsapp.com', 'whatsapp.net', 'wa.me', 'messenger.com',
+                                     'meta.com', 'threads.net')),
+    ('X / Twitter', ('twitter.com', 'x.com', 'twimg.com', 't.co')),
+    ('Telegram', ('telegram.org', 'telegram.me', 't.me', 'telegra.ph', 'telegram-cdn.org')),
+    ('GitHub', ('github.com', 'githubusercontent.com', 'github.io', 'githubassets.com', 'githubapp.com', 'ghcr.io', 'git.io')),
+    ('AI 服务', ('openai.com', 'chatgpt.com', 'oaistatic.com', 'oaiusercontent.com', 'anthropic.com', 'claude.ai',
+                'huggingface.co', 'hf.co')),
+    ('维基 / 社区 / 论坛', ('wikipedia.org', 'wikimedia.org', 'reddit.com', 'redd.it', 'redditmedia.com', 'redditstatic.com',
+                       'redditusercontent.com', 'quora.com', 'quoracdn.net', 'discord.com', 'discord.gg', 'discordapp.com',
+                       'discordapp.net', 'medium.com')),
+    ('流媒体 / 音乐', ('netflix.com', 'netflix.net', 'nflxvideo.net', 'nflximg.net', 'nflxext.com', 'nflxso.net', 'fast.com',
+                  'spotify.com', 'scdn.co', 'spotifycdn.com', 'twitch.tv', 'ttvnw.net', 'jtvnw.net', 'twitchcdn.net',
+                  'tiktok.com', 'tiktokv.com', 'tiktokcdn.com')),
+    ('社交 / 通讯', ('pinterest.com', 'pinimg.com', 'tumblr.com', 'line.me', 'line-apps.com', 'line-scdn.net', 'kakao.com',
+                 'kakaocdn.net', 'signal.org', 'signal.me', 'whispersystems.org', 'proton.me', 'protonmail.com',
+                 'viber.com', 'duckduckgo.com')),
+    ('开发者 / 云服务', ('docker.com', 'docker.io', 'npmjs.org', 'npmjs.com', 'pypi.org', 'pythonhosted.org', 'crates.io',
+                   'rust-lang.org', 'golang.org', 'go.dev', 'pkg.go.dev', 'stackoverflow.com', 'stackexchange.com',
+                   'readthedocs.io', 'vercel.app', 'netlify.app', 'dropbox.com', 'dropboxusercontent.com', 'dropboxapi.com',
+                   'notion.so', 'notion.site', 'figma.com', 'archive.org', 'steamcommunity.com')),
+    ('国际媒体', ('bbc.com', 'bbc.co.uk', 'nytimes.com', 'bloomberg.com', 'reuters.com', 'wsj.com', 'ft.com', 'economist.com')),
+]
+
+
+def _flat(groups):
+    return [d for _, doms in groups for d in doms]
+
+
+def routing_local_rules():
+    """[filter_local] 的分流规则块（不含广告 REJECT 与 final 行）。"""
+    out = ['# ---------- 1) 本机 / 局域网：直连（no-resolve 不触发 DNS 解析） ----------']
+    out += ['host-suffix, %s, direct' % d for d in LAN_DOMAINS]
+    out += ['ip-cidr, %s, direct, no-resolve' % c for c in LAN_CIDRS]
+    out += ['ip6-cidr, %s, direct, no-resolve' % c for c in LAN6_CIDRS]
+
+    out.append('')
+    out.append('# ---------- 2) 国内域名：直连（域名命中即直连，免本地 DNS 解析） ----------')
+    out.append('host-suffix, cn, direct')
+    for label, doms in CN_DIRECT_GROUPS:
+        out.append('# %s' % label)
+        out += ['host-suffix, %s, direct' % d for d in doms]
+
+    out.append('')
+    out.append('# ---------- 3) 直连白名单：境外但在国内可直连 / 大流量下载（Apple、微软、Steam 等） ----------')
+    for label, doms in DIRECT_OVERSEAS_GROUPS:
+        out.append('# %s' % label)
+        out += ['host-suffix, %s, direct' % d for d in doms]
+
+    out.append('')
+    out.append('# ---------- 4) 海外域名：走代理（域名直接交给节点解析，避免本地 DNS 污染导致 geoip 误判 + 免解析） ----------')
+    for label, doms in PROXY_DOMAIN_GROUPS:
+        out.append('# %s' % label)
+        out += ['host-suffix, %s, proxy' % d for d in doms]
+
+    out.append('')
+    out.append('# ---------- 5) 兜底：国内 IP 直连，其余走代理 ----------')
+    out.append('geoip, cn, direct')
+    return out
+
+
+def render_lazy_local_conf(today, total, rw_count, mitm_count):
+    """生成 QX-Lazy-Global-Local.conf（分流/重写/MITM 三订阅海外分流版）。"""
+    stats = (total, rw_count, mitm_count)
+    general = (
+        '[general]\n'
+        'resource_parser_url = ' + RESOURCE_PARSER_URL + '\n'
+        'network_check_url = http://www.apple.com/library/test/success.html\n'
+        'server_check_url = http://cp.cloudflare.com/generate_204\n'
+        'dns_exclusion_list = *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, *.cmbchina.com\n'
+        'udp_drop_list = 443\n'
+        'fallback_udp_policy = reject\n'
+        'excluded_routes = 239.255.255.250/32\n'
+        'icmp_auto_reply = true\n\n'
+        '[dns]\n'
+        'server=119.29.29.29\n'
+        'server=180.184.1.1\n'
+        'server=223.5.5.5\n'
+        'server=/dl.google.com/119.29.29.29\n'
+        'server=/dl.l.google.com/119.29.29.29\n'
+        'server=/update.googleapis.com/119.29.29.29\n'
+        'server=/*.dl.playstation.net/119.29.29.29\n'
+        'circumvent-ipv4-answer = 127.0.0.1, 0.0.0.0, 61.160.148.90, 182.43.124.6, 124.236.16.201, 39.102.194.95, 106.74.25.198, 183.192.65.101, 36.135.17.248, 36.135.82.110, 39.105.1.17, 39.130.181.72, 39.130.181.73, 39.173.74.185, 47.92.198.202, 111.22.226.1, 111.28.0.32, 111.31.192.110, 111.44.246.131, 111.56.127.216, 111.63.132.170, 112.15.232.43, 112.17.14.211, 112.54.50.50, 117.156.25.11, 117.187.6.14, 117.187.10.42, 120.202.17.103, 120.204.204.201, 120.209.204.204, 120.222.19.204, 121.4.135.105, 183.203.36.19, 183.203.36.36, 183.207.72.18, 183.213.92.2, 183.220.145.129, 183.252.183.9, 211.137.54.227, 211.137.117.149, 211.137.133.69, 211.138.218.190, 211.139.25.61, 211.139.145.129, 218.201.25.129, 218.201.25.130, 218.203.122.98, 221.130.39.3, 221.180.160.221\n'
+        'circumvent-ipv6-answer = ::\n\n'
+    )
+    tail = (
+        '[filter_remote]\n'
+        '# 1) 分流规则订阅（本仓库合并快照，已安全过滤与去重）\n'
+        + SELF_RAW + '/QX-Splash-AdBlock.list, tag=QX综合去开屏, force-policy=reject, update-interval=86400, enabled=true\n\n'
+        '[rewrite_remote]\n'
+        '# 2) 重写规则订阅（本仓库合并快照）\n'
+        + SELF_RAW + '/QX-Splash-Rewrite.conf, tag=QX开屏重写, update-interval=86400, enabled=true\n'
+        '# 3) MITM 主机名订阅（自带占位重写行，QX 自动合并其中 hostname）\n'
+        + SELF_RAW + '/QX-MITM-Hosts.conf, tag=QX开屏MITM主机, update-interval=86400, enabled=true\n\n'
+        '[server_local]\n\n'
+        '[filter_local]\n'
+        + '\n'.join(routing_local_rules()) + '\n'
+    )
+    rw_mitm = (
+        '[rewrite_local]\n\n'
+        '[task_local]\n\n'
+        '[http_backend]\n\n'
+        '[mitm]\n'
+        'skip_validating_cert = false\n'
+    )
+    cn_n = 1 + len(_flat(CN_DIRECT_GROUPS))
+    ov_n = len(_flat(DIRECT_OVERSEAS_GROUPS))
+    px_n = len(_flat(PROXY_DOMAIN_GROUPS))
+    return (
+        '# ============================================================\n'
+        '# NAME: QX-Lazy-Global-Local\n'
+        '# DESC: Quantumult X 海外分流·三订阅懒人配置（分流 / 重写 / MITM 三条均指向本仓库合并快照，不订阅第三方上游，内置资源解析器；国内直连、境外走代理）\n'
+        '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
+        % stats +
+        '# ROUTING: 局域网直连 → 国内域名直连 %d 条 → 直连白名单 %d 条（Apple / 微软 / Steam）→ 海外域名代理 %d 条 → geoip, cn 兜底 → final, proxy\n'
+        % (cn_n, ov_n, px_n) +
+        '# USAGE: 1) 在 [server_remote] 填入你的机场订阅；2) 在 [policy] 定义名为 proxy 的策略组（或把下文所有 proxy 改成你的策略名）；\n'
+        '#        3) QX →「风车」→「配置文件」→「+」→ 导入本文件。默认 final, proxy：国内 geoip,cn 直连，其余走代理。\n'
+        '# NOTE: 分流 / 重写 / MITM 三条均只订阅本仓库快照（不订第三方上游）；机场节点需你自行填写，未填则代理不可用（去广告规则仍生效）。\n'
+        '# UPDATED: %s (auto-sync)\n' % today +
+        '# ============================================================\n\n'
+        + general +
+        '[server_remote]\n'
+        '# 在此填入你的机场订阅（示例，取消注释并替换）：\n'
+        '# https://example.com/sub?token=xxx, tag=机场, enabled=true\n\n'
+        '[policy]\n'
+        '# 定义一个名为 proxy 的策略组供 filter_local 中的 proxy / final, proxy 使用（示例，取消注释并按需修改）：\n'
+        '# static=proxy, 机场, direct\n\n'
+        + tail +
+        'final, proxy\n\n'
+        + rw_mitm
+    )
+
+
+
 SR_RW_ACTIONS = ('reject', 'reject-200', 'reject-img', 'reject-dict', 'reject-array')
 
 
@@ -1051,83 +1232,22 @@ def emit(r):
         changed.append('QX-Splash-Rewrite.conf')
 
     # ---------- QX-Lazy-Global-Local.conf（分流/重写/MITM 三订阅懒人配置） ----------
-    _common_stats = (total, r['rw_count'], r['MH'])
-    _common_general = (
-        '[general]\n'
-        'resource_parser_url = ' + RESOURCE_PARSER_URL + '\n'
-        'network_check_url = http://www.apple.com/library/test/success.html\n'
-        'server_check_url = http://cp.cloudflare.com/generate_204\n'
-        'dns_exclusion_list = *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, *.cmbchina.com\n'
-        'udp_drop_list = 443\n'
-        'fallback_udp_policy = reject\n'
-        'excluded_routes = 239.255.255.250/32\n'
-        'icmp_auto_reply = true\n\n'
-        '[dns]\n'
-        'server=119.29.29.29\n'
-        'server=180.184.1.1\n'
-        'server=223.5.5.5\n'
-        'server=/dl.google.com/119.29.29.29\n'
-        'server=/dl.l.google.com/119.29.29.29\n'
-        'server=/update.googleapis.com/119.29.29.29\n'
-        'server=/*.dl.playstation.net/119.29.29.29\n'
-        'circumvent-ipv4-answer = 127.0.0.1, 0.0.0.0, 61.160.148.90, 182.43.124.6, 124.236.16.201, 39.102.194.95, 106.74.25.198, 183.192.65.101, 36.135.17.248, 36.135.82.110, 39.105.1.17, 39.130.181.72, 39.130.181.73, 39.173.74.185, 47.92.198.202, 111.22.226.1, 111.28.0.32, 111.31.192.110, 111.44.246.131, 111.56.127.216, 111.63.132.170, 112.15.232.43, 112.17.14.211, 112.54.50.50, 117.156.25.11, 117.187.6.14, 117.187.10.42, 120.202.17.103, 120.204.204.201, 120.209.204.204, 120.222.19.204, 121.4.135.105, 183.203.36.19, 183.203.36.36, 183.207.72.18, 183.213.92.2, 183.220.145.129, 183.252.183.9, 211.137.54.227, 211.137.117.149, 211.137.133.69, 211.138.218.190, 211.139.25.61, 211.139.145.129, 218.201.25.129, 218.201.25.130, 218.203.122.98, 221.130.39.3, 221.180.160.221\n'
-        'circumvent-ipv6-answer = ::\n\n'
-    )
-    _common_tail = (
-        '[filter_remote]\n'
-        '# 1) 分流规则订阅（本仓库合并快照，已安全过滤与去重）\n'
-        + SELF_RAW + '/QX-Splash-AdBlock.list, tag=QX综合去开屏, force-policy=reject, update-interval=86400, enabled=true\n\n'
-        '[rewrite_remote]\n'
-        '# 2) 重写规则订阅（本仓库合并快照）\n'
-        + SELF_RAW + '/QX-Splash-Rewrite.conf, tag=QX开屏重写, update-interval=86400, enabled=true\n'
-        '# 3) MITM 主机名订阅（自带占位重写行，QX 自动合并其中 hostname）\n'
-        + SELF_RAW + '/QX-MITM-Hosts.conf, tag=QX开屏MITM主机, update-interval=86400, enabled=true\n\n'
-        '[server_local]\n\n'
-        '[filter_local]\n'
-        '# ---------- 本地直连兜底 ----------\n'
-        'host-suffix, local, direct\n'
-        'ip-cidr, 192.168.0.0/16, direct\n'
-        'ip-cidr, 10.0.0.0/8, direct\n'
-        'ip-cidr, 172.16.0.0/12, direct\n'
-        'ip-cidr, 127.0.0.0/8, direct\n'
-        'ip-cidr, 100.64.0.0/10, direct\n'
-        'ip-cidr, 224.0.0.0/4, direct\n'
-        'ip6-cidr, fe80::/10, direct\n'
-        'geoip, cn, direct\n'
-    )
-    _common_rw_mitm = (
-        '[rewrite_local]\n\n'
-        '[task_local]\n\n'
-        '[http_backend]\n\n'
-        '[mitm]\n'
-        'skip_validating_cert = false\n'
-    )
-
-    # 海外分流版（国内直连、境外走代理；分流/重写/MITM 三订阅指向本仓库快照，不订阅第三方上游，机场订阅由用户自填）
-    local_global_txt = (
-        '# ============================================================\n'
-        '# NAME: QX-Lazy-Global-Local\n'
-        '# DESC: Quantumult X 海外分流·三订阅懒人配置（分流 / 重写 / MITM 三条均指向本仓库合并快照，不订阅第三方上游，内置资源解析器；国内直连、境外走代理）\n'
-        '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
-        % _common_stats +
-        '# USAGE: 1) 在 [server_remote] 填入你的机场订阅；2) 在 [policy] 定义名为 proxy 的策略组（或改 final 指向你的策略）；\n'
-        '#        3) QX →「风车」→「配置文件」→「+」→ 导入本文件。默认 final, proxy：国内 geoip,cn 直连，其余走代理。\n'
-        '# NOTE: 分流 / 重写 / MITM 三条均只订阅本仓库快照（不订第三方上游）；机场节点需你自行填写，未填则代理不可用（去广告规则仍生效）。\n'
-        '# UPDATED: %s (auto-sync)\n' % today +
-        '# ============================================================\n\n'
-        + _common_general +
-        '[server_remote]\n'
-        '# 在此填入你的机场订阅（示例，取消注释并替换）：\n'
-        '# https://example.com/sub?token=xxx, tag=机场, enabled=true\n\n'
-        '[policy]\n'
-        '# 定义一个名为 proxy 的策略组供 final, proxy 使用（示例，取消注释并按需修改）：\n'
-        '# static=proxy, 机场, direct\n\n'
-        + _common_tail +
-        'final, proxy\n\n'
-        + _common_rw_mitm
-    )
+    local_global_txt = render_lazy_local_conf(today, total, r['rw_count'], r['MH'])
     if write_if_changed(os.path.join(ROOT, 'QX-Lazy-Global-Local.conf'), local_global_txt):
         changed.append('QX-Lazy-Global-Local.conf')
+
+    # ---------- 同步 QX-Lazy-Global.conf（静态文件）中的 [filter_local] 分流块（与 build.py 定义同源） ----------
+    gpath = os.path.join(ROOT, 'QX-Lazy-Global.conf')
+    if os.path.exists(gpath):
+        with io.open(gpath, 'r', encoding='utf-8') as f:
+            gtxt = f.read()
+        _m1, _m2 = '[filter_local]\n', '\nfinal, proxy\n'
+        _a = gtxt.find(_m1)
+        _b = gtxt.find(_m2, _a) if _a >= 0 else -1
+        if _a >= 0 and _b >= 0:
+            _blk = _m1 + '\n'.join(routing_local_rules()) + '\nfinal, proxy\n'
+            if write_if_changed(gpath, gtxt[:_a] + _blk + gtxt[_b + len(_m2):]):
+                changed.append('QX-Lazy-Global.conf')
 
     # ---------- 清理未被引用的孤儿/停用脚本镜像 ----------
     jsd = os.path.join(ROOT, 'scripts', 'js')

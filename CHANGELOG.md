@@ -1,5 +1,17 @@
 # 更新记录 / Changelog
 
+## 2026-12-24 分流改进：`[filter_local]` 分层（国内直连 / 直连白名单 / 海外代理）
+
+- 两份懒人配置 `QX-Lazy-Global.conf` / `QX-Lazy-Global-Local.conf` 的 `[filter_local]` 从原来的「局域网 + `geoip, cn, direct` + `final, proxy`」升级为五层分流，由 `scripts/build.py` 的 `routing_local_rules()` 统一生成，`emit()` 同时刷新两份配置（CI 校验一致）：
+  1. **本机 / 局域网直连**：补齐 `lan` / `home.arpa` / `localdomain`、`169.254.0.0/16`、`255.255.255.255/32`、`::1/128`、`fc00::/7`（IPv6 ULA）、`ff00::/8`（IPv6 组播），所有 IP 规则加 `no-resolve`，不再为 IP 规则触发 DNS 解析。
+  2. **国内域名直连**（90 条）：`.cn` 后缀 + 腾讯 / 微信、阿里 / 蚂蚁、字节跳动、百度、网易、哔哩哔哩、微博、电商、本地生活、手机硬件、社区资讯，命中即直连、免本地 DNS 解析。
+  3. **直连白名单**（28 条）：Apple、Microsoft（Windows 更新 / Office / Bing / Xbox）、Steam 下载 —— 境外但国内可直连 / 大流量下载，走直连省代理流量。
+  4. **海外域名走 `proxy`**（142 条）：Google / YouTube、Meta / Instagram / WhatsApp、X、Telegram、GitHub、AI 服务（OpenAI / Anthropic / HuggingFace）、维基 / Reddit / Discord、流媒体 / 音乐、社交 / 通讯、开发 / 云服务、国际媒体 —— 域名规则先于 `geoip` 命中，域名直接交给节点解析，既免本地 DNS 解析，也避免本地 DNS 被污染返回国内 IP 后被 `geoip, cn` 误判成直连。
+  5. **兜底**：`geoip, cn, direct` → `final, proxy` 不变。
+- 重构：`emit()` 里内联的懒人配置模板抽成 `render_lazy_local_conf()`；新增 `LAN_DOMAINS` / `LAN_CIDRS` / `LAN6_CIDRS` / `CN_DIRECT_GROUPS` / `DIRECT_OVERSEAS_GROUPS` / `PROXY_DOMAIN_GROUPS` 常量集中维护分流域名。
+- CI 校验新增（4c）：两份配置的 `[filter_local]` 必须与 `build.routing_local_rules()` 一致；拒绝重复域名、同域双策略、父子后缀冲突，以及格式错误的 `host-suffix` / `ip-cidr` / `ip6-cidr` 规则。
+- `README.md` 新增「四、分流策略（`[filter_local]` 分层）」说明与维护方法。
+
 ## 2026-12-16 删除三订阅直连版 QX-Lazy-Local.conf
 - 删除「懒人配置·三订阅直连版」`QX-Lazy-Local.conf`，并移除 `scripts/build.py` 的生成逻辑、`.github/workflows/sync-upstream.yml` 的对应校验与 `README.md` 的订阅地址及说明。
 

@@ -55,8 +55,24 @@
 
 - **懒人配置 / 快照订阅**：所有订阅条目均带 `update-interval=86400`，QX / Shadowrocket 每天自动拉取最新版，导入后无需重新导入：`QX-Lazy-Global.conf` 直连各家上游原始链接，`QX-Lazy-Global-Local.conf` 与快照订阅指向本仓库合并快照。
 - **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 两件，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
-- **三订阅懒人配置同步**：`QX-Lazy-Global-Local.conf` 随每日构建同步更新头部统计与订阅校验，导入后每天自动拉取最新分流、重写与 MITM 主机清单。
+- **三订阅懒人配置同步**：`QX-Lazy-Global-Local.conf` 随每日构建同步更新头部统计、`[filter_local]` 分流分层与订阅校验，导入后每天自动拉取最新分流、重写与 MITM 主机清单；`QX-Lazy-Global.conf` 的 `[filter_local]` 分流块也由构建同步刷新（其余部分为静态）。
 - **脚本防投毒**：快照里引用的第三方 JS 已镜像到 `scripts/js/`（见 [NOTICE.md](NOTICE.md)）。日常构建**只读**这些已提交镜像，不会自动覆盖；确需刷新上游脚本时，手动运行工作流并勾选 `sync_js`（或本地 `QX_SYNC_JS=1 python scripts/build.py`）后人工审核改动，避免上游被篡改时静默上线。
+
+## 四、分流策略（`[filter_local]` 分层）
+
+两份懒人配置 `QX-Lazy-Global.conf` 与 `QX-Lazy-Global-Local.conf` 的 `[filter_local]` 由 `scripts/build.py` 中的同一份定义生成并自动同步（CI 校验两份完全一致）。规则自上而下「先匹配先得」，广告 `REJECT` 快照在 `[filter_remote]` 中先于 `[filter_local]` 匹配，不受分流调整影响：
+
+| 顺序 | 分层 | 策略 | 说明 |
+|---|---|---|---|
+| ① | 本机 / 局域网：`local` `lan` `home.arpa` `localdomain`、RFC1918、回环、链路本地、组播（IPv4/IPv6，均带 `no-resolve`） | direct | 不触发 DNS 解析 |
+| ② | 国内域名：`.cn` 及腾讯 / 微信、阿里 / 蚂蚁、字节跳动、百度、网易、哔哩哔哩、微博、电商、本地生活、手机硬件、社区资讯等主要域名 | direct | 域名命中即直连，免本地 DNS 解析 |
+| ③ | 直连白名单：Apple、Microsoft（Windows 更新 / Office / Bing / Xbox）、Steam 下载 | direct | 境外但国内可直连 / 大流量下载，省代理流量 |
+| ④ | 海外域名：Google / YouTube、Meta / Instagram / WhatsApp、X、Telegram、GitHub、AI 服务、维基 / Reddit / Discord、流媒体 / 音乐、开发 / 云服务、国际媒体 | proxy | 域名规则先于 GeoIP 命中，域名直接交给节点解析：既免本地 DNS 解析，也不会因本地 DNS 被污染返回国内 IP 而被 `geoip, cn` 误判成直连 |
+| ⑤ | 兜底 | `geoip, cn, direct` → `final, proxy` | 未列出的域名按 GeoIP 国内直连、其余走代理 |
+
+- **改策略组名**：`[filter_local]` 里第 ④ 层的 `proxy` 与 `final, proxy` 是同一个策略组名，请一并替换为你自己的策略（如 `static=proxy, 机场, direct`）。
+- **增删域名**：改 `scripts/build.py` 里的 `LAN_DOMAINS` / `CN_DIRECT_GROUPS` / `DIRECT_OVERSEAS_GROUPS` / `PROXY_DOMAIN_GROUPS`（或 `LAN_CIDRS` / `LAN6_CIDRS`），下次构建时 `QX-Lazy-Global-Local.conf` 与 `QX-Lazy-Global.conf` 的 `[filter_local]` 会一起更新；手工编辑也可，但需两份配置保持一致，否则 CI 校验会报错。
+- **冲突检查**：CI 会拒绝重复域名、同一域名同时出现在直连与代理两层、以及父子后缀冲突（如 `google.com` 代理却把 `mail.google.com` 直连）的写法。
 
 ---
 

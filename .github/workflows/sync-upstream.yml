@@ -175,6 +175,49 @@ jobs:
                   errs.append(f'{ll_file} [filter_local] must end with "{ll_expect_tail}" (got: {ll_filter_tail})')
               ll_sub_counts[ll_file] = len(ll_filter_remotes) + len(ll_rw_remotes)
 
+          # 4c) 分流策略：[filter_local] 必须与 build.routing_local_rules() 同源（两份懒人配置一致），且无重复 / 冲突
+          def _lf_lines(path):
+              sec = ''
+              out = []
+              for raw in open(path, encoding='utf-8'):
+                  s = raw.strip()
+                  if not s or s.startswith('#'):
+                      continue
+                  if s.startswith('[') and s.endswith(']'):
+                      sec = s.lower()
+                      continue
+                  if sec == '[filter_local]':
+                      out.append(s)
+              return out
+
+          expect_local = [l.strip() for l in build.routing_local_rules()
+                          if l.strip() and not l.strip().startswith('#')] + ['final, proxy']
+          for path in ('QX-Lazy-Global-Local.conf', 'QX-Lazy-Global.conf'):
+              got = _lf_lines(path)
+              if got != expect_local:
+                  errs.append(f'{path} [filter_local] out of sync with build.routing_local_rules() (got {len(got)} rules, expected {len(expect_local)})')
+          seen = {}
+          for rule in expect_local:
+              parts = [x.strip() for x in rule.split(',')]
+              kind = parts[0].lower()
+              if kind == 'host-suffix':
+                  if len(parts) != 3 or parts[2] not in ('direct', 'proxy'):
+                      errs.append(f'routing rule malformed: {rule}')
+                      continue
+                  dom, pol = parts[1].lower(), parts[2]
+                  if dom in seen and seen[dom] != pol:
+                      errs.append(f'routing domain conflict: {dom} -> {seen[dom]} / {pol}')
+                  seen[dom] = pol
+              elif kind in ('ip-cidr', 'ip6-cidr'):
+                  if len(parts) != 4 or parts[3] != 'no-resolve' or parts[2] not in ('direct', 'proxy'):
+                      errs.append(f'routing cidr rule malformed: {rule}')
+              elif kind not in ('geoip', 'final'):
+                  errs.append(f'routing rule kind unexpected: {rule}')
+          for a, pa in seen.items():
+              for b, pb in seen.items():
+                  if a != b and pa != pb and (a.endswith('.' + b) or b.endswith('.' + a)):
+                      errs.append(f'routing suffix conflict: {a} ({pa}) vs {b} ({pb})')
+
           for name, hosts in [('QX-MITM-Hosts.conf', qx_mitm_hosts), ('Shadowrocket [MITM]', sr_mitm_hosts)]:
               if not hosts:
                   errs.append(f'{name} empty hostname list')
