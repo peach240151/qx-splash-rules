@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-24 分组配置与更新保护
+
+- 增加 Pro、Lite 和共用的 QX-Service.list，保留原有订阅。
+- 新增 allowlist.txt、上游健康检查、规则降幅保护和更新摘要。断源或镜像缺失时停止发布。
+- 日常同步不再清理 JS 镜像。手动刷新脚本只生成审核包。扩充登录域名保护，修正小火箭统计。
+- 将工作流校验移入 scripts/validate.py，增加离线回归测试。
+
 ## 2026-12-24 移除运营商广告规则源
 
 - 删除 `QX-Carrier-Ads.list`（原 22 条运营商广告/统计 HOST-SUFFIX 规则，来自 anti-AD 与 wscdns）。

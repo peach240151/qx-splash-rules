@@ -1,0 +1,2002 @@
+# QX-Service (Pro / Lite only)
+HOST,adapi.inlcorp.com,REJECT
+HOST,ads-sdk.is.com,REJECT
+HOST,adse.kuaishou.com,REJECT
+HOST,aktrack.pubmatic.edgekey.net,REJECT
+HOST,an.facebook.com,REJECT
+HOST,an.yandex.ru,REJECT
+HOST,api-ad.kuaishou.com,REJECT
+HOST,cdn-lb.vungle.akadns.net,REJECT
+HOST,cdn-store-icons-akamai-prd.unityads.unity3d.com.edgekey.net,REJECT
+HOST,doubleclickbygoogle.com,REJECT
+HOST,doubleclicks.me,REJECT
+HOST,etgdta.com,REJECT
+HOST,gecko-pangle-lf.snssdk.com,REJECT
+HOST,howubdgdt.com,REJECT
+HOST,i-lq.snssdk.com,REJECT
+HOST,i.snssdk.com,REJECT
+HOST,i16-tb.isnssdk.com.edgekey.net,REJECT
+HOST,isub.snssdk.com,REJECT
+HOST,pangle.io.edgekey.net,REJECT
+HOST,pubmatic.edgekey.net,REJECT
+HOST,rpc-tapjoy-com-lb-1378811527.us-east-1.elb.amazonaws.com,REJECT
+HOST,security-lq.snssdk.com,REJECT
+HOST,sgsnssdk.com.edgekey.net,REJECT
+HOST,tapjoy-com-lb-vpc-332546193.us-east-1.elb.amazonaws.com,REJECT
+HOST,unityads.unity3d.com.edgekey.net,REJECT
+HOST,v6-adashx.ut.cainiao.com,REJECT
+HOST,vungle.akadns.net,REJECT
+HOST,xogvagdtgehxm.com,REJECT
+HOST,dns.jd.com,REJECT
+HOST,dns.weibo.cn,REJECT
+HOST,dns.weixin.qq.com.cn,REJECT
+HOST,httpdns-api.aliyuncs.com,REJECT
+HOST,httpdns-sc.aliyuncs.com,REJECT
+HOST,httpdns.alicdn.com,REJECT
+HOST,httpdns.bilivideo.com,REJECT
+HOST,httpdns.c.cdnhwc2.com,REJECT
+HOST,httpdns.calorietech.com,REJECT
+HOST,httpdns.meituan.com,REJECT
+HOST,httpdns.music.163.com,REJECT
+HOST,httpdns.n.netease.com,REJECT
+HOST,httpdns.push.oppomobile.com,REJECT
+HOST,httpdns.volcengineapi.com,REJECT
+HOST,httpdns.yunxindns.com,REJECT
+HOST,lofter.httpdns.c.163.com,REJECT
+HOST,music.httpdns.c.163.com,REJECT
+HOST,ads.play.cbsi.video,REJECT
+HOST,abema-adx.ameba.jp,REJECT
+HOST,ad.12306.cn,REJECT
+HOST,ad.caiyunapp.com,REJECT
+HOST,ad.flurry.com,REJECT
+HOST,ad.huajiao.com,REJECT
+HOST,ad.hzyoka.com,REJECT
+HOST,ad.jiemian.com,REJECT
+HOST,ad.wappalyzer.com,REJECT
+HOST,ad-cn.jovcloud.com,REJECT
+HOST,ad-mediation.tuanguwen.com,REJECT
+HOST,ads.chinadaily.com.cn,REJECT
+HOST,ads.daydaycook.com.cn,REJECT
+HOST,ads.flurry.com,REJECT
+HOST,ads.storm8.com,REJECT
+HOST,ads.superawesome.tv,REJECT
+HOST,adsapi.manhuaren.com,REJECT
+HOST,adserver.pandora.com,REJECT
+HOST,adshow.58.com,REJECT
+HOST,adui.tg.meitu.com,REJECT
+HOST,adv.bandi.so,REJECT
+HOST,adv.ettoday.net,REJECT
+HOST,api.adnet.mob.com,REJECT
+HOST,api-ad.kajicam.com,REJECT
+HOST,appnext.hs.llnwd.net,REJECT
+HOST,appnext-a.akamaihd.net,REJECT
+HOST,business-cdn.shouji.sogou.com,REJECT
+HOST,g.ousns.net,REJECT
+HOST,ggs.myzaker.com,REJECT
+HOST,ggx.cmvideo.cn,REJECT
+HOST,itad.linetv.tw,REJECT
+HOST,ma-adx.ctrip.com,REJECT
+HOST,mads.suning.com,REJECT
+HOST,mobileads.msn.com,REJECT
+HOST,mopnativeadv.037201.com,REJECT
+HOST,toots-a.akamaihd.net,REJECT
+HOST,ad.51wnl-cq.com,REJECT
+HOST,adextra.51wnl-cq.com,REJECT
+HOST,log.51wnl-cq.com,REJECT
+HOST,r.51wnl-cq.com,REJECT
+HOST,tunion-api.m.taobao.com,REJECT
+HOST,ad.mobile.youku.com,REJECT
+HOST,pl.cp31.ott.cibntv.net,REJECT
+HOST,optimus-ads.amap.com,REJECT
+HOST,optimus-ads.amap.com.w.alikunlun.com,REJECT
+HOST,adproxy.autohome.com.cn,REJECT
+HOST,rd.autohome.com.cn,REJECT
+HOST,al.autohome.com.cn,REJECT
+HOST,applogapi.autohome.com.cn,REJECT
+HOST,adm0.autoimg.cn,REJECT
+HOST,adm1.autoimg.cn,REJECT
+HOST,adm2.autoimg.cn,REJECT
+HOST,adm3.autoimg.cn,REJECT
+HOST,afd.baidu.com,REJECT
+HOST,als.baidu.com,REJECT
+HOST,duclick.baidu.com,REJECT
+HOST,nadvideo2.baidu.com,REJECT
+HOST,nsclick.baidu.com,REJECT
+HOST,t7z.cupid.iqiyi.com,REJECT
+HOST,t7z.cupid.ptqy.gitv.tv,REJECT
+HOST,advertise.baicizhan.com,REJECT
+HOST,advertise.baicizhan.org,REJECT
+HOST,adx.yiche.com,REJECT
+HOST,log.ycapp.yiche.com,REJECT
+HOST,galaxy.bjcathay.com,REJECT
+HOST,mdrecv.app.cntvwb.cn,REJECT
+HOST,sdapprecv.app.cntvwb.cn,REJECT
+HOST,vdapprecv.app.cntvwb.cn,REJECT
+HOST,ad.21cn.com,REJECT
+HOST,ad.k.21cn.com,REJECT
+HOST,admarket.21cn.com,REJECT
+HOST,adshows.21cn.com,REJECT
+HOST,atrace.chelaile.net.cn,REJECT
+HOST,logs.chelaile.net.cn,REJECT
+HOST,dispatcher.360in.com,REJECT
+HOST,ad.360in.com,REJECT
+HOST,exp.360in.com,REJECT
+HOST,ads.youtube.com,REJECT
+HOST,adx.hupu.com,REJECT
+HOST,adx-api.hupu.com,REJECT
+HOST,goblin.hupu.com,REJECT
+HOST,ad.hpplay.cn,REJECT
+HOST,adc.hpplay.cn,REJECT
+HOST,adcdn.hpplay.cn,REJECT
+HOST,adeng.hpplay.cn,REJECT
+HOST,pin.hpplay.cn,REJECT
+HOST,rp.hpplay.cn,REJECT
+HOST,rpt.hpplay.cn,REJECT
+HOST,ad-stat.ksosoft.com,REJECT
+HOST,img.auction-ads.wpscdn.cn,REJECT
+HOST,counter.kingsoft.com,REJECT
+HOST,counter.ksosoft.com,REJECT
+HOST,minfo.wps.cn,REJECT
+HOST,mobad.ijinshan.com,REJECT
+HOST,ups.ksmobile.net,REJECT
+HOST,ws.ksmobile.net,REJECT
+HOST,js-ad.a.yximgs.com,REJECT
+HOST,ark.letv.com,REJECT
+HOST,emma-414870e223.huodonghezi.com,REJECT
+HOST,g3.letv.com,REJECT
+HOST,n.mark.letv.com,REJECT
+HOST,a.wkanx.com,REJECT
+HOST,cwx.lianwangtech.com,REJECT
+HOST,c1wx.lianwangtech.com,REJECT
+HOST,ad.api.moji.com,REJECT
+HOST,adlaunch.moji.com,REJECT
+HOST,ads.mojicdn.com,REJECT
+HOST,v1.log.moji.com,REJECT
+HOST,ad.bn.netease.com,REJECT
+HOST,ad.yixin.im,REJECT
+HOST,admusicpic.music.126.net,REJECT
+HOST,gorgon.youdao.com,REJECT
+HOST,iad.g.163.com,REJECT
+HOST,iadmat.nosdn.127.net,REJECT
+HOST,iadmusicmat.music.126.net,REJECT
+HOST,iadmusicmatvideo.music.126.net,REJECT
+HOST,impservice.dictapp.youdao.com,REJECT
+HOST,impservice.youdao.com,REJECT
+HOST,n.3g.163.com,REJECT
+HOST,nex.163.com,REJECT
+HOST,yt-adp.nosdn.127.net,REJECT
+HOST,yt-adp.ws.126.net,REJECT
+HOST,ads.aplus.pptv.com,REJECT
+HOST,ads.aplusapi.pptv.com,REJECT
+HOST,asimgs.pplive.cn,REJECT
+HOST,de.as.pptv.com,REJECT
+HOST,regist.fotoable.com,REJECT
+HOST,adnew.wifi8.com,REJECT
+HOST,adfile.wifi8.com,REJECT
+HOST,ad-analysis.pconline.com.cn,REJECT
+HOST,iad0ssl.pcauto.com.cn,REJECT
+HOST,iad0ssl.pconline.com.cn,REJECT
+HOST,imgad0.pcauto.com.cn,REJECT
+HOST,imgad0.pconline.com.cn,REJECT
+HOST,ivy.pchouse.com.cn,REJECT
+HOST,api.newad.ifeng.com,REJECT
+HOST,ifengad.3g.ifeng.com,REJECT
+HOST,ad.qingting.fm,REJECT
+HOST,adlaunch.qingting.fm,REJECT
+HOST,ad-cdn.qingting.fm,REJECT
+HOST,adsfs.oppomobile.com,REJECT
+HOST,adimg.uve.weibo.com,REJECT
+HOST,adimg.vue.weibo.com,REJECT
+HOST,u1.img.mobile.sina.cn,REJECT
+HOST,sax.sina.com.cn,REJECT
+HOST,saxs.sina.com.cn,REJECT
+HOST,saxn.sina.com.cn,REJECT
+HOST,imp.optaim.com,REJECT
+HOST,v2.reachmax.cn,REJECT
+HOST,hui.sohu.com,REJECT
+HOST,adsmind.apdcdn.tc.qq.com,REJECT
+HOST,adsmind.tc.qq.com,REJECT
+HOST,splashqqlive.gtimg.com,REJECT
+HOST,wa.gtimg.com,REJECT
+HOST,wxsnsdy.wxs.qq.com,REJECT
+HOST,wxsnsdythumb.wxs.qq.com,REJECT
+HOST,ad.tencentmusic.com,REJECT
+HOST,ads.service.kugou.com,REJECT
+HOST,adsfile.bssdlbig.kugou.com,REJECT
+HOST,g.koowo.com,REJECT
+HOST,kgmobilestat.kugou.com,REJECT
+HOST,kgmobilestatbak.kugou.com,REJECT
+HOST,mobilelog.kugou.com,REJECT
+HOST,mobilead.kuwo.cn,REJECT
+HOST,rich.kuwo.cn,REJECT
+HOST,adm.10jqka.com.cn,REJECT
+HOST,stat.10jqka.com.cn,REJECT
+HOST,admonitor.thepaper.cn,REJECT
+HOST,adpai.thepaper.cn,REJECT
+HOST,imgadpai.thepaper.cn,REJECT
+HOST,adsp.xunlei.com,REJECT
+HOST,etl.xlmc.sandai.net,REJECT
+HOST,adv-adlog.variflight.com,REJECT
+HOST,adv-ads.variflight.com,REJECT
+HOST,app-ad.variflight.com,REJECT
+HOST,adlog.vivo.com.cn,REJECT
+HOST,adreq.vivo.com.cn,REJECT
+HOST,ads-marketing-vivofs.vivo.com.cn,REJECT
+HOST,adsstatic.vivo.com.cn,REJECT
+HOST,adxlog.vivo.com.cn,REJECT
+HOST,vcardsdkservice.vivo.com.cn,REJECT
+HOST,ads.viber.com,REJECT
+HOST,ads-d.viber.com,REJECT
+HOST,ads.aws.viber.com,REJECT
+HOST,ad.ximalaya.com,REJECT
+HOST,adbs.ximalaya.com,REJECT
+HOST,adse.ximalaya.com,REJECT
+HOST,adse.wsa.ximalaya.com,REJECT
+HOST,adbehavior.wsa.ximalaya.com,REJECT
+HOST,adbehavior.ximalaya.com,REJECT
+HOST,adsebs.ximalaya.com,REJECT
+HOST,ads-img-qc.xhscdn.com,REJECT
+HOST,ads-video-al.xhscdn.com,REJECT
+HOST,ads-video-qc.xhscdn.com,REJECT
+HOST,t-ads.xiaohongshu.com,REJECT
+HOST,admarketing.yahoo.net,REJECT
+HOST,ads.auctions.yahoo.com,REJECT
+HOST,ads.finance.yahoo.com,REJECT
+HOST,ads.yahoo.com,REJECT
+HOST,ads.yahoo.de,REJECT
+HOST,appcloud2.in.zhihu.com,REJECT
+HOST,mqtt.zhihu.com,REJECT
+HOST,sugar.zhihu.com,REJECT
+HOST,118.89.204.198,REJECT
+HOST,apppv.zol.com.cn,REJECT
+HOST,pvnapp.zol.com.cn,REJECT
+HOST,p6-ad-sign.byteimg.com,REJECT
+HOST,p9-ad-sign.byteimg.com,REJECT
+HOST,dig.bdurl.net,REJECT
+HOST,activity-ag.awemeughun.com,REJECT
+HOST,is.snssdk.com,REJECT
+HOST,msync-im1-vip6-std.easemob.com,REJECT
+HOST,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
+HOST,api.iegadp.qq.com,REJECT
+HOST,v6-novelapp.ixigua.com,REJECT
+HOST,1500020991.vodplayer.wxamedia.com,REJECT
+HOST,1500022744.vodplayer.wxamedia.com,REJECT
+HOST,1500026601.vodplayer.wxamedia.com,REJECT
+HOST,8le8le.com,REJECT
+HOST,8rn1y79f02-1.algolianet.com,REJECT
+HOST,a0.app.xiaomi.com,REJECT
+HOST,aaid.umeng.com,REJECT
+HOST,ad-api.4pyun.com,REJECT
+HOST,ad-cmp.hismarttv.com,REJECT
+HOST,ad-download.hismarttv.com,REJECT
+HOST,ad-files.4pyun.com,REJECT
+HOST,ad-scope.com,REJECT
+HOST,ad-scope.com.cn,REJECT
+HOST,ad-sdk-config.youdao.com,REJECT
+HOST,ad-splash-tracking.hktvmall.com,REJECT
+HOST,ad-splash.hktvmall.com,REJECT
+HOST,ad.51wnl.com,REJECT
+HOST,ad.api.3g.youku.com,REJECT
+HOST,ad.bwton.com,REJECT
+HOST,ad.cctv.com,REJECT
+HOST,ad.cyapi.cn,REJECT
+HOST,ad.duoduo.link,REJECT
+HOST,ad.iot.360.cn,REJECT
+HOST,ad.jia.360.cn,REJECT
+HOST,ad.life.360.cn,REJECT
+HOST,ad.maoyan.com,REJECT
+HOST,ad.player.baidu.com,REJECT
+HOST,ad.qq.com,REJECT
+HOST,ad.richmob.cn,REJECT
+HOST,ad.shunchangzhixing.com,REJECT
+HOST,ad.v3mh.com,REJECT
+HOST,ad.winrar.com.cn,REJECT
+HOST,ad.xunkids.com,REJECT
+HOST,ad4.sina.com.cn,REJECT
+HOST,adbox.sina.com.cn,REJECT
+HOST,adcanvas.com,REJECT
+HOST,adcdn.tencentmusic.com,REJECT
+HOST,adclick.tencentmusic.com,REJECT
+HOST,addata.jd.com,REJECT
+HOST,adexp.chinaliftoff.io,REJECT
+HOST,adexp.liftoff.io,REJECT
+HOST,adexpo.tencentmusic.com,REJECT
+HOST,adfilter.imtt.qq.com,REJECT
+HOST,adguanggao.eee114.com,REJECT
+HOST,adjust.cn,REJECT
+HOST,adjust.com,REJECT
+HOST,adks.hpplay.cn,REJECT
+HOST,adlink-api.huan.tv,REJECT
+HOST,adm.funshion.com,REJECT
+HOST,ads-api-o.api.leiniao.com,REJECT
+HOST,ads-api.twitter.com,REJECT
+HOST,ads-img-al.xhscdn.com,REJECT
+HOST,ads-img-bak.xhscdn.com,REJECT
+HOST,ads-sdk-api.ranfenghd.com,REJECT
+HOST,ads-shopping.shouqianba.com,REJECT
+HOST,ads-vp5.xhscdn.com,REJECT
+HOST,ads.95516.com,REJECT
+HOST,ads.adfunlink.com,REJECT
+HOST,ads.cup.com.cn,REJECT
+HOST,ads.google.cn,REJECT
+HOST,ads.huan.tv,REJECT
+HOST,ads.huantest.com,REJECT
+HOST,ads.icloseli.cn,REJECT
+HOST,ads.ishansong.com,REJECT
+HOST,ads.linkedin.com,REJECT
+HOST,ads.pinterest.com,REJECT
+HOST,ads.raidrive.com,REJECT
+HOST,ads.servebom.com,REJECT
+HOST,ads.v3mh.com,REJECT
+HOST,ads.zhinengxiyifang.cn,REJECT
+HOST,adse.test.ximalaya.com,REJECT
+HOST,adsense.google.cn,REJECT
+HOST,adsfilebssdlbig.ali.kugou.com,REJECT
+HOST,adsfileretry.service.kugou.com,REJECT
+HOST,adsfs-sdkconfig.heytapimage.com,REJECT
+HOST,adsfs.heytapimage.com,REJECT
+HOST,adsmart.konka.com,REJECT
+HOST,adsmartget.datads.cn,REJECT
+HOST,adstat.izuiyou.com,REJECT
+HOST,adstats.tencentmusic.com,REJECT
+HOST,adstextview.qq.com,REJECT
+HOST,adstore-1252524079.file.myqcloud.com,REJECT
+HOST,adstore-index-1252524079.file.myqcloud.com,REJECT
+HOST,adstrategy.biz.weibo.com,REJECT
+HOST,adstudio-assets.scdn.co,REJECT
+HOST,adtago.s3.amazonaws.com,REJECT
+HOST,adtrack.quark.cn,REJECT
+HOST,adtracker.adfunlink.com,REJECT
+HOST,adtracker.medproad.com,REJECT
+HOST,adv.sec.intl.miui.com,REJECT
+HOST,adv.sec.miui.com,REJECT
+HOST,advice-ads.s3.amazonaws.com,REJECT
+HOST,adview.cn,REJECT
+HOST,adx-ad.smart-tv.cn,REJECT
+HOST,adx-api.jinmo.tech,REJECT
+HOST,adx-bj-req.anythinktech.com,REJECT
+HOST,adx-bj.anythinktech.com,REJECT
+HOST,adx-cn.anythinktech.com,REJECT
+HOST,adx-drcn.op.dbankcloud.cn,REJECT
+HOST,adx-open-service.youku.com,REJECT
+HOST,adx-os.anythinktech.com,REJECT
+HOST,adx-os.bridgeoos.com,REJECT
+HOST,adx-saas.advlion.com,REJECT
+HOST,adx-strategy-api-cn.statisticslinks.com,REJECT
+HOST,adx.ads.heytapmobi.com,REJECT
+HOST,adx.anythinktech.com,REJECT
+HOST,adx.appsdk.com.cn,REJECT
+HOST,adx.sogaha.cn,REJECT
+HOST,adx.tuia.cn,REJECT
+HOST,adxlog-adnet.vivo.com.cn,REJECT
+HOST,adxstatic.vivo.com.cn,REJECT
+HOST,aegis.qq.com,REJECT
+HOST,aem.dentsuchina.cn,REJECT
+HOST,aiseet.aa.atianqi.com,REJECT
+HOST,ali-ad.a.yximgs.com,REJECT
+HOST,ali-p2p-v2.pull.yximgs.com,REJECT
+HOST,alicoccdncnc-xn.inter.71edge.com,REJECT
+HOST,alicoccdnct-xn.inter.71edge.com,REJECT
+HOST,alltbcsp2p.baidu.com,REJECT
+HOST,alog.umeng.com,REJECT
+HOST,alogsus.umeng.com,REJECT
+HOST,alogus.umeng.com,REJECT
+HOST,amdcopen.m.taobao.com,REJECT
+HOST,analysis.chatglm.cn,REJECT
+HOST,analysis.yozocloud.cn,REJECT
+HOST,analytics-api.samsunghealthcn.com,REJECT
+HOST,analytics.adjust.cn,REJECT
+HOST,analytics.oceanengine.com,REJECT
+HOST,analytics.pinterest.com,REJECT
+HOST,analytics.pointdrive.linkedin.com,REJECT
+HOST,analytics.query.yahoo.com,REJECT
+HOST,analytics.s3.amazonaws.com,REJECT
+HOST,analytics.tiktok.com,REJECT
+HOST,analytics.woozooo.com,REJECT
+HOST,analyticsengine.s3.amazonaws.com,REJECT
+HOST,analyze.lemurbrowser.com,REJECT
+HOST,android.bugly.qq.com,REJECT
+HOST,andrqd.play.aiseet.atianqi.com,REJECT
+HOST,ap.dongdianqiu.com,REJECT
+HOST,ap.dongqiudi.com,REJECT
+HOST,apd-pcdnwxnat.teg.tencent-cloud.net,REJECT
+HOST,apd-pcdnwxstat.teg.tencent-cloud.net,REJECT
+HOST,api-ad-data.kajicam.com,REJECT
+HOST,api-ad-product.huxiu.com,REJECT
+HOST,api-gd.hiaiabc.com,REJECT
+HOST,api-htp.beizi.biz,REJECT
+HOST,api.anythinktech.com,REJECT
+HOST,api.aqyad.com,REJECT
+HOST,api.fu.xcultur.com,REJECT
+HOST,api.hzsanjiaomao.com,REJECT
+HOST,api.installer.xiaomi.com,REJECT
+HOST,api.jietuhb.com,REJECT
+HOST,api.kingdata.ksyun.com,REJECT
+HOST,api.shanghailingye.cn,REJECT
+HOST,api.ssp.xcultur.com,REJECT
+HOST,api.statsig.com,REJECT
+HOST,api.touch-moblie.com,REJECT
+HOST,api5-normal-quic-lf.ixigua.com,REJECT
+HOST,apiyd.my91app.com,REJECT
+HOST,apmplus.volces.com,REJECT
+HOST,app-measurement.com,REJECT
+HOST,appcfg.v.qq.com,REJECT
+HOST,applog-perf.uc.cn,REJECT
+HOST,applog.lc.quark.cn,REJECT
+HOST,applog.uc.cn,REJECT
+HOST,aqyad.com,REJECT
+HOST,aspect-upush.umeng.com,REJECT
+HOST,audid-api.taobao.com,REJECT
+HOST,audid.umeng.com,REJECT
+HOST,b1-data.ads.heytapmobi.com,REJECT
+HOST,badjs.weixinbridge.com,REJECT
+HOST,baichuan-sdk.alicdn.com,REJECT
+HOST,baichuan-sdk.taobao.com,REJECT
+HOST,bdad.123pan.cn,REJECT
+HOST,bdapi-ads.realmemobile.com,REJECT
+HOST,bdapi-in-ads.realmemobile.com,REJECT
+HOST,bdcdncnc.inter.71edge.com,REJECT
+HOST,beacon-api.aliyuncs.com,REJECT
+HOST,beaconcdn.qq.com,REJECT
+HOST,beacons.gvt2.com,REJECT
+HOST,beizi.biz,REJECT
+HOST,bes-mtj.baidu.com,REJECT
+HOST,bgg.baidu.com,REJECT
+HOST,bianxian.com,REJECT
+HOST,bid.shanghailingye.cn,REJECT
+HOST,biz.weibo.com,REJECT
+HOST,bj-td-menta-01-callback.advlion.com,REJECT
+HOST,bj.ad.track.66mobi.com,REJECT
+HOST,books-analytics-events.apple.com,REJECT
+HOST,boost-cmp.hismarttv.com,REJECT
+HOST,bootpreload.uve.weibo.com,REJECT
+HOST,brandadsstatic.vivo.com.cn,REJECT
+HOST,browser.events.data.msn.cn,REJECT
+HOST,browser.events.data.msn.com,REJECT
+HOST,browsercfg-drcn.cloud.dbankcloud.cn,REJECT
+HOST,bsrv.qq.com,REJECT
+HOST,business-api.tiktok.com,REJECT
+HOST,c.bidtoolads.com,REJECT
+HOST,c.etoolads.cn,REJECT
+HOST,c.evidon.com,REJECT
+HOST,c.gj.qq.com,REJECT
+HOST,c.kuaiduizuoye.com,REJECT
+HOST,c.sayhi.360.cn,REJECT
+HOST,catalog.fjwhcbsh.com,REJECT
+HOST,ccc-x.jd.com,REJECT
+HOST,ccs.umeng.com,REJECT
+HOST,cdn-ads.oss-cn-shanghai.aliyuncs.com,REJECT
+HOST,cdn-plugin-sync-upgrade-juui.hismarttv.com,REJECT
+HOST,cdn.chinaliftoff-creatives.io,REJECT
+HOST,cdn.hpplay.com.cn,REJECT
+HOST,cdn.iads.unitychina.cn,REJECT
+HOST,cdn.liftoff-creatives.io,REJECT
+HOST,cdn.ynuf.aliapp.org,REJECT
+HOST,cfg.imtt.qq.com,REJECT
+HOST,chat1.jd.com,REJECT
+HOST,chiq-cloud.com,REJECT
+HOST,click.chinaliftoff.io,REJECT
+HOST,click.googleanalytics.com,REJECT
+HOST,click.liftoff.io,REJECT
+HOST,click.oneplus.cn,REJECT
+HOST,click4.chinaliftoff.io,REJECT
+HOST,client-upload.cn-shanghai.log.aliyuncs.com,REJECT
+HOST,clog.miguvideo.com,REJECT
+HOST,cloooud.com,REJECT
+HOST,cn-api-sec.anythinktech.com,REJECT
+HOST,cn-api.anythinktech.com,REJECT
+HOST,cn-da.anythinktech.com,REJECT
+HOST,cn-tk.anythinktech.com,REJECT
+HOST,cnlogs.umeng.com,REJECT
+HOST,cnlogs.umengcloud.com,REJECT
+HOST,cnzz.com,REJECT
+HOST,collect.kugou.com,REJECT
+HOST,commdata.v.qq.com,REJECT
+HOST,commercial.shouji.360.cn,REJECT
+HOST,conf.hpplay.cn,REJECT
+HOST,config.chsmarttv.com,REJECT
+HOST,cpro.baidustatic.com,REJECT
+HOST,crash2.zhihu.com,REJECT
+HOST,crashlyticsreports-pa.googleapis.com,REJECT
+HOST,da.anythinktech.com,REJECT
+HOST,da.statisticslinks.com,REJECT
+HOST,data-sdk-uuid-log.d.meituan.net,REJECT
+HOST,data.chsmarttv.com,REJECT
+HOST,data.mistat.india.xiaomi.com,REJECT
+HOST,data.mistat.rus.xiaomi.com,REJECT
+HOST,data.mistat.xiaomi.com,REJECT
+HOST,datacollection.uve.weibo.com,REJECT
+HOST,dc.sigmob.cn,REJECT
+HOST,de.tynt.com,REJECT
+HOST,dlogs.bwton.com,REJECT
+HOST,domain.aishengji.com,REJECT
+HOST,download.changhong.upgrade2.huan.tv,REJECT
+HOST,downloadxml.changhong.upgrade2.huan.tv,REJECT
+HOST,dsp-x.jd.com,REJECT
+HOST,dsp.fcbox.com,REJECT
+HOST,dsplog-adnet.vivo.com.cn,REJECT
+HOST,du-app.cn-hangzhou.log.aliyuncs.com,REJECT
+HOST,dualstack-logs.amap.com,REJECT
+HOST,dxp.baidu.com,REJECT
+HOST,dyp2p-ali.douyucdn.cn,REJECT
+HOST,dyp2p-hw.douyucdn.cn,REJECT
+HOST,eclick.baidu.com,REJECT
+HOST,edge.ads.twitch.tv,REJECT
+HOST,engine.dcad01.com,REJECT
+HOST,entry.baidu.com,REJECT
+HOST,errlog.umeng.com,REJECT
+HOST,errlogos.umeng.com,REJECT
+HOST,errnewlog.umeng.com,REJECT
+HOST,errnewlogos.umeng.com,REJECT
+HOST,event.tradplusad.com,REJECT
+HOST,events-drcn.op.dbankcloud.cn,REJECT
+HOST,events.reddit.com,REJECT
+HOST,events.redditmedia.com,REJECT
+HOST,eventv1.leidong.rayenergytech.com,REJECT
+HOST,fancyapi.com,REJECT
+HOST,fclog.baidu.com,REJECT
+HOST,feed-image.baidu.com,REJECT
+HOST,file.daihuo.qq.com,REJECT
+HOST,firebaselogging-pa.googleapis.com,REJECT
+HOST,flurry.com,REJECT
+HOST,fp-it.fengkongcloud.com,REJECT
+HOST,fxgate.baidu.com,REJECT
+HOST,g-adnet.hiaiabc.com,REJECT
+HOST,g-staic.ganjingworld.com,REJECT
+HOST,g.fancyapi.com,REJECT
+HOST,g2.ganjing.world,REJECT
+HOST,game.loveota.com,REJECT
+HOST,geo.yahoo.com,REJECT
+HOST,getui.cn,REJECT
+HOST,ggx01.miguvideo.com,REJECT
+HOST,ggx03.miguvideo.com,REJECT
+HOST,googletagservices-cn.com,REJECT
+HOST,grs.dbankcloud.com,REJECT
+HOST,grs.hicloud.com,REJECT
+HOST,gslb.hpplay.cn,REJECT
+HOST,gvideo.qpic.cn,REJECT
+HOST,gw5.push.mcp.weibo.cn,REJECT
+HOST,gw6.push.mcp.weibo.cn,REJECT
+HOST,h5.analytics.126.net,REJECT
+HOST,h5.hpplay.com.cn,REJECT
+HOST,hanlanad.com,REJECT
+HOST,hc-ssp.sm.cn,REJECT
+HOST,heads-ak.spotify.com.edgesuite.net,REJECT
+HOST,heads-fa.spotify.com,REJECT
+HOST,hexagon-analytics.com,REJECT
+HOST,hlog.bigda.com,REJECT
+HOST,hmma.baidu.com,REJECT
+HOST,hotupgrade.hpplay.cn,REJECT
+HOST,houyi.kkmh.com,REJECT
+HOST,hpplay.cdn.cibn.cc,REJECT
+HOST,httpdns.bcelive.com,REJECT
+HOST,httpdns.ocloud.oppomobile.com,REJECT
+HOST,hugelog.fcbox.com,REJECT
+HOST,huichuan-mc.sm.cn,REJECT
+HOST,huichuan.sm.cn,REJECT
+HOST,huodong.ios.shouji.360.cn,REJECT
+HOST,huodong.weibo.cn,REJECT
+HOST,hw-ot-ad.a.yximgs.com,REJECT
+HOST,hw-p2p-pull.video-voip.com,REJECT
+HOST,hw-p2p.pull.yximgs.com,REJECT
+HOST,hwpub-s01-drcn.cloud.dbankcloud.cn,REJECT
+HOST,hybrid.miniapp.taobao.com,REJECT
+HOST,hye.comp.360os.com,REJECT
+HOST,hyt.comp.360os.com,REJECT
+HOST,iad.apple.com,REJECT
+HOST,iadcontent.apple.com,REJECT
+HOST,iadctest.qwapi.com,REJECT
+HOST,iadmoo.apple.com,REJECT
+HOST,ifacelog.iqiyi.com,REJECT
+HOST,image.hpplay.cn,REJECT
+HOST,images.outbrainimg.com,REJECT
+HOST,imdns.hpplay.cn,REJECT
+HOST,img-c.heytapimage.com,REJECT
+HOST,img-x.jd.com,REJECT
+HOST,img.adnyg.com.w.kunlungr.com,REJECT
+HOST,img2.360buyimg.com,REJECT
+HOST,imp-cmp.hismarttv.com,REJECT
+HOST,impression-asia.chinaliftoff.io,REJECT
+HOST,impression-asia.liftoff.io,REJECT
+HOST,in.treasuredata.com,REJECT
+HOST,inner-hw.huazirc.com,REJECT
+HOST,ios.bugly.qq.com,REJECT
+HOST,iot-eu-logser.realme.com,REJECT
+HOST,iot-logser.realme.com,REJECT
+HOST,ipv4.kkmh.com,REJECT
+HOST,irc.qubiankeji.com,REJECT
+HOST,ixav-cse.avlyun.com,REJECT
+HOST,iyfbodn.com,REJECT
+HOST,janapi.jd.com,REJECT
+HOST,jiguang.cn,REJECT
+HOST,jpush.cn,REJECT
+HOST,jpush.html5.qq.com,REJECT
+HOST,jpush.io,REJECT
+HOST,jswebcollects.kugou.com,REJECT
+HOST,kepler.jd.com,REJECT
+HOST,kl.67it.com,REJECT
+HOST,klink.volceapplog.com,REJECT
+HOST,knicks.jd.com,REJECT
+HOST,ks-p2p-v2.pull.yximgs.com,REJECT
+HOST,ks-p2p.pull.yximgs.com,REJECT
+HOST,ks.ferlytc.com,REJECT
+HOST,ks.pull.yximgs.com,REJECT
+HOST,kwpush.kuwo.cn,REJECT
+HOST,l6.fancyapi.com,REJECT
+HOST,launcher.smart-tv.cn,REJECT
+HOST,launcherimg.smart-tv.cn,REJECT
+HOST,lf-event-manager.oceanengine.com,REJECT
+HOST,lftxali.fancyapi.com,REJECT
+HOST,litchiads.com,REJECT
+HOST,live-api.hktvmall.com,REJECT
+HOST,liveats-vod.video.ptqy.gitv.tv,REJECT
+HOST,livemonitor.huan.tv,REJECT
+HOST,livep.l.aiseet.atianqi.com,REJECT
+HOST,lives.l.aiseet.atianqi.com,REJECT
+HOST,lives.l.ott.video.qq.com,REJECT
+HOST,livewebbs2pcdn.msstatic.com,REJECT
+HOST,lm10111.jtrincc.cn,REJECT
+HOST,loading-cmp.hismarttv.com,REJECT
+HOST,log-api-mn.huxiu.com,REJECT
+HOST,log-api.huxiu.com,REJECT
+HOST,log-auth.zztfly.com,REJECT
+HOST,log-report.com,REJECT
+HOST,log-sdk.ksapisrv.com,REJECT
+HOST,log-upload-os.hoyoverse.com,REJECT
+HOST,log-upload.mihoyo.com,REJECT
+HOST,log-verify.dutils.com,REJECT
+HOST,log-verify.hiaiabc.com,REJECT
+HOST,log.aispeech.com,REJECT
+HOST,log.amemv.com,REJECT
+HOST,log.appstore3.huan.tv,REJECT
+HOST,log.avlyun.com,REJECT
+HOST,log.byteoversea.com,REJECT
+HOST,log.fc.yahoo.com,REJECT
+HOST,log.iflytek.com,REJECT
+HOST,log.ireader.com,REJECT
+HOST,log.kuwo.cn,REJECT
+HOST,log.pinterest.com,REJECT
+HOST,log.popin.cc,REJECT
+HOST,log.stat.kugou.com,REJECT
+HOST,log.tbs.qq.com,REJECT
+HOST,log.vcgame.cn,REJECT
+HOST,log.web.kugou.com,REJECT
+HOST,log1.cmpassport.com,REJECT
+HOST,logbak.hicloud.com,REJECT
+HOST,logrcv.yunxish.com,REJECT
+HOST,logs-bigdata.yeehaw.com.cn,REJECT
+HOST,logs.amap.com,REJECT
+HOST,logservice.hicloud.com,REJECT
+HOST,logservice1.hicloud.com,REJECT
+HOST,logtj.kugou.com,REJECT
+HOST,logupdate.avlyun.sec.miui.com,REJECT
+HOST,logv2.ireader.com,REJECT
+HOST,logwebs.kugou.com,REJECT
+HOST,lookup.api.bsb.baidu.com,REJECT
+HOST,luimg.baidu.com,REJECT
+HOST,m-adnet.hiaiabc.com,REJECT
+HOST,m.ad.zhangyue.com,REJECT
+HOST,m1.ad.10010.com,REJECT
+HOST,mapi.m.jd.com,REJECT
+HOST,masdkv6.3g.qq.com,REJECT
+HOST,mazu.m.qq.com,REJECT
+HOST,mbdlog.iqiyi.com,REJECT
+HOST,medproad.com,REJECT
+HOST,metrics.icloud.com,REJECT
+HOST,metrics.mzstatic.com,REJECT
+HOST,metrika.yandex.ru,REJECT
+HOST,miav-cse.avlyun.com,REJECT
+HOST,micro-xdb.com,REJECT
+HOST,mini-prog-drm.vodplayvideo.net,REJECT
+HOST,mission-pub.smart-tv.cn,REJECT
+HOST,miui-fxcse.avlyun.com,REJECT
+HOST,mlog.bigda.com,REJECT
+HOST,mnqlog.ldmnq.com,REJECT
+HOST,mobaliyun.res.mgtv.com,REJECT
+HOST,mobile.events.data.microsoft.com,REJECT
+HOST,mobilelog.upqzfile.com,REJECT
+HOST,monitor-ads-test.huan.tv,REJECT
+HOST,monitor-uu.play.aiseet.atianqi.com,REJECT
+HOST,monitor.adxsenmeng.com,REJECT
+HOST,monitor.music.qq.com,REJECT
+HOST,monitor.uu.qq.com,REJECT
+HOST,mores.toponad.com,REJECT
+HOST,mpcfg.fancydsp.com,REJECT
+HOST,msg-cmp.hismarttv.com,REJECT
+HOST,mssdk.volces.com,REJECT
+HOST,mtj.baidu.com,REJECT
+HOST,newvoice.chiq5.smart-tv.cn,REJECT
+HOST,nmetrics.samsung.com,REJECT
+HOST,notes-analytics-events.apple.com,REJECT
+HOST,notify.sec.miui.com,REJECT
+HOST,o-sdk.mediation.unity3d.com,REJECT
+HOST,o2o.api.xiaomi.com,REJECT
+HOST,offerwall.yandex.net,REJECT
+HOST,ogads-pa.clients6.google.com,REJECT
+HOST,omgmta.play.aiseet.atianqi.com,REJECT
+HOST,open.kwaizt.com,REJECT
+HOST,openadapi.fancydsp.com,REJECT
+HOST,orbit.jd.com,REJECT
+HOST,oth.eve.mdt.qq.com,REJECT
+HOST,oth.str.mdt.qq.com,REJECT
+HOST,otheve.play.aiseet.atianqi.com,REJECT
+HOST,outlookads.live.com,REJECT
+HOST,p.s.360.cn,REJECT
+HOST,p1-lm.adkwai.com,REJECT
+HOST,p2-lm.adkwai.com,REJECT
+HOST,p2pchunk-table.douyucdn.cn,REJECT
+HOST,p2plive-ali.douyucdn.cn,REJECT
+HOST,p2pupdate.gamedl.qq.com,REJECT
+HOST,p2pupgrade.gamedl.qq.com,REJECT
+HOST,p3-lm.adkwai.com,REJECT
+HOST,p66-ad.adkwai.com,REJECT
+HOST,paster-cmp.hismarttv.com,REJECT
+HOST,pay.sboot.cn,REJECT
+HOST,pcdn.xmcdn.com,REJECT
+HOST,pcdn.yximgs.com,REJECT
+HOST,pcm-img.zhls.qq.com,REJECT
+HOST,pica-a-display.diwodiwo.xyz,REJECT
+HOST,pica-ad-api.diwodiwo.xyz,REJECT
+HOST,pig.pupuapi.com,REJECT
+HOST,pkoplink.com,REJECT
+HOST,plbslog.umeng.com,REJECT
+HOST,pms.mb.qq.com,REJECT
+HOST,policy.video.ptqy.gitv.tv,REJECT
+HOST,prom-sdkv2.jysper.net,REJECT
+HOST,proxy.advp.apple.com,REJECT
+HOST,qcwx.medproad.com,REJECT
+HOST,qmlog.baertt.com,REJECT
+HOST,qn-cdnfile1pcdn.msstatic.com,REJECT
+HOST,qqdata.ab.qq.com,REJECT
+HOST,recmd-cmp.hismarttv.com,REJECT
+HOST,recommend-drcn.hms.dbankcloud.cn,REJECT
+HOST,report.dxunion.cn,REJECT
+HOST,report.tencentmusic.com,REJECT
+HOST,report.tv.kohesport.qq.com,REJECT
+HOST,resolve.umeng.com,REJECT
+HOST,resource-cmp.hismarttv.com,REJECT
+HOST,rlog.popin.cc,REJECT
+HOST,rms-drcn.platform.dbankcloud.cn,REJECT
+HOST,roi.soulapp.cn,REJECT
+HOST,rps.hpplay.cn,REJECT
+HOST,rtb.adxsenmeng.com,REJECT
+HOST,s1.cdn-sg.advlion.com,REJECT
+HOST,saad.ms.zhangyue.net,REJECT
+HOST,saas.hpplay.cn,REJECT
+HOST,safebrowsing.urlsec.qq.com,REJECT
+HOST,samsung-com.112.2o7.net,REJECT
+HOST,samsungads.com,REJECT
+HOST,saxysec.com,REJECT
+HOST,scs.openspeech.cn,REJECT
+HOST,sdk-ab-config.qquanquan.com,REJECT
+HOST,sdk-cache.video.ptqy.gitv.tv,REJECT
+HOST,sdk-track.66mobi.com,REJECT
+HOST,sdk.1rtb.net,REJECT
+HOST,sdk.adhuanxiao.com,REJECT
+HOST,sdk.aqyad.com,REJECT
+HOST,sdk.beizi.biz,REJECT
+HOST,sdk.cferw.com,REJECT
+HOST,sdk.hzsanjiaomao.com,REJECT
+HOST,sdk.hzzfcm.com,REJECT
+HOST,sdk.markmedia.com.cn,REJECT
+HOST,sdkapi.cloooud.com,REJECT
+HOST,sdkapp.uve.weibo.com,REJECT
+HOST,sdkauth.hpplay.cn,REJECT
+HOST,sdkconf.avlyun.com,REJECT
+HOST,sdkconfig.ad.intl.xiaomi.com,REJECT
+HOST,sdkconfig.play.aiseet.atianqi.com,REJECT
+HOST,sdkconfig.video.qq.com,REJECT
+HOST,sdkoptedge.chinanetcenter.com,REJECT
+HOST,sdownload.stargame.com,REJECT
+HOST,search.ixigua.com,REJECT
+HOST,search3-search.ixigua.com,REJECT
+HOST,search5-search-hl.ixigua.com,REJECT
+HOST,search5-search.ixigua.com,REJECT
+HOST,securemetrics.apple.com,REJECT
+HOST,sensors-log.dongqiudi.com,REJECT
+HOST,sentry.music.163.com,REJECT
+HOST,service.changhong.upgrade2.huan.tv,REJECT
+HOST,service.vmos.cn,REJECT
+HOST,sf16-static.i18n-pglstatp.com,REJECT
+HOST,shihuo-new.log.shihuocdn.cn,REJECT
+HOST,shihuo.log.shihuocdn.cn,REJECT
+HOST,shouji.sogou.com,REJECT
+HOST,sigmob.com,REJECT
+HOST,skdisplay.jd.com,REJECT
+HOST,sl.hpplay.cn,REJECT
+HOST,slb-p2p.vcloud.ks-live.com,REJECT
+HOST,smad.ms.zhangyue.net,REJECT
+HOST,smartad.10010.com,REJECT
+HOST,smetrics.samsung.com,REJECT
+HOST,sngmta.qq.com,REJECT
+HOST,ssapi.anythinktech.com,REJECT
+HOST,ssp.cloooud.com,REJECT
+HOST,staging-notify.sec.miui.com,REJECT
+HOST,stat.dongqiudi.com,REJECT
+HOST,stat.y.qq.com,REJECT
+HOST,static-s.iqiyi.com,REJECT
+HOST,statichf.shihuocdn.cn,REJECT
+HOST,statics.woozooo.com,REJECT
+HOST,stats.wp.com,REJECT
+HOST,statsigapi.net,REJECT
+HOST,stg-data.ads.heytapmobi.com,REJECT
+HOST,stun.hitv.com,REJECT
+HOST,sv-video.play.aiseet.atianqi.com,REJECT
+HOST,syh-imp.cdnjtzy.com,REJECT
+HOST,syh.zybang.com,REJECT
+HOST,szbdyd.com,REJECT
+HOST,t-adx.52qumao.com,REJECT
+HOST,t-dsp.pinduoduo.com,REJECT
+HOST,t002.ottcn.com,REJECT
+HOST,t2.fancyapi.com,REJECT
+HOST,target.ads.jihuoniao.com,REJECT
+HOST,tdc.qq.com,REJECT
+HOST,tdsdk.cpatrk.net,REJECT
+HOST,telecome.cn,REJECT
+HOST,tj.b.qq.com,REJECT
+HOST,tj.video.qq.com,REJECT
+HOST,tk.anythinktech.com,REJECT
+HOST,tk.statisticslinks.com,REJECT
+HOST,tmead.y.qq.com,REJECT
+HOST,tmeadcomm.y.qq.com,REJECT
+HOST,tmfmazu-wangka.m.qq.com,REJECT
+HOST,tmfmazu.m.qq.com,REJECT
+HOST,tmfsdk.m.qq.com,REJECT
+HOST,tmfsdktcpv4.m.qq.com,REJECT
+HOST,tpa-hcdn.iqiyi.com,REJECT
+HOST,trace.aqyad.com,REJECT
+HOST,tracelog-debug.qquanquan.com,REJECT
+HOST,tracelog-debug.yunxish.com,REJECT
+HOST,track.lc.quark.cn,REJECT
+HOST,track.uc.cn,REJECT
+HOST,tracker-prd.aldi.com.cn,REJECT
+HOST,tracker.ai.xiaomi.com,REJECT
+HOST,tracker.gitee.com,REJECT
+HOST,tracking-adnet.vivo.com.cn,REJECT
+HOST,tracking.miui.com,REJECT
+HOST,tracking.rus.miui.com,REJECT
+HOST,tuiguang.meitu.com,REJECT
+HOST,tvapp.hpplay.cn,REJECT
+HOST,tvuser-ch.cedock.com,REJECT
+HOST,tx-ad.a.yximgs.com,REJECT
+HOST,tx-kmpaudio.pull.yximgs.com,REJECT
+HOST,tx-p2p-pull.live-voip.com,REJECT
+HOST,tx-p2p-v2.pull.yximgs.com,REJECT
+HOST,tz.sec.xiaomi.com,REJECT
+HOST,uapi.ads.heytapmobi.com,REJECT
+HOST,udc.yahoo.com,REJECT
+HOST,udcm.yahoo.com,REJECT
+HOST,uedas.qidian.com,REJECT
+HOST,uhabo.com,REJECT
+HOST,ulogs.umeng.com,REJECT
+HOST,ulogs.umengcloud.com,REJECT
+HOST,umengacs.m.taobao.com,REJECT
+HOST,umengjmacs.m.taobao.com,REJECT
+HOST,umini.shujupie.com,REJECT
+HOST,union-mlog.bigda.com,REJECT
+HOST,union-record.oss-cn-zhangjiakou.aliyuncs.com,REJECT
+HOST,upc.zztfly.com,REJECT
+HOST,update.avlyun.sec.miui.com,REJECT
+HOST,update.lejiao.tv,REJECT
+HOST,upgrade-update.hismarttv.com,REJECT
+HOST,uranus.jd.com,REJECT
+HOST,utoken.umeng.com,REJECT
+HOST,v.110route.cn,REJECT
+HOST,v2-api-channel-launcher.hismarttv.com,REJECT
+HOST,video-dsp.pddpic.com,REJECT
+HOST,video.dispatch.tc.qq.com,REJECT
+HOST,video.market.xiaomi.com,REJECT
+HOST,vipauth.hpplay.cn,REJECT
+HOST,vipgslb.hpplay.cn,REJECT
+HOST,virusinfo-cloudscan-cn.heytapmobi.com,REJECT
+HOST,vlive.qqvideo.tc.qq.com,REJECT
+HOST,volc.bj.ad.track.66mobi.com,REJECT
+HOST,w1.askwai.com,REJECT
+HOST,w1.gskwai.com,REJECT
+HOST,w1.kskwai.com,REJECT
+HOST,watson.microsoft.com,REJECT
+HOST,watson.telemetry.microsoft.com,REJECT
+HOST,wcp.taobao.com,REJECT
+HOST,weather-analytics-events.apple.com,REJECT
+HOST,weather-community-drcn.weather.dbankcloud.cn,REJECT
+HOST,webstat.qiumibao.com,REJECT
+HOST,widgets.pinterest.com,REJECT
+HOST,wildcard.moatads.com.edgekey.net,REJECT
+HOST,wn.x.jd.com,REJECT
+HOST,ws-keyboard.shouji.sogou.com,REJECT
+HOST,ws.sj.qq.com,REJECT
+HOST,wwads.cn,REJECT
+HOST,wxa.wxs.qq.com,REJECT
+HOST,wxaintpcos.wxqcloud.qq.com.cn,REJECT
+HOST,wximg.wxs.qq.com,REJECT
+HOST,wxsmw.wxs.qq.com,REJECT
+HOST,wxsnsad.tc.qq.com,REJECT
+HOST,wxsnsdy.tc.qq.com,REJECT
+HOST,xadsmartget.adgain.cn,REJECT
+HOST,xcx.dcad01.com,REJECT
+HOST,xlog.jd.com,REJECT
+HOST,xlviiirdr.com,REJECT
+HOST,xlviirdr.com,REJECT
+HOST,xycdn.com,REJECT
+HOST,yk-ssp-ad.cp31.ott.cibntv.net,REJECT
+HOST,yk-ssp.ad.youku.com,REJECT
+HOST,ykad-data.cp31.ott.cibntv.net,REJECT
+HOST,ykad-data.youku.com,REJECT
+HOST,ykad-gateway.youku.com,REJECT
+HOST,ytx-file.110route.cn,REJECT
+HOST,yumao.puata.info,REJECT
+HOST,zhihu-web-analytics.zhihu.com,REJECT
+HOST,zjres-ad.kajicam.com,REJECT
+HOST,zxid-m.mobileservice.cn,REJECT
+HOST-SUFFIX,2m3gdt0gc.de,REJECT
+HOST-SUFFIX,61-nmobads.com,REJECT
+HOST-SUFFIX,a8cv.kuradashi.jp,REJECT
+HOST-SUFFIX,aanyslvgdtooh.website,REJECT
+HOST-SUFFIX,abtest-ch.snssdk.com,REJECT
+HOST-SUFFIX,ad.hicloud.com,REJECT
+HOST-SUFFIX,ad.kuaishou.com,REJECT
+HOST-SUFFIX,ad.meizu.com,REJECT
+HOST-SUFFIX,ad.oppomobile.com,REJECT
+HOST-SUFFIX,ad.partner.gifshow.com,REJECT
+HOST-SUFFIX,ad.snssdk.com,REJECT
+HOST-SUFFIX,ad.vivo.com.cn,REJECT
+HOST-SUFFIX,ad.xiaomi.com,REJECT
+HOST-SUFFIX,adapi.about.co.kr,REJECT
+HOST-SUFFIX,adapi.izuiyou.com,REJECT
+HOST-SUFFIX,adapi.lenovogame.com,REJECT
+HOST-SUFFIX,adapi.shouji.360.cn,REJECT
+HOST-SUFFIX,adapi.tuyensinh247.com,REJECT
+HOST-SUFFIX,adapi.yynetwk.com,REJECT
+HOST-SUFFIX,adash-c.m.taobao.com,REJECT
+HOST-SUFFIX,adash-c.ut.taobao.com,REJECT
+HOST-SUFFIX,adash-emas.cn-hangzhou.aliyuncs.com,REJECT
+HOST-SUFFIX,adash.m.taobao.com,REJECT
+HOST-SUFFIX,adashbc.m.taobao.com,REJECT
+HOST-SUFFIX,adashbc.ut.taobao.com,REJECT
+HOST-SUFFIX,adashx.m.taobao.com,REJECT
+HOST-SUFFIX,adashx.taobao.com,REJECT
+HOST-SUFFIX,adashx.ut.alibaba.com,REJECT
+HOST-SUFFIX,adashx.ut.amap.com,REJECT
+HOST-SUFFIX,adashx.ut.ele.me,REJECT
+HOST-SUFFIX,adashx.ut.taobao.com,REJECT
+HOST-SUFFIX,adashx.ut.uc.cn,REJECT
+HOST-SUFFIX,adashx.ut.youku.com,REJECT
+HOST-SUFFIX,adashx2.taobao.com,REJECT
+HOST-SUFFIX,adashx4ae.ut.taobao.com,REJECT
+HOST-SUFFIX,adashx4id.ut.taobao.com,REJECT
+HOST-SUFFIX,adashx4yt.m.taobao.com,REJECT
+HOST-SUFFIX,adashxgc.ut.taobao.com,REJECT
+HOST-SUFFIX,adcolony.com,REJECT
+HOST-SUFFIX,adcom.gifshow.com,REJECT
+HOST-SUFFIX,adm.baidu.com,REJECT
+HOST-SUFFIX,admost.com,REJECT
+HOST-SUFFIX,ads.adfox.ru,REJECT
+HOST-SUFFIX,ads.oppomobile.com,REJECT
+HOST-SUFFIX,ads.vivo.com.cn,REJECT
+HOST-SUFFIX,ads.weilitoutiao.net,REJECT
+HOST-SUFFIX,adscdn.baidu.com,REJECT
+HOST-SUFFIX,adsfile.qq.com,REJECT
+HOST-SUFFIX,adslvfile.qq.com,REJECT
+HOST-SUFFIX,adsworld.qq.com,REJECT
+HOST-SUFFIX,alimama.alicdn.com,REJECT
+HOST-SUFFIX,alimama.cn,REJECT
+HOST-SUFFIX,alimama.com,REJECT
+HOST-SUFFIX,amazon-adsystem.com,REJECT
+HOST-SUFFIX,analytics.pangle-ads.com,REJECT
+HOST-SUFFIX,analytics.snssdk.com,REJECT
+HOST-SUFFIX,api.snssdk.com,REJECT
+HOST-SUFFIX,applog.snssdk.com,REJECT
+HOST-SUFFIX,applvn.com,REJECT
+HOST-SUFFIX,appnext.com,REJECT
+HOST-SUFFIX,atanx.alicdn.com,REJECT
+HOST-SUFFIX,atanx2.alicdn.com,REJECT
+HOST-SUFFIX,bdadsp.com,REJECT
+HOST-SUFFIX,beacon.qq.com,REJECT
+HOST-SUFFIX,bhs.canadashrooms.com,REJECT
+HOST-SUFFIX,btrace.qq.com,REJECT
+HOST-SUFFIX,bugdt-ica.rocks,REJECT
+HOST-SUFFIX,buy.toutiao.com,REJECT
+HOST-SUFFIX,bytecdn.cn,REJECT
+HOST-SUFFIX,c-adash.m.taobao.com,REJECT
+HOST-SUFFIX,cbjs.baidu.com,REJECT
+HOST-SUFFIX,chartboost.com,REJECT
+HOST-SUFFIX,chartboosts.com,REJECT
+HOST-SUFFIX,cm.ad.gifshow.com,REJECT
+HOST-SUFFIX,cm.downloader.commercial.kuaishou.com,REJECT
+HOST-SUFFIX,cpro.baidu.cn,REJECT
+HOST-SUFFIX,cpro.baidu.com,REJECT
+HOST-SUFFIX,cpro2.baidu.com,REJECT
+HOST-SUFFIX,criteo.com,REJECT
+HOST-SUFFIX,cshbyjjgdtc.com,REJECT
+HOST-SUFFIX,csjplatform.com,REJECT
+HOST-SUFFIX,csjplatform.toutiao.com,REJECT
+HOST-SUFFIX,ctobsnssdk.com,REJECT
+HOST-SUFFIX,d.toutiao.com,REJECT
+HOST-SUFFIX,dftoutiao.com,REJECT
+HOST-SUFFIX,dir.minigame.qq.com,REJECT
+HOST-SUFFIX,dm-hl.toutiao.com,REJECT
+HOST-SUFFIX,dm.isnssdk.com,REJECT
+HOST-SUFFIX,doubleclick-cn.net,REJECT
+HOST-SUFFIX,doubleclicks.biz,REJECT
+HOST-SUFFIX,dsp.toutiao.com,REJECT
+HOST-SUFFIX,e.kuaishou.cn,REJECT
+HOST-SUFFIX,e.kuaishou.com,REJECT
+HOST-SUFFIX,e.qq.com,REJECT
+HOST-SUFFIX,event.toggle.qq.com,REJECT
+HOST-SUFFIX,fgdtln.xyz,REJECT
+HOST-SUFFIX,fhgdtphvguxll.website,REJECT
+HOST-SUFFIX,fm.qzone.qq.com,REJECT
+HOST-SUFFIX,frontier100-toutiao-lf.fqnovel.com,REJECT
+HOST-SUFFIX,fyber.com,REJECT
+HOST-SUFFIX,gdfp.gifshow.com,REJECT
+HOST-SUFFIX,gdt.qq.com,REJECT
+HOST-SUFFIX,gdtgkshmc.com,REJECT
+HOST-SUFFIX,gdtgov.cfd,REJECT
+HOST-SUFFIX,gdtimg.com,REJECT
+HOST-SUFFIX,gdtqq.cn,REJECT
+HOST-SUFFIX,gdtrbrsyziwmw.website,REJECT
+HOST-SUFFIX,gdtsxk.dedoles.pl,REJECT
+HOST-SUFFIX,gecko-hl.snssdk.com,REJECT
+HOST-SUFFIX,gecko-lq.snssdk.com,REJECT
+HOST-SUFFIX,gecko.snssdk.com,REJECT
+HOST-SUFFIX,google-analytics.com,REJECT
+HOST-SUFFIX,googleadapis.com,REJECT
+HOST-SUFFIX,googlesyndication-cn.com,REJECT
+HOST-SUFFIX,googlesyndication.com,REJECT
+HOST-SUFFIX,googletagservices.com,REJECT
+HOST-SUFFIX,gtm.trycanadashrm.com,REJECT
+HOST-SUFFIX,h-adashx.ut.alibaba.com,REJECT
+HOST-SUFFIX,h-adashx.ut.amap.com,REJECT
+HOST-SUFFIX,h-adashx.ut.ele.me,REJECT
+HOST-SUFFIX,h-adashx.ut.taobao.com,REJECT
+HOST-SUFFIX,h-adashx.ut.uc.cn,REJECT
+HOST-SUFFIX,h-adashx.ut.youku.com,REJECT
+HOST-SUFFIX,h-adashx4ae.ut.taobao.com,REJECT
+HOST-SUFFIX,h-adashx4id.ut.taobao.com,REJECT
+HOST-SUFFIX,h-adashx4yt.ut.taobao.com,REJECT
+HOST-SUFFIX,h5.isnssdk.com,REJECT
+HOST-SUFFIX,hao123union.baidu.com,REJECT
+HOST-SUFFIX,hm.baidu.com,REJECT
+HOST-SUFFIX,hotapi-va.isnssdk.com,REJECT
+HOST-SUFFIX,huaweiad.com,REJECT
+HOST-SUFFIX,hwads.hicloud.com,REJECT
+HOST-SUFFIX,hylrncjzgdtgi.site,REJECT
+HOST-SUFFIX,i.isnssdk.com,REJECT
+HOST-SUFFIX,i16-tb.isnssdk.com,REJECT
+HOST-SUFFIX,ic.snssdk.com,REJECT
+HOST-SUFFIX,ichannel.isnssdk.com,REJECT
+HOST-SUFFIX,imapi-sg.isnssdk.com,REJECT
+HOST-SUFFIX,impressiondesk.com,REJECT
+HOST-SUFFIX,inner-active.mobi,REJECT
+HOST-SUFFIX,ironsrc.com,REJECT
+HOST-SUFFIX,itadapi.ithome.com.tw,REJECT
+HOST-SUFFIX,jgdtnxkapkso.com,REJECT
+HOST-SUFFIX,jsadapi.com,REJECT
+HOST-SUFFIX,jwqatrgdttvdj.website,REJECT
+HOST-SUFFIX,kde.qq.com,REJECT
+HOST-SUFFIX,kuaishouzt.com,REJECT
+HOST-SUFFIX,leiki-doubleclick-proxy.appspot.com,REJECT
+HOST-SUFFIX,lf-static.tiktokpangle-cdn-us.com,REJECT
+HOST-SUFFIX,liveandhadapickup.org,REJECT
+HOST-SUFFIX,load.sst.lasadapippen.com,REJECT
+HOST-SUFFIX,log-hl.snssdk.com,REJECT
+HOST-SUFFIX,log-sdk.gifshow.com,REJECT
+HOST-SUFFIX,log-tb.isnssdk.com,REJECT
+HOST-SUFFIX,log-tb.sgsnssdk.com,REJECT
+HOST-SUFFIX,log.isnssdk.com,REJECT
+HOST-SUFFIX,log.node.minigame.qq.com,REJECT
+HOST-SUFFIX,log.snssdk.com,REJECT
+HOST-SUFFIX,log3-normal-hl.toutiaoapi.com,REJECT
+HOST-SUFFIX,logs.game.qq.com,REJECT
+HOST-SUFFIX,logs.ironsrc.mobi,REJECT
+HOST-SUFFIX,lucentanxiouslyfleeting.com,REJECT
+HOST-SUFFIX,luntanx18.info,REJECT
+HOST-SUFFIX,m-adash.m.taobao.com,REJECT
+HOST-SUFFIX,m.gdt.vip1790.cn,REJECT
+HOST-SUFFIX,mapp.qzone.qq.com,REJECT
+HOST-SUFFIX,mbhgdthtfvwvf.space,REJECT
+HOST-SUFFIX,mcs.snssdk.com,REJECT
+HOST-SUFFIX,mdevstat.qqlive.qq.com,REJECT
+HOST-SUFFIX,mercury-sdk.snssdk.com,REJECT
+HOST-SUFFIX,mgdtnwnjwewlph.com,REJECT
+HOST-SUFFIX,miadstat.xiaomi.com,REJECT
+HOST-SUFFIX,migdtqq.com,REJECT
+HOST-SUFFIX,mintegral.com,REJECT
+HOST-SUFFIX,mintegral.net,REJECT
+HOST-SUFFIX,mkgdttyedxdjx.space,REJECT
+HOST-SUFFIX,mmadx.taobao.com,REJECT
+HOST-SUFFIX,mobads-logs.baidu.cn,REJECT
+HOST-SUFFIX,mobads-logs.baidu.com,REJECT
+HOST-SUFFIX,mobads-logs.bcebos.com,REJECT
+HOST-SUFFIX,mobads-pre-config.cdn.bcebos.com,REJECT
+HOST-SUFFIX,mobads.baidu.cn,REJECT
+HOST-SUFFIX,mobads4app.com,REJECT
+HOST-SUFFIX,mobvista.com,REJECT
+HOST-SUFFIX,mon.isnssdk.com,REJECT
+HOST-SUFFIX,mon.snssdk.com,REJECT
+HOST-SUFFIX,monsetting.toutiao.com,REJECT
+HOST-SUFFIX,mopub-win-us-east.bksn.se,REJECT
+HOST-SUFFIX,mopub.com,REJECT
+HOST-SUFFIX,mqwvygcrfgdtg.site,REJECT
+HOST-SUFFIX,mssp.baidu.com,REJECT
+HOST-SUFFIX,mtrace.qq.com,REJECT
+HOST-SUFFIX,nativeapp.toutiao.com,REJECT
+HOST-SUFFIX,njujzrcqgdtkz.online,REJECT
+HOST-SUFFIX,nngdtjuftbkzb.website,REJECT
+HOST-SUFFIX,open.isnssdk.com,REJECT
+HOST-SUFFIX,open.snssdk.com,REJECT
+HOST-SUFFIX,os-mon.snssdk.com,REJECT
+HOST-SUFFIX,p.store.qq.com,REJECT
+HOST-SUFFIX,p4gdt4um6.com,REJECT
+HOST-SUFFIX,pangle-b.io,REJECT
+HOST-SUFFIX,pangle.cn,REJECT
+HOST-SUFFIX,pangle.io,REJECT
+HOST-SUFFIX,pangleglobal.com,REJECT
+HOST-SUFFIX,pangolin-dsp-toutiao-b.com,REJECT
+HOST-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+HOST-SUFFIX,pangolin-hl.snssdk.com,REJECT
+HOST-SUFFIX,pangolin-lf.snssdk.com,REJECT
+HOST-SUFFIX,pangolin-lq.snssdk.com,REJECT
+HOST-SUFFIX,pangolin.snssdk.com,REJECT
+HOST-SUFFIX,pangolin16.isnssdk.com,REJECT
+HOST-SUFFIX,pangolin16.sgsnssdk.com,REJECT
+HOST-SUFFIX,pangolinsdk.com,REJECT
+HOST-SUFFIX,panplayable-toutiao-b.com,REJECT
+HOST-SUFFIX,panplayable-toutiao.com,REJECT
+HOST-SUFFIX,partner.toutiao.com,REJECT
+HOST-SUFFIX,pgdt.gtimg.cn,REJECT
+HOST-SUFFIX,pgdt.gtimg.com,REJECT
+HOST-SUFFIX,pglstatp-sdk-toutiao.com,REJECT
+HOST-SUFFIX,pglstatp-snssdk-toutiao.com,REJECT
+HOST-SUFFIX,pingfore.qq.com,REJECT
+HOST-SUFFIX,plwifvmjvgdtv.website,REJECT
+HOST-SUFFIX,pos.baidu.com,REJECT
+HOST-SUFFIX,promotion-partner.kuaishou.com,REJECT
+HOST-SUFFIX,pubmatic.co.jp,REJECT
+HOST-SUFFIX,pubmatic.com,REJECT
+HOST-SUFFIX,push.gifshow.com,REJECT
+HOST-SUFFIX,quatanxuan2022.com,REJECT
+HOST-SUFFIX,rsgdtlpixkack.site,REJECT
+HOST-SUFFIX,rtlog.isnssdk.com,REJECT
+HOST-SUFFIX,s-adashx.ut.uc.cn,REJECT
+HOST-SUFFIX,s-adashx.ut.youku.com,REJECT
+HOST-SUFFIX,sdgdtz.cn,REJECT
+HOST-SUFFIX,sdk.mobads.adwangmai.com,REJECT
+HOST-SUFFIX,servertadashi.unifast.com.br,REJECT
+HOST-SUFFIX,sf1-ttcdn-tos.pstatp.com,REJECT
+HOST-SUFFIX,sf3-ttcdn-tos.pstatp.com,REJECT
+HOST-SUFFIX,sf6-ttcdn-tos.pstatp.com,REJECT
+HOST-SUFFIX,sm.toutiao.com,REJECT
+HOST-SUFFIX,smaato.com,REJECT
+HOST-SUFFIX,smaato.net,REJECT
+HOST-SUFFIX,snowflake.qq.com,REJECT
+HOST-SUFFIX,snssdk.gatedata.org,REJECT
+HOST-SUFFIX,sopwmgdtpscnd.space,REJECT
+HOST-SUFFIX,sst.lampadashop.it,REJECT
+HOST-SUFFIX,startapp.com,REJECT
+HOST-SUFFIX,statistic.qzone.qq.com,REJECT
+HOST-SUFFIX,stjzh.gdtarget.com,REJECT
+HOST-SUFFIX,sukientanxuan2022.com,REJECT
+HOST-SUFFIX,supersonicads.com,REJECT
+HOST-SUFFIX,sutui.aliyun.com,REJECT
+HOST-SUFFIX,tadapi.info,REJECT
+HOST-SUFFIX,tanx.com,REJECT
+HOST-SUFFIX,tapjoy.cn,REJECT
+HOST-SUFFIX,tapjoy.com,REJECT
+HOST-SUFFIX,tapjoy.net,REJECT
+HOST-SUFFIX,tapjoyads.com,REJECT
+HOST-SUFFIX,tapjoyvod.8686c.com,REJECT
+HOST-SUFFIX,tbm.snssdk.com,REJECT
+HOST-SUFFIX,temai.snssdk.com,REJECT
+HOST-SUFFIX,tiktokpangle.us,REJECT
+HOST-SUFFIX,tnc16-alisg.isnssdk.com,REJECT
+HOST-SUFFIX,tnc16-useast1a.isnssdk.com,REJECT
+HOST-SUFFIX,tnc3-aliec1.toutiaoapi.com,REJECT
+HOST-SUFFIX,tnc3-aliec2.snssdk.com,REJECT
+HOST-SUFFIX,tnc3-aliec2.toutiaoapi.com,REJECT
+HOST-SUFFIX,tnc3-alisc1.snssdk.com,REJECT
+HOST-SUFFIX,tnc3-alisc1.toutiaoapi.com,REJECT
+HOST-SUFFIX,tnc3-bjlgy.snssdk.com,REJECT
+HOST-SUFFIX,tnc3-bjlgy.toutiaoapi.com,REJECT
+HOST-SUFFIX,toblog.snssdk.com,REJECT
+HOST-SUFFIX,toblog.tobsnssdk.com,REJECT
+HOST-SUFFIX,tosv.byted.org,REJECT
+HOST-SUFFIX,toutiao-frontier.snssdk.com,REJECT
+HOST-SUFFIX,toutiao.2haha.com,REJECT
+HOST-SUFFIX,toutiao.jxnews.com.cn,REJECT
+HOST-SUFFIX,toutiaopage.com,REJECT
+HOST-SUFFIX,trace.qq.com,REJECT
+HOST-SUFFIX,track.toutiao.com,REJECT
+HOST-SUFFIX,tsearch.snssdk.com,REJECT
+HOST-SUFFIX,ug.snssdk.com,REJECT
+HOST-SUFFIX,ugdtimg.com,REJECT
+HOST-SUFFIX,ugdtsmfcqm.xyz,REJECT
+HOST-SUFFIX,ugdturner.com,REJECT
+HOST-SUFFIX,ulog-sdk.gifshow.com,REJECT
+HOST-SUFFIX,ulog.v6.gifshow.com,REJECT
+HOST-SUFFIX,ulogjs.gifshow.com,REJECT
+HOST-SUFFIX,union.baidu.cn,REJECT
+HOST-SUFFIX,union.baidu.com,REJECT
+HOST-SUFFIX,union.baidustatic.guannin.com,REJECT
+HOST-SUFFIX,union.kuaishou.com,REJECT
+HOST-SUFFIX,unity3dads.org,REJECT
+HOST-SUFFIX,unityads.unity.cn,REJECT
+HOST-SUFFIX,unityads.unity.com,REJECT
+HOST-SUFFIX,unityads.unity3d.com,REJECT
+HOST-SUFFIX,unityads.unitychina.cn,REJECT
+HOST-SUFFIX,urnvloeigdtzk.site,REJECT
+HOST-SUFFIX,user1.game.qq.com,REJECT
+HOST-SUFFIX,uyjmbaiogdtkgwt.com,REJECT
+HOST-SUFFIX,v6-adashx.ut.amap.com,REJECT
+HOST-SUFFIX,v6-adashx.ut.ele.me,REJECT
+HOST-SUFFIX,v6-adashx.ut.taobao.com,REJECT
+HOST-SUFFIX,v6-adashx.ut.youku.com,REJECT
+HOST-SUFFIX,vas-hl-x.snssdk.com,REJECT
+HOST-SUFFIX,video-cn.snssdk.com,REJECT
+HOST-SUFFIX,vtwqzbrohcgdt.online,REJECT
+HOST-SUFFIX,vungle.cn,REJECT
+HOST-SUFFIX,vungle.com,REJECT
+HOST-SUFFIX,wlog.kuaishou.com,REJECT
+HOST-SUFFIX,wxwdpvolofgdt.site,REJECT
+HOST-SUFFIX,xladapi.izuiyou.com,REJECT
+HOST-SUFFIX,xlog.snssdk.com,REJECT
+HOST-SUFFIX,yeszrgtanxjup.website,REJECT
+HOST-SUFFIX,zgdtldkyevtdw.space,REJECT
+HOST-SUFFIX,zhanzhang.toutiao.com,REJECT
+HOST-SUFFIX,zrdezllgdthjb.site,REJECT
+HOST-SUFFIX,httpdns.baidu.com,REJECT
+HOST-SUFFIX,httpdns.baidubce.com,REJECT
+HOST-SUFFIX,httpdns.pro,REJECT
+HOST-SUFFIX,httpsdns.baidu.com,REJECT
+HOST-SUFFIX,1phads.com,REJECT
+HOST-SUFFIX,1rtb.com,REJECT
+HOST-SUFFIX,1xl.co.uk,REJECT
+HOST-SUFFIX,206ads.com,REJECT
+HOST-SUFFIX,3cinteractive.com,REJECT
+HOST-SUFFIX,4mads.com,REJECT
+HOST-SUFFIX,5rocks.io,REJECT
+HOST-SUFFIX,a.ki,REJECT
+HOST-SUFFIX,a8.net,REJECT
+HOST-SUFFIX,a9.com,REJECT
+HOST-SUFFIX,a-ads.com,REJECT
+HOST-SUFFIX,aarki.com,REJECT
+HOST-SUFFIX,aarki.net,REJECT
+HOST-SUFFIX,abtasty.com,REJECT
+HOST-SUFFIX,acento.com,REJECT
+HOST-SUFFIX,actionads.ru,REJECT
+HOST-SUFFIX,actionpay.ru,REJECT
+HOST-SUFFIX,ad.gt,REJECT
+HOST-SUFFIX,ad1.ru,REJECT
+HOST-SUFFIX,ad120m.com,REJECT
+HOST-SUFFIX,ad127m.com,REJECT
+HOST-SUFFIX,ad131m.com,REJECT
+HOST-SUFFIX,ad132m.com,REJECT
+HOST-SUFFIX,ad1data.com,REJECT
+HOST-SUFFIX,ad2games.com,REJECT
+HOST-SUFFIX,ad2iction.com,REJECT
+HOST-SUFFIX,ad4.com.cn,REJECT
+HOST-SUFFIX,ad4game.com,REJECT
+HOST-SUFFIX,ad6media.co.uk,REJECT
+HOST-SUFFIX,ad6media.com,REJECT
+HOST-SUFFIX,ad6media.es,REJECT
+HOST-SUFFIX,ad6media.fr,REJECT
+HOST-SUFFIX,adacado.com,REJECT
+HOST-SUFFIX,adadapted.com,REJECT
+HOST-SUFFIX,adap.tv,REJECT
+HOST-SUFFIX,adasiaholdings.com,REJECT
+HOST-SUFFIX,adatrix.com,REJECT
+HOST-SUFFIX,ad-balancer.at,REJECT
+HOST-SUFFIX,adbecrsl.com,REJECT
+HOST-SUFFIX,adblade.com,REJECT
+HOST-SUFFIX,adblox.net,REJECT
+HOST-SUFFIX,adbooth.com,REJECT
+HOST-SUFFIX,ad-brix.com,REJECT
+HOST-SUFFIX,adcamp.ru,REJECT
+HOST-SUFFIX,adcdnx.com,REJECT
+HOST-SUFFIX,adcel.co,REJECT
+HOST-SUFFIX,ad-center.com,REJECT
+HOST-SUFFIX,adcenter.io,REJECT
+HOST-SUFFIX,adchina.com,REJECT
+HOST-SUFFIX,adcloud.jp,REJECT
+HOST-SUFFIX,ad-cloud.jp,REJECT
+HOST-SUFFIX,adcloud.net,REJECT
+HOST-SUFFIX,adcocktail.com,REJECT
+HOST-SUFFIX,adcomplete.ru,REJECT
+HOST-SUFFIX,adcrowd.com,REJECT
+HOST-SUFFIX,addapptr.com,REJECT
+HOST-SUFFIX,addealing.com,REJECT
+HOST-SUFFIX,addealsnetwork.com,REJECT
+HOST-SUFFIX,ad-delivery.net,REJECT
+HOST-SUFFIX,addict-mobile.net,REJECT
+HOST-SUFFIX,addragon.com,REJECT
+HOST-SUFFIX,adecorp.co.kr,REJECT
+HOST-SUFFIX,adecosystems.net,REJECT
+HOST-SUFFIX,adecosystems.tech,REJECT
+HOST-SUFFIX,adelement.com,REJECT
+HOST-SUFFIX,adelva.com,REJECT
+HOST-SUFFIX,adentifi.com,REJECT
+HOST-SUFFIX,adexchangemachine.com,REJECT
+HOST-SUFFIX,adexprt.com,REJECT
+HOST-SUFFIX,adextent.com,REJECT
+HOST-SUFFIX,adfactor.nl,REJECT
+HOST-SUFFIX,adfalcon.com,REJECT
+HOST-SUFFIX,adflow.ru,REJECT
+HOST-SUFFIX,adform.net,REJECT
+HOST-SUFFIX,adinall.com,REJECT
+HOST-SUFFIX,adkernel.com,REJECT
+HOST-SUFFIX,ad-locus.com,REJECT
+HOST-SUFFIX,adlooxtracking.com,REJECT
+HOST-SUFFIX,admarvel.com,REJECT
+HOST-SUFFIX,admaster.com.cn,REJECT
+HOST-SUFFIX,ad-maven.com,REJECT
+HOST-SUFFIX,admicro.vn,REJECT
+HOST-SUFFIX,ad-move.jp,REJECT
+HOST-SUFFIX,adnetwork.vn,REJECT
+HOST-SUFFIX,adnyg.com,REJECT
+HOST-SUFFIX,ad-plus.cn,REJECT
+HOST-SUFFIX,adpushup.com,REJECT
+HOST-SUFFIX,adroll.com,REJECT
+HOST-SUFFIX,adsafeprotected.com,REJECT
+HOST-SUFFIX,adsage.cn,REJECT
+HOST-SUFFIX,adsage.com,REJECT
+HOST-SUFFIX,ad-score.com,REJECT
+HOST-SUFFIX,adsensor.org,REJECT
+HOST-SUFFIX,adserve.work,REJECT
+HOST-SUFFIX,adsmediabox.com,REJECT
+HOST-SUFFIX,ads-pixiv.net,REJECT
+HOST-SUFFIX,ad-srv.co,REJECT
+HOST-SUFFIX,ad-stir.com,REJECT
+HOST-SUFFIX,ads-twitter.com,REJECT
+HOST-SUFFIX,adswizz.com,REJECT
+HOST-SUFFIX,adsymptotic.com,REJECT
+HOST-SUFFIX,ad-sys.com,REJECT
+HOST-SUFFIX,adtarget.io,REJECT
+HOST-SUFFIX,adtarget.me,REJECT
+HOST-SUFFIX,adtdp.com,REJECT
+HOST-SUFFIX,adthor.com,REJECT
+HOST-SUFFIX,adtrace.org,REJECT
+HOST-SUFFIX,adwhirl.com,REJECT
+HOST-SUFFIX,adwo.com,REJECT
+HOST-SUFFIX,adxadserv.com,REJECT
+HOST-SUFFIX,adzerk.net,REJECT
+HOST-SUFFIX,aiclk.com,REJECT
+HOST-SUFFIX,airpush.com,REJECT
+HOST-SUFFIX,algovid.com,REJECT
+HOST-SUFFIX,amoad.com,REJECT
+HOST-SUFFIX,amobee.com,REJECT
+HOST-SUFFIX,app-adforce.jp,REJECT
+HOST-SUFFIX,appads.com,REJECT
+HOST-SUFFIX,appcpi.net,REJECT
+HOST-SUFFIX,appier.net,REJECT
+HOST-SUFFIX,applift.com,REJECT
+HOST-SUFFIX,appsflyer.com,REJECT
+HOST-SUFFIX,apsalar.com,REJECT
+HOST-SUFFIX,apxadtracking.net,REJECT
+HOST-SUFFIX,aralego.com,REJECT
+HOST-SUFFIX,atomhike.com,REJECT
+HOST-SUFFIX,axonix.com,REJECT
+HOST-SUFFIX,b2pk.com,REJECT
+HOST-SUFFIX,bayimob.com,REJECT
+HOST-SUFFIX,bjvvqu.cn,REJECT
+HOST-SUFFIX,brightcom.com,REJECT
+HOST-SUFFIX,bulldogcpi.com,REJECT
+HOST-SUFFIX,bxsnews.com,REJECT
+HOST-SUFFIX,carbonads.net,REJECT
+HOST-SUFFIX,cdj99d.cn,REJECT
+HOST-SUFFIX,clotfun.mobi,REJECT
+HOST-SUFFIX,clotfun.online,REJECT
+HOST-SUFFIX,cloudmobi.net,REJECT
+HOST-SUFFIX,comscore.com,REJECT
+HOST-SUFFIX,criteo.net,REJECT
+HOST-SUFFIX,crwdcntrl.net,REJECT
+HOST-SUFFIX,ctrmi.com,REJECT
+HOST-SUFFIX,domob.cn,REJECT
+HOST-SUFFIX,dotomi.com,REJECT
+HOST-SUFFIX,doubleverify.com,REJECT
+HOST-SUFFIX,exdynsrv.com,REJECT
+HOST-SUFFIX,exosrv.com,REJECT
+HOST-SUFFIX,go2cloud.org,REJECT
+HOST-SUFFIX,growingio.com,REJECT
+HOST-SUFFIX,haloapps.com,REJECT
+HOST-SUFFIX,hubcloud.com.cn,REJECT
+HOST-SUFFIX,hypers.com,REJECT
+HOST-SUFFIX,idealads.net,REJECT
+HOST-SUFFIX,innovid.com,REJECT
+HOST-SUFFIX,insurads.com,REJECT
+HOST-SUFFIX,irs01.com,REJECT
+HOST-SUFFIX,iskyworker.com,REJECT
+HOST-SUFFIX,iyoowi.com,REJECT
+HOST-SUFFIX,juicyads.com,REJECT
+HOST-SUFFIX,leadboltmobile.net,REJECT
+HOST-SUFFIX,lenzmx.com,REJECT
+HOST-SUFFIX,liveadvert.com,REJECT
+HOST-SUFFIX,lnk0.com,REJECT
+HOST-SUFFIX,lnk8.cn,REJECT
+HOST-SUFFIX,localytics.com,REJECT
+HOST-SUFFIX,mdfull.com,REJECT
+HOST-SUFFIX,measurementapi.com,REJECT
+HOST-SUFFIX,medialytics.com,REJECT
+HOST-SUFFIX,meetrics.com,REJECT
+HOST-SUFFIX,meetrics.net,REJECT
+HOST-SUFFIX,miaozhen.com,REJECT
+HOST-SUFFIX,moatads.com,REJECT
+HOST-SUFFIX,mobclix.com,REJECT
+HOST-SUFFIX,nexage.com,REJECT
+HOST-SUFFIX,o333o.com,REJECT
+HOST-SUFFIX,okjhb.xyz,REJECT
+HOST-SUFFIX,open-adx.com,REJECT
+HOST-SUFFIX,outbrain.com,REJECT
+HOST-SUFFIX,qchannel01.cn,REJECT
+HOST-SUFFIX,rayjump.com,REJECT
+HOST-SUFFIX,realsrv.com,REJECT
+HOST-SUFFIX,restartad.com,REJECT
+HOST-SUFFIX,revcontent.com,REJECT
+HOST-SUFFIX,revjet.com,REJECT
+HOST-SUFFIX,rubiconproject.com,REJECT
+HOST-SUFFIX,runative-syndicate.com,REJECT
+HOST-SUFFIX,sdkclick.com,REJECT
+HOST-SUFFIX,serving-sys.com,REJECT
+HOST-SUFFIX,sharethrough.com,REJECT
+HOST-SUFFIX,shuzilm.cn,REJECT
+HOST-SUFFIX,simpli.fi,REJECT
+HOST-SUFFIX,sitemaji.com,REJECT
+HOST-SUFFIX,smartadserver.com,REJECT
+HOST-SUFFIX,smartnews-ads.com,REJECT
+HOST-SUFFIX,snapads.com,REJECT
+HOST-SUFFIX,socdm.com,REJECT
+HOST-SUFFIX,sonobi.com,REJECT
+HOST-SUFFIX,springserve.com,REJECT
+HOST-SUFFIX,startappservice.com,REJECT
+HOST-SUFFIX,steelhouse.com,REJECT
+HOST-SUFFIX,steelhousemedia.com,REJECT
+HOST-SUFFIX,steepto.com,REJECT
+HOST-SUFFIX,stickyadstv.com,REJECT
+HOST-SUFFIX,streamrail.com,REJECT
+HOST-SUFFIX,streamrail.net,REJECT
+HOST-SUFFIX,strikead.com,REJECT
+HOST-SUFFIX,sumome.com,REJECT
+HOST-SUFFIX,sunnyworks.co.kr,REJECT
+HOST-SUFFIX,superad2.com.sg,REJECT
+HOST-SUFFIX,superadbox.com,REJECT
+HOST-SUFFIX,superads.cn,REJECT
+HOST-SUFFIX,supersonic.com,REJECT
+HOST-SUFFIX,synergy-e.com,REJECT
+HOST-SUFFIX,tabmo.io,REJECT
+HOST-SUFFIX,taboola.com,REJECT
+HOST-SUFFIX,taboolasyndication.com,REJECT
+HOST-SUFFIX,tacoda.net,REJECT
+HOST-SUFFIX,tactilews.com,REJECT
+HOST-SUFFIX,tagtic.cn,REJECT
+HOST-SUFFIX,tamedia.com.tw,REJECT
+HOST-SUFFIX,tanv.com,REJECT
+HOST-SUFFIX,tapdaq.com,REJECT
+HOST-SUFFIX,tappx.com,REJECT
+HOST-SUFFIX,tapresearch.com,REJECT
+HOST-SUFFIX,taptapnetworks.com,REJECT
+HOST-SUFFIX,taptica.com,REJECT
+HOST-SUFFIX,targetspot.com,REJECT
+HOST-SUFFIX,teads.tv,REJECT
+HOST-SUFFIX,terraclicks.com,REJECT
+HOST-SUFFIX,theadex.com,REJECT
+HOST-SUFFIX,themoneytizer.com,REJECT
+HOST-SUFFIX,theoremreach.com,REJECT
+HOST-SUFFIX,thetrafficstat.net,REJECT
+HOST-SUFFIX,tnkfactory.com,REJECT
+HOST-SUFFIX,tns-counter.ru,REJECT
+HOST-SUFFIX,traffichunt.com,REJECT
+HOST-SUFFIX,trafficjunky.net,REJECT
+HOST-SUFFIX,trafmag.com,REJECT
+HOST-SUFFIX,traktum.com,REJECT
+HOST-SUFFIX,tremorhub.com,REJECT
+HOST-SUFFIX,tremormedia.com,REJECT
+HOST-SUFFIX,tremorvideo.com,REJECT
+HOST-SUFFIX,tresensa.com,REJECT
+HOST-SUFFIX,trfmxt.com,REJECT
+HOST-SUFFIX,trvdp.com,REJECT
+HOST-SUFFIX,tubemogul.com,REJECT
+HOST-SUFFIX,tuifish.com,REJECT
+HOST-SUFFIX,tuitiger.com,REJECT
+HOST-SUFFIX,turn.com,REJECT
+HOST-SUFFIX,tutoads.tv,REJECT
+HOST-SUFFIX,u-ad.info,REJECT
+HOST-SUFFIX,uberads.com,REJECT
+HOST-SUFFIX,uimserv.net,REJECT
+HOST-SUFFIX,ultraadserver.com,REJECT
+HOST-SUFFIX,undertone.com,REJECT
+HOST-SUFFIX,unimhk.com,REJECT
+HOST-SUFFIX,unrulymedia.com,REJECT
+HOST-SUFFIX,upltv.com,REJECT
+HOST-SUFFIX,uprivaladserver.net,REJECT
+HOST-SUFFIX,upsight-api.com,REJECT
+HOST-SUFFIX,upsnap.com,REJECT
+HOST-SUFFIX,uri6.com,REJECT
+HOST-SUFFIX,usekahuna.com,REJECT
+HOST-SUFFIX,utarget.ru,REJECT
+HOST-SUFFIX,vads.net.vn,REJECT
+HOST-SUFFIX,vads.vn,REJECT
+HOST-SUFFIX,vamaker.com,REJECT
+HOST-SUFFIX,vdopia.com,REJECT
+HOST-SUFFIX,veinteractive.com,REJECT
+HOST-SUFFIX,vendimob.pl,REJECT
+HOST-SUFFIX,vertamedia.com,REJECT
+HOST-SUFFIX,verticalscope.com,REJECT
+HOST-SUFFIX,vervemobile.com,REJECT
+HOST-SUFFIX,videoadex.com,REJECT
+HOST-SUFFIX,videohub.tv,REJECT
+HOST-SUFFIX,vidoomy.com,REJECT
+HOST-SUFFIX,viewdeos.com,REJECT
+HOST-SUFFIX,vi-serve.com,REJECT
+HOST-SUFFIX,vm5apis.com,REJECT
+HOST-SUFFIX,voiceads.cn,REJECT
+HOST-SUFFIX,voodoo-ads.io,REJECT
+HOST-SUFFIX,vrtcal.com,REJECT
+HOST-SUFFIX,vrtzads.com,REJECT
+HOST-SUFFIX,vrvm.com,REJECT
+HOST-SUFFIX,vserv.mobi,REJECT
+HOST-SUFFIX,w55c.net,REJECT
+HOST-SUFFIX,wapstart.ru,REJECT
+HOST-SUFFIX,webads.eu,REJECT
+HOST-SUFFIX,wedolook.com,REJECT
+HOST-SUFFIX,widespace.com,REJECT
+HOST-SUFFIX,wigetmedia.com,REJECT
+HOST-SUFFIX,wordstream.com,REJECT
+HOST-SUFFIX,wrinkads.com,REJECT
+HOST-SUFFIX,wsod.com,REJECT
+HOST-SUFFIX,xapads.com,REJECT
+HOST-SUFFIX,xdrig.com,REJECT
+HOST-SUFFIX,xmlwizard.com,REJECT
+HOST-SUFFIX,xpanama.net,REJECT
+HOST-SUFFIX,xy7elite.com,REJECT
+HOST-SUFFIX,yandexadexchange.net,REJECT
+HOST-SUFFIX,ybrantdigital.com,REJECT
+HOST-SUFFIX,ydmob.com,REJECT
+HOST-SUFFIX,yeahmobi.com,REJECT
+HOST-SUFFIX,yhdichan.com,REJECT
+HOST-SUFFIX,yicha.jp,REJECT
+HOST-SUFFIX,yieldlove-ad-serving.net,REJECT
+HOST-SUFFIX,yieldmo.com,REJECT
+HOST-SUFFIX,yieldoptimizer.com,REJECT
+HOST-SUFFIX,yllix.com,REJECT
+HOST-SUFFIX,ymtrack6.co,REJECT
+HOST-SUFFIX,ymtracking.com,REJECT
+HOST-SUFFIX,yoc.com,REJECT
+HOST-SUFFIX,yoc-performance.com,REJECT
+HOST-SUFFIX,yomedia.vn,REJECT
+HOST-SUFFIX,yomob.com.cn,REJECT
+HOST-SUFFIX,yottos.com,REJECT
+HOST-SUFFIX,youappi.com,REJECT
+HOST-SUFFIX,youmi.net,REJECT
+HOST-SUFFIX,yumimobi.com,REJECT
+HOST-SUFFIX,yunqingugm.com,REJECT
+HOST-SUFFIX,zapr.in,REJECT
+HOST-SUFFIX,zemanta.com,REJECT
+HOST-SUFFIX,zestads.com,REJECT
+HOST-SUFFIX,zhiziyun.com,REJECT
+HOST-SUFFIX,zu08e.cn,REJECT
+HOST-SUFFIX,zucks.co.jp,REJECT
+HOST-SUFFIX,zucks.net,REJECT
+HOST-SUFFIX,zumobi.com,REJECT
+HOST-SUFFIX,zwaar.org,REJECT
+HOST-SUFFIX,zxrtb.com,REJECT
+HOST-SUFFIX,ad.cmvideo.cn,REJECT
+HOST-SUFFIX,ad.daum.net,REJECT
+HOST-SUFFIX,ad.g.daum.net,REJECT
+HOST-SUFFIX,ads.internal.unity3d.com,REJECT
+HOST-SUFFIX,ads.prd.ie.internal.unity3d.com,REJECT
+HOST-SUFFIX,atm.youku.com,REJECT
+HOST-SUFFIX,duapps.com,REJECT
+HOST-SUFFIX,iad.appboy.com,REJECT
+HOST-SUFFIX,iad-03.appboy.com,REJECT
+HOST-SUFFIX,iad-01.braze.com,REJECT
+HOST-SUFFIX,iad-02.braze.com,REJECT
+HOST-SUFFIX,iad-03.braze.com,REJECT
+HOST-SUFFIX,iad-04.braze.com,REJECT
+HOST-SUFFIX,iad-05.braze.com,REJECT
+HOST-SUFFIX,iad-06.braze.com,REJECT
+HOST-SUFFIX,iad-08.braze.com,REJECT
+HOST-SUFFIX,googleadsserving.cn,REJECT
+HOST-SUFFIX,da.mgtv.com,REJECT
+HOST-SUFFIX,da.hunantv.com,REJECT
+HOST-SUFFIX,log.hunantv.com,REJECT
+HOST-SUFFIX,v2.hunantv.com,REJECT
+HOST-SUFFIX,webp2p.letv.com,REJECT
+HOST-SUFFIX,dsp.youdao.com,REJECT
+HOST-SUFFIX,union.youdao.com,REJECT
+HOST-SUFFIX,deliver.ifeng.com,REJECT
+HOST-SUFFIX,alitui.weibo.com,REJECT
+HOST-SUFFIX,beacon.sina.com.cn,REJECT
+HOST-SUFFIX,ad.sohu.com,REJECT
+HOST-SUFFIX,ads.sohu.com,REJECT
+HOST-SUFFIX,aty.sohu.com,REJECT
+HOST-SUFFIX,l.qq.com,REJECT
+HOST-SUFFIX,adserver.yahoo.com,REJECT
+HOST-SUFFIX,adspecs.yahoo.com,REJECT
+HOST-SUFFIX,gemini.yahoo.com,REJECT
+HOST-SUFFIX,zijieapi.com,REJECT
+HOST-SUFFIX,default.ixigua.com,REJECT
+HOST-SUFFIX,novelapp.ixigua.com,REJECT
+HOST-SUFFIX,byteorge.com,REJECT
+HOST-SUFFIX,bytegoofy.com,REJECT
+HOST-SUFFIX,bytedance.com,REJECT
+HOST-SUFFIX,a.market.xiaomi.com,REJECT
+HOST-SUFFIX,ad.gameley.com,REJECT
+HOST-SUFFIX,adintl.cn,REJECT
+HOST-SUFFIX,adsmoloco.com,REJECT
+HOST-SUFFIX,adx.adwangmai.com,REJECT
+HOST-SUFFIX,data.hicloud.com,REJECT
+HOST-SUFFIX,ubixioe.com,REJECT
+HOST-SUFFIX,vlion.cn,REJECT
+HOST-SUFFIX,yfanads.com,REJECT
+HOST-SUFFIX,zhangyuyidong.cn,REJECT
+HOST-SUFFIX,shenshiads.com,REJECT
+HOST-SUFFIX,iyes.youku.com,REJECT
+HOST-SUFFIX,innoads.cn,REJECT
+HOST-SUFFIX,adlog-ztjy.szy.cn,REJECT
+HOST-KEYWORD,-adapi,REJECT
+HOST-KEYWORD,.adapi,REJECT
+HOST-KEYWORD,ad-server,REJECT
+HOST-KEYWORD,ad-union,REJECT
+HOST-KEYWORD,ad.toutiao.com,REJECT
+HOST-KEYWORD,adash.man.aliyuncs.com,REJECT
+HOST-KEYWORD,admob,REJECT
+HOST-KEYWORD,adnxs,REJECT
+HOST-KEYWORD,adsdk,REJECT
+HOST-KEYWORD,adservice,REJECT
+HOST-KEYWORD,adshare.toutiao.com,REJECT
+HOST-KEYWORD,adsrvr,REJECT
+HOST-KEYWORD,advertising.,REJECT
+HOST-KEYWORD,advertisingapi,REJECT
+HOST-KEYWORD,adxapi,REJECT
+HOST-KEYWORD,afpapi.alimama.com,REJECT
+HOST-KEYWORD,applovin,REJECT
+HOST-KEYWORD,bds.snssdk.com,REJECT
+HOST-KEYWORD,dm.toutiao.com,REJECT
+HOST-KEYWORD,doubleclick.,REJECT
+HOST-KEYWORD,extlog.snssdk.com,REJECT
+HOST-KEYWORD,inmobi,REJECT
+HOST-KEYWORD,mobads.baidu.com,REJECT
+HOST-KEYWORD,openx,REJECT
+HOST-KEYWORD,pangolin-sdk-toutiao,REJECT
+HOST-KEYWORD,pglstatp-toutiao,REJECT
+HOST-KEYWORD,sdfp.snssdk.com,REJECT
+HOST-KEYWORD,splashad,REJECT
+HOST-KEYWORD,union-ad,REJECT
+HOST-KEYWORD,stsdk.vivo.com.cn,REJECT
+HOST-KEYWORD,stsdk.vivoglobal.com,REJECT
+HOST-KEYWORD,-ad.sm.cn,REJECT
+HOST-KEYWORD,-ad.video.yximgs.com,REJECT
+HOST-KEYWORD,-ad.wtzw.com,REJECT
+IP-CIDR,101.124.19.122/32,REJECT
+IP-CIDR,101.91.140.124/32,REJECT
+IP-CIDR,101.91.140.224/32,REJECT
+IP-CIDR,103.224.222.208/32,REJECT
+IP-CIDR,112.64.218.119/32,REJECT
+IP-CIDR,112.65.200.117/32,REJECT
+IP-CIDR,114.116.215.110/32,REJECT
+IP-CIDR,115.236.121.195/32,REJECT
+IP-CIDR,115.236.121.51/32,REJECT
+IP-CIDR,116.63.10.135/32,REJECT
+IP-CIDR,116.63.10.31/32,REJECT
+IP-CIDR,117.144.238.29/32,REJECT
+IP-CIDR,117.185.228.108/32,REJECT
+IP-CIDR,118.89.204.198/32,REJECT
+IP-CIDR,119.29.29.98/31,REJECT
+IP-CIDR,120.46.169.234/32,REJECT
+IP-CIDR,121.36.72.124/32,REJECT
+IP-CIDR,122.9.13.79/32,REJECT
+IP-CIDR,122.9.15.129/32,REJECT
+IP-CIDR,122.9.7.134/32,REJECT
+IP-CIDR,123.151.54.50/32,REJECT
+IP-CIDR,180.76.76.200/32,REJECT
+IP-CIDR,182.254.116.117/32,REJECT
+IP-CIDR,182.254.118.119/32,REJECT
+IP-CIDR,202.90.108.13/32,REJECT
+IP-CIDR,202.90.110.46/32,REJECT
+IP-CIDR,203.107.1.0/24,REJECT
+IP-CIDR,39.97.128.148/32,REJECT
+IP-CIDR,39.97.130.51/32,REJECT
+IP-CIDR,42.187.182.106/32,REJECT
+IP-CIDR,42.187.182.123/32,REJECT
+IP-CIDR,42.187.184.154/32,REJECT
+IP-CIDR,42.81.232.18/32,REJECT
+IP-CIDR,47.100.123.169/32,REJECT
+IP-CIDR,47.101.175.206/32,REJECT
+IP-CIDR,59.111.239.61/32,REJECT
+IP-CIDR,59.111.239.62/32,REJECT
+IP-CIDR,101.227.97.240/32,REJECT
+IP-CIDR,101.227.200.11/32,REJECT
+IP-CIDR,101.227.200.28/32,REJECT
+IP-CIDR,124.192.153.42/32,REJECT
+IP-CIDR,49.71.37.101/32,REJECT
+IP-CIDR,117.71.105.23/32,REJECT
+IP-CIDR,218.94.207.205/32,REJECT
+IP-CIDR,117.92.229.188/32,REJECT
+IP-CIDR,101.36.166.16/32,REJECT
+IP-CIDR,180.96.2.114/32,REJECT
+IP-CIDR,111.20.26.186/32,REJECT
+IP-CIDR,112.84.130.73/32,REJECT
+IP-CIDR,116.142.251.100/32,REJECT
+IP-CIDR,116.177.251.215/32,REJECT
+IP-CIDR,120.77.173.114/32,REJECT
+IP-CIDR,123.56.23.22/32,REJECT
+IP-CIDR,14.29.101.160/32,REJECT
+IP-CIDR,14.29.101.168/32,REJECT
+IP-CIDR,14.29.101.169/32,REJECT
+IP-CIDR,182.254.116.116/32,REJECT
+IP-CIDR,203.205.137.89/32,REJECT
+IP-CIDR,218.77.192.51/32,REJECT
+IP-CIDR,38.190.225.166/32,REJECT
+IP6-CIDR,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT
+IP6-CIDR,2402:4e00:1900:1700:0:9554:1ad9:c3a/128,REJECT
+IP6-CIDR,2402:db40:5100:1011::5/128,REJECT
+IP6-CIDR,240e:928:1400:10::25/128,REJECT
+USER-AGENT,AVOS*,REJECT
+# Service routing
+host-suffix, dl.l.google.com, Downloads
+host-suffix, gemini.google.com, AI
+host-suffix, aistudio.google.com, AI
+host-suffix, generativelanguage.googleapis.com, AI
+host-suffix, dl.google.com, Downloads
+host-suffix, update.googleapis.com, Downloads
+host-suffix, google.com.hk, Overseas
+host-suffix, pkg.go.dev, Dev
+host-suffix, bbc.co.uk, Overseas
+host-suffix, youtube.com, Media
+host-suffix, youtu.be, Media
+host-suffix, ytimg.com, Media
+host-suffix, googlevideo.com, Media
+host-suffix, disneyplus.com, Media
+host-suffix, disney-plus.net, Media
+host-suffix, dssott.com, Media
+host-suffix, steamcommunity.com, Games
+host-suffix, xbox.com, Games
+host-suffix, xboxlive.com, Games
+host-suffix, playstation.com, Games
+host-suffix, playstation.net, Games
+host-suffix, steamcontent.com, Downloads
+host-suffix, windowsupdate.com, Downloads
+host-suffix, qq.com, direct
+host-suffix, tencent.com, direct
+host-suffix, qcloud.com, direct
+host-suffix, myqcloud.com, direct
+host-suffix, gtimg.com, direct
+host-suffix, weixin.com, direct
+host-suffix, wechat.com, direct
+host-suffix, weixinbridge.com, direct
+host-suffix, tenpay.com, direct
+host-suffix, taobao.com, direct
+host-suffix, tmall.com, direct
+host-suffix, alicdn.com, direct
+host-suffix, alipay.com, direct
+host-suffix, alipayobjects.com, direct
+host-suffix, aliyun.com, direct
+host-suffix, aliyuncs.com, direct
+host-suffix, amap.com, direct
+host-suffix, autonavi.com, direct
+host-suffix, dingtalk.com, direct
+host-suffix, 1688.com, direct
+host-suffix, youku.com, direct
+host-suffix, ele.me, direct
+host-suffix, douyin.com, direct
+host-suffix, douyincdn.com, direct
+host-suffix, douyinvod.com, direct
+host-suffix, douyinpic.com, direct
+host-suffix, toutiao.com, direct
+host-suffix, toutiaoimg.com, direct
+host-suffix, pstatp.com, direct
+host-suffix, snssdk.com, direct
+host-suffix, ixigua.com, direct
+host-suffix, byteimg.com, direct
+host-suffix, bytednsdoc.com, direct
+host-suffix, baidu.com, direct
+host-suffix, bdstatic.com, direct
+host-suffix, bdimg.com, direct
+host-suffix, bcebos.com, direct
+host-suffix, baidupcs.com, direct
+host-suffix, 163.com, direct
+host-suffix, 126.com, direct
+host-suffix, netease.com, direct
+host-suffix, 126.net, direct
+host-suffix, 127.net, direct
+host-suffix, ydstatic.com, direct
+host-suffix, youdao.com, direct
+host-suffix, bilibili.com, direct
+host-suffix, hdslb.com, direct
+host-suffix, bilivideo.com, direct
+host-suffix, biliimg.com, direct
+host-suffix, biliapi.net, direct
+host-suffix, biliapi.com, direct
+host-suffix, acgvideo.com, direct
+host-suffix, weibo.com, direct
+host-suffix, weibocdn.com, direct
+host-suffix, jd.com, direct
+host-suffix, 360buyimg.com, direct
+host-suffix, jdcloud.com, direct
+host-suffix, pinduoduo.com, direct
+host-suffix, yangkeduo.com, direct
+host-suffix, pddpic.com, direct
+host-suffix, meituan.com, direct
+host-suffix, meituan.net, direct
+host-suffix, dianping.com, direct
+host-suffix, sankuai.com, direct
+host-suffix, ctrip.com, direct
+host-suffix, qunar.com, direct
+host-suffix, mi.com, direct
+host-suffix, xiaomi.com, direct
+host-suffix, xiaomi.net, direct
+host-suffix, miui.com, direct
+host-suffix, huawei.com, direct
+host-suffix, hicloud.com, direct
+host-suffix, vmall.com, direct
+host-suffix, zhihu.com, direct
+host-suffix, zhimg.com, direct
+host-suffix, douban.com, direct
+host-suffix, doubanio.com, direct
+host-suffix, kuaishou.com, direct
+host-suffix, douyu.com, direct
+host-suffix, huya.com, direct
+host-suffix, iqiyi.com, direct
+host-suffix, ximalaya.com, direct
+host-suffix, ifeng.com, direct
+host-suffix, sohu.com, direct
+host-suffix, csdn.net, direct
+host-suffix, gitee.com, direct
+host-suffix, oschina.net, direct
+host-suffix, cnblogs.com, direct
+host-suffix, apple.com, Apple
+host-suffix, icloud.com, Apple
+host-suffix, mzstatic.com, Apple
+host-suffix, aaplimg.com, Apple
+host-suffix, cdn-apple.com, Apple
+host-suffix, apple-dns.net, Apple
+host-suffix, itunes.com, Apple
+host-suffix, microsoft.com, direct
+host-suffix, microsoftonline.com, direct
+host-suffix, windows.com, direct
+host-suffix, windows.net, direct
+host-suffix, msftconnecttest.com, direct
+host-suffix, msftncsi.com, direct
+host-suffix, office.com, direct
+host-suffix, office365.com, direct
+host-suffix, live.com, direct
+host-suffix, msn.com, direct
+host-suffix, bing.com, direct
+host-suffix, bing.net, direct
+host-suffix, sharepoint.com, direct
+host-suffix, visualstudio.com, direct
+host-suffix, msedge.net, direct
+host-suffix, steampowered.com, Games
+host-suffix, steamstatic.com, Games
+host-suffix, google.com, Overseas
+host-suffix, googleapis.com, Overseas
+host-suffix, gstatic.com, Overseas
+host-suffix, googleusercontent.com, Overseas
+host-suffix, googleadservices.com, Overseas
+host-suffix, googletagmanager.com, Overseas
+host-suffix, gmail.com, Overseas
+host-suffix, ggpht.com, Overseas
+host-suffix, gvt1.com, Overseas
+host-suffix, gvt2.com, Overseas
+host-suffix, g.co, Overseas
+host-suffix, goo.gl, Overseas
+host-suffix, googlesource.com, Overseas
+host-suffix, recaptcha.net, Overseas
+host-suffix, withgoogle.com, Overseas
+host-suffix, android.com, Overseas
+host-suffix, blogger.com, Overseas
+host-suffix, blogspot.com, Overseas
+host-suffix, appspot.com, Overseas
+host-suffix, deepmind.com, Overseas
+host-suffix, facebook.com, Overseas
+host-suffix, fb.com, Overseas
+host-suffix, fb.me, Overseas
+host-suffix, fbcdn.net, Overseas
+host-suffix, fbsbx.com, Overseas
+host-suffix, instagram.com, Overseas
+host-suffix, cdninstagram.com, Overseas
+host-suffix, whatsapp.com, Overseas
+host-suffix, whatsapp.net, Overseas
+host-suffix, wa.me, Overseas
+host-suffix, messenger.com, Overseas
+host-suffix, meta.com, Overseas
+host-suffix, threads.net, Overseas
+host-suffix, twitter.com, Overseas
+host-suffix, x.com, Overseas
+host-suffix, twimg.com, Overseas
+host-suffix, t.co, Overseas
+host-suffix, telegram.org, Telegram
+host-suffix, telegram.me, Telegram
+host-suffix, t.me, Telegram
+host-suffix, telegra.ph, Telegram
+host-suffix, telegram-cdn.org, Telegram
+host-suffix, github.com, Dev
+host-suffix, githubusercontent.com, Dev
+host-suffix, github.io, Dev
+host-suffix, githubassets.com, Dev
+host-suffix, githubapp.com, Dev
+host-suffix, ghcr.io, Dev
+host-suffix, git.io, Dev
+host-suffix, openai.com, AI
+host-suffix, chatgpt.com, AI
+host-suffix, oaistatic.com, AI
+host-suffix, oaiusercontent.com, AI
+host-suffix, anthropic.com, AI
+host-suffix, claude.ai, AI
+host-suffix, huggingface.co, AI
+host-suffix, hf.co, AI
+host-suffix, wikipedia.org, Overseas
+host-suffix, wikimedia.org, Overseas
+host-suffix, reddit.com, Overseas
+host-suffix, redd.it, Overseas
+host-suffix, redditmedia.com, Overseas
+host-suffix, redditstatic.com, Overseas
+host-suffix, redditusercontent.com, Overseas
+host-suffix, quora.com, Overseas
+host-suffix, quoracdn.net, Overseas
+host-suffix, discord.com, Overseas
+host-suffix, discord.gg, Overseas
+host-suffix, discordapp.com, Overseas
+host-suffix, discordapp.net, Overseas
+host-suffix, medium.com, Overseas
+host-suffix, netflix.com, Media
+host-suffix, netflix.net, Media
+host-suffix, nflxvideo.net, Media
+host-suffix, nflximg.net, Media
+host-suffix, nflxext.com, Media
+host-suffix, nflxso.net, Media
+host-suffix, fast.com, Media
+host-suffix, spotify.com, Media
+host-suffix, scdn.co, Media
+host-suffix, spotifycdn.com, Media
+host-suffix, twitch.tv, Media
+host-suffix, ttvnw.net, Media
+host-suffix, jtvnw.net, Media
+host-suffix, twitchcdn.net, Media
+host-suffix, tiktok.com, Media
+host-suffix, tiktokv.com, Media
+host-suffix, tiktokcdn.com, Media
+host-suffix, pinterest.com, Overseas
+host-suffix, pinimg.com, Overseas
+host-suffix, tumblr.com, Overseas
+host-suffix, line.me, Overseas
+host-suffix, line-apps.com, Overseas
+host-suffix, line-scdn.net, Overseas
+host-suffix, kakao.com, Overseas
+host-suffix, kakaocdn.net, Overseas
+host-suffix, signal.org, Overseas
+host-suffix, signal.me, Overseas
+host-suffix, whispersystems.org, Overseas
+host-suffix, proton.me, Overseas
+host-suffix, protonmail.com, Overseas
+host-suffix, viber.com, Overseas
+host-suffix, duckduckgo.com, Overseas
+host-suffix, docker.com, Dev
+host-suffix, docker.io, Dev
+host-suffix, npmjs.org, Dev
+host-suffix, npmjs.com, Dev
+host-suffix, pypi.org, Dev
+host-suffix, pythonhosted.org, Dev
+host-suffix, crates.io, Dev
+host-suffix, rust-lang.org, Dev
+host-suffix, golang.org, Dev
+host-suffix, go.dev, Dev
+host-suffix, stackoverflow.com, Dev
+host-suffix, stackexchange.com, Dev
+host-suffix, readthedocs.io, Dev
+host-suffix, vercel.app, Dev
+host-suffix, netlify.app, Dev
+host-suffix, dropbox.com, Dev
+host-suffix, dropboxusercontent.com, Dev
+host-suffix, dropboxapi.com, Dev
+host-suffix, notion.so, Dev
+host-suffix, notion.site, Dev
+host-suffix, figma.com, Dev
+host-suffix, archive.org, Dev
+host-suffix, bbc.com, Overseas
+host-suffix, nytimes.com, Overseas
+host-suffix, bloomberg.com, Overseas
+host-suffix, reuters.com, Overseas
+host-suffix, wsj.com, Overseas
+host-suffix, ft.com, Overseas
+host-suffix, economist.com, Overseas
+host-suffix, cn, direct

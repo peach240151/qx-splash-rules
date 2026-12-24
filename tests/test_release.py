@@ -1,0 +1,93 @@
+import contextlib
+import io
+import os
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, 'scripts')
+import build
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_moyu_outage(self):
+        with patch.object(build, 'LOCAL', ''), patch.object(build.time, 'sleep'), \
+                patch.object(build.urllib.request, 'urlopen', side_effect=OSError('offline')):
+            with self.assertRaisesRegex(RuntimeError, 'moyu'):
+                build.fetch('moyu')
+
+    def test_bad_response(self):
+        with patch.object(build, 'SOURCES', {'moyu': ()}):
+            for body in ('', '<html>error', 'x url reject\n' * 500):
+                with self.assertRaisesRegex(ValueError, 'moyu'):
+                    build.check_sources({'moyu': body})
+
+    def test_large_loss(self):
+        r = dict(buckets={'HOST': [], 'HOST-SUFFIX': []}, rw_blocks=[], keep_hosts=[],
+                 source_counts={}, dropped_rules={})
+        with patch.dict(os.environ, GITHUB_STEP_SUMMARY=''), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, '15%'):
+                build.guard_release(r)
+
+    def test_unreviewed_script(self):
+        def mirror(url):
+            return build.mirror_scripts([('fixture', ['^https://example.org url script-response-body ' + url])])
+        url = build.GH + '/ddgksf2013/Scripts/master/sample.js'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, 'JS_DIR', tmp), \
+                patch.object(build, 'SYNC_JS', False):
+            with self.assertRaisesRegex(ValueError, 'Missing'):
+                mirror(url)
+            file = Path(tmp, 'sample.js')
+            file.write_text('// reviewed')
+            with self.assertRaisesRegex(ValueError, 'Unapproved'):
+                mirror('https://example.org/sample.js')
+            self.assertIn(build.SELF_RAW + '/scripts/js/sample.js', mirror(url)[0][0][1][0])
+            self.assertEqual(file.read_text(), '// reviewed')
+
+    def test_allowlist(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, 'ROOT', tmp):
+            allow = Path(tmp, 'allowlist.txt')
+            allow.write_text('Ad.example.org # exact')
+            rules = {'HOST': ['ad.example.org', 'keep.example.org'], 'HOST-SUFFIX': ['blocked.org'],
+                     'HOST-KEYWORD': []}
+            build.apply_allowlist(rules)
+            self.assertEqual(rules['HOST'], ['keep.example.org'])
+            allow.write_text('one.blocked.org')
+            with self.assertRaisesRegex(ValueError, 'broader'):
+                build.apply_allowlist(rules)
+
+    def test_sensitive(self):
+        for host in ('login.example.com', 'sso.example.org', 'api.bank.example', '*.com.cn', '*.cn'):
+            self.assertTrue(build.bad_host(host))
+
+    def test_service_routing(self):
+        text = Path('QX-Service.list').read_text()
+        policies = set()
+        suffixes = {}
+        for line in text.splitlines():
+            if line.startswith('#'):
+                continue
+            kind, domain, policy = map(str.strip, line.split(','))
+            policies.add(policy.lower())
+            if kind.lower() == 'host-suffix':
+                self.assertNotIn(domain, suffixes)
+                suffixes[domain] = policy
+        for domain, expected in [('gemini.google.com', 'AI'), ('www.youtube.com', 'Media'),
+                                 ('cdn.steamcontent.com', 'Downloads'), ('api.github.com', 'Dev'),
+                                 ('t.me', 'Telegram'), ('www.qq.com', 'direct'), ('api.openai.com', 'AI'),
+                                 ('www.apple.com', 'Apple'), ('xbox.com', 'Games')]:
+            actual = next((p for h, p in suffixes.items() if domain == h or domain.endswith('.' + h)), None)
+            self.assertEqual(actual, expected, domain)
+        ads = [s for s in Path('QX-Splash-AdBlock.list').read_text().splitlines()
+               if s and not s.startswith('#')]
+        self.assertEqual(text.splitlines()[1:1+len(ads)], ads)
+        for version in ('Pro', 'Lite'):
+            profile = Path(f'QX-{version}.conf').read_text()
+            groups = set(re.findall(r'^(?:available|static)=([^,]+)', profile.lower(), re.M))
+            self.assertTrue((policies | {'default', 'failover'}) <= groups | {'direct', 'reject'})
+            self.assertNotIn('force-policy', profile)
+            self.assertEqual('[mitm]' in profile, version == 'Pro')
+            self.assertEqual('[rewrite_remote]' in profile, version == 'Pro')

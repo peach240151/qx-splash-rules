@@ -10,7 +10,26 @@
 
 ## 一、Quantumult X
 
-### 订阅地址
+### 新版分组配置
+
+| 版本 | 功能 | 导入地址 |
+|---|---|---|
+| Lite 轻量版 | 分组、加密 DNS、域名和 IP 拦截。无重写、脚本或 MITM，保留 UDP 443 | [QX-Lite.conf](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lite.conf) |
+| Pro 完整版 | 增加重写与 MITM 主机订阅，阻止 UDP 443 以便兼容 HTTPS 重写 | [QX-Pro.conf](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Pro.conf) |
+
+1. 先导出当前配置备份。将上表链接作为新配置导入，切换前在本机修改 `[server_remote]`，去掉示例行开头的 `#`，换成自己的 QX 节点订阅地址，保留 `tag=Airport`。请勿把含密钥的地址提交到仓库。
+2. 更新节点和规则资源，检查 `Failover` 下有可用节点。它按顺序选择可用节点。各组可单独选择节点，Apple、Games、Downloads 另有直连选项。使用测速时，在配置中将 `NodeA` 和 `NodeB` 换为实际节点名，取消 `url-latency-benchmark` 行的注释，在需要的策略组中加入并选中 `Fastest`。活跃时按 600 秒间隔测速，容差 50 毫秒。
+3. 两版共用 [QX-Service.list](QX-Service.list)，**不要强制指定 REJECT**。它先列出广告规则，再按域名细分 AI、Apple、Media、Telegram、Dev、Games、Downloads、Overseas 和国内直连，未匹配流量由本地 GeoIP 和 Default 处理。Telegram 仅按域名分组，直接使用 IP 的连接走兜底策略。
+4. 新版默认用阿里 DoH，`.cn` 子域用腾讯 DoH，局域网后缀用系统 DNS。网络不支持 DoH 时可调整 `[dns]`。Pro 的 HTTPS 重写需另行开启 MITM 并信任证书，启用前请阅读 [脚本说明](NOTICE.md)。不需要解密时可选 Lite。
+
+### 误拦和更新保护
+
+- 维护者可在 [allowlist.txt](allowlist.txt) 每行填写一个域名并重建。仅移除同名 HOST 和 HOST-SUFFIX 广告规则，后者也影响其子域。父域或关键词仍会拦截时，构建停止并提示。此功能适用于仓库合并快照，不修改第三方订阅或重写。
+- 每个上游都需通过解析条数检查。分流、重写、MITM 任一类别丢失超过上次快照的 15% 时停止发布，即使同时新增大量规则也会触发。阈值见 `scripts/build.py`。上游确有大规模调整时请先审核差异。
+- GitHub Actions 的运行摘要列出增删、去重、上游解析和直连覆盖数量。发布前检查失败时，线上继续使用上一次成功版本。已发布后发现误拦可回退对应提交并修正规则源。
+- 本地依次运行 `python3 scripts/build.py`、`python3 scripts/validate.py`、`python3 -m unittest discover -s tests`。分组模板改动需要重新导入配置，规则资源随订阅更新。
+
+### 原版订阅地址
 
 | 用途 | 地址 |
 |---|---|
@@ -53,19 +72,19 @@
 
 ## 三、更新机制
 
-- **懒人配置 / 快照订阅**：所有订阅条目均带 `update-interval=86400`，QX / Shadowrocket 每天自动拉取最新版，导入后无需重新导入：`QX-Lazy-Global.conf` 直连各家上游原始链接，`QX-Lazy-Global-Local.conf` 与快照订阅指向本仓库合并快照。
+- **资源更新**。QX 快照默认每 24 小时检查更新，原版 ConnersHua 分流每 48 小时检查。Shadowrocket 的更新频率取决于客户端设置。
 - **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 两件，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
 - **三订阅懒人配置同步**：`QX-Lazy-Global-Local.conf` 随每日构建同步更新头部统计、`[filter_local]` 分流分层与订阅校验，导入后每天自动拉取最新分流、重写与 MITM 主机清单；`QX-Lazy-Global.conf` 的 `[filter_local]` 分流块也由构建同步刷新（其余部分为静态）。
-- **脚本防投毒**：快照里引用的第三方 JS 已镜像到 `scripts/js/`（见 [NOTICE.md](NOTICE.md)）。日常构建**只读**这些已提交镜像，不会自动覆盖；确需刷新上游脚本时，手动运行工作流并勾选 `sync_js`（或本地 `QX_SYNC_JS=1 python scripts/build.py`）后人工审核改动，避免上游被篡改时静默上线。
+- **脚本镜像**。日常构建不会下载、删除或覆盖脚本。来源不符或缺少镜像会阻止发布。手动运行工作流并勾选 `sync_js` 可生成待审核的 `review-js` 压缩包，该模式不推送。也可在本地运行 `QX_SYNC_JS=1 python3 scripts/build.py`，人工审核脚本差异后再提交。
 
 ## 四、分流策略（`[filter_local]` 分层）
 
-两份懒人配置 `QX-Lazy-Global.conf` 与 `QX-Lazy-Global-Local.conf` 的 `[filter_local]` 由 `scripts/build.py` 中的同一份定义生成并自动同步（CI 校验两份完全一致）。规则自上而下「先匹配先得」，广告 `REJECT` 快照在 `[filter_remote]` 中先于 `[filter_local]` 匹配，不受分流调整影响：
+原版两份配置的 `[filter_local]` 由同一份定义生成。远程广告规则与本地直连有域名重叠，实际命中以客户端日志为准。新版 Pro 和 Lite 把广告和服务域名放在同一订阅中。
 
 | 顺序 | 分层 | 策略 | 说明 |
 |---|---|---|---|
 | ① | 本机 / 局域网：`local` `lan` `home.arpa` `localdomain`、RFC1918、回环、链路本地、组播（IPv4/IPv6，均带 `no-resolve`） | direct | 不触发 DNS 解析 |
-| ② | 国内域名：`.cn` 及腾讯 / 微信、阿里 / 蚂蚁、字节跳动、百度、网易、哔哩哔哩、微博、电商、本地生活、手机硬件、社区资讯等主要域名 | direct | 域名命中即直连，免本地 DNS 解析 |
+| ② | 国内域名：`.cn` 及腾讯 / 微信、阿里 / 蚂蚁、字节跳动、百度、网易、哔哩哔哩、微博、电商、本地生活、手机硬件、社区资讯等主要域名 | direct | 按域名选择直连，无需通过 GeoIP 判断 |
 | ③ | 直连白名单：Apple、Microsoft（Windows 更新 / Office / Bing / Xbox）、Steam 下载 | direct | 境外但国内可直连 / 大流量下载，省代理流量 |
 | ④ | 海外域名：Google / YouTube、Meta / Instagram / WhatsApp、X、Telegram、GitHub、AI 服务、维基 / Reddit / Discord、流媒体 / 音乐、开发 / 云服务、国际媒体 | proxy | 域名规则先于 GeoIP 命中，域名直接交给节点解析：既免本地 DNS 解析，也不会因本地 DNS 被污染返回国内 IP 而被 `geoip, cn` 误判成直连 |
 | ⑤ | 兜底 | `geoip, cn, direct` → `final, proxy` | 未列出的域名按 GeoIP 国内直连、其余走代理 |

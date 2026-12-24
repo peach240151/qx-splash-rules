@@ -30,7 +30,7 @@
 ## 远程可执行脚本
 
 `.conf` 快照中的 `script-response-body` / `script-response-header` / `script-analyze-echo-response`
-规则依赖以下仓库的 JS，已固定到 commit SHA：
+规则使用本仓库 main 分支的脚本镜像。以下为历史上游版本记录，不代表当前镜像的校验值。
 - ddgksf2013/Scripts @ `203e38b7b8dd1082ececbd17de3aeb587ac2826c`
 - app2smile/rules @ `df6366a7024e0b3f0aa3510c5b791eea6f3cba89`
 
@@ -56,7 +56,7 @@
 - `ddgksf2013/Scripts`（多为 `master` 分支下的 js，如 coolapk.js、startup.js、zhihu_openads.js 等）
 - `app2smile/rules`（`js/baidumap.js`）
 
-`scripts/js/` 是**已提交的镜像**。日常 GitHub Actions 构建**只读**这里、不会自动覆盖（防止上游脚本被投毒时静默上线）；快照里引用的第三方 JS 一律指向本仓库镜像地址，缺失时保留上游地址并告警。确需刷新上游脚本时，手动触发工作流并勾选 `sync_js`（或本地 `QX_SYNC_JS=1 python scripts/build.py`），人工审核 diff 后再提交。
+日常构建保留所有镜像。合并快照仅接受已知上游路径，缺少镜像时停止发布。工作流勾选 `sync_js` 时只导出审核包，不推送。也可在本地刷新（`QX_SYNC_JS=1 python3 scripts/build.py`），请逐项审核差异后提交。直接订阅第三方原始资源的配置不受此保护。
 
 ## 已停用脚本（永不触发的规则）
 

@@ -62,8 +62,6 @@ SOURCES = {
     'awa':         (GH + '/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-QuantumultX.list',
                     CDN + '/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-QuantumultX.list'),
 }
-# 这些源缺失时可以降级构建（否则整次同步会因单个上游临时故障而失败）
-OPTIONAL = {'moyu'}
 LOCAL_MAP = {
     'splash': 'Splash-Killer.list', 'httpdns': 'BlockHttpDNS.list',
     'splash_rw': 'AdBlock-Splash.conf', 'mitm': 'MITM.list',
@@ -90,7 +88,7 @@ FIN = ['eastmoney', 'chinastock', '10jqka', 'xueqiu', 'jr.jd.com', 'hexun.com', 
 # 邮箱：解密含邮件正文/凭据
 MAIL = ['mail.163.com', 'mail.10086.cn', 'mail.qq.com', 'mail.sina', 'mail.126.com']
 # 登录/SSO：解密凭据风险高
-AUTH = ['sso.ifanr.com', 'passport.', 'oauth.']
+AUTH = ['sso.', 'passport.', 'oauth.', 'login.', 'auth.', 'accounts.', 'appleid.apple.com']
 # 网盘：文件传输内容，非广告
 NETDISK = ['pan.baidu.com']
 
@@ -101,6 +99,8 @@ def bad_host(h):
     x = h.strip().lower()
     if not x:
         return 'empty'
+    if x in ('*', '*.*') or (x.startswith('*.') and (x.count('.') < 2 or x[2:] in ('com.cn', 'net.cn', 'org.cn'))):
+        return 'broad-wildcard'
     if x.startswith('-'):
         return 'leading-dash'
     if '..' in x:
@@ -499,6 +499,8 @@ def _cdn_of(url):
 def _download(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (ruleset-builder)'})
     with urllib.request.urlopen(req, timeout=45) as resp:
+        if resp.geturl() != url:
+            raise ValueError('Unexpected script redirect')
         data = resp.read()
     if not data or len(data) < 8 or data.startswith(b'404:') or data.lstrip()[:1] == b'<':
         return None
@@ -506,30 +508,28 @@ def _download(url):
 
 
 def mirror_scripts(rw_blocks):
-    """把 rw 行里引用的外部 JS 指向本仓库 scripts/js/<name>。
-
-    日常构建：仅当 scripts/js/<name> 已存在时才改写为镜像地址；缺失则保留上游地址并告警。
-    绝不静默改写已提交镜像 —— 只有 QX_SYNC_JS=1 时才下载并覆盖（人工/PR 流程）。
-    """
+    """只允许已知来源，日常构建必须使用现有镜像。"""
     os.makedirs(JS_DIR, exist_ok=True)
-    stats = dict(rewritten=0, missing=[], refreshed=[], kept_external=0)
+    stats = dict(rewritten=0, refreshed=[])
     out = []
     for label, lines in rw_blocks:
         new_lines = []
         for s in lines:
+            action = re.split(r'\s+url\s+', s, maxsplit=1)[1]
+            if not action.lower().startswith('script'):
+                new_lines.append(s)
+                continue
             m = SCRIPT_RE.search(s)
-            if not m:
-                new_lines.append(s)
-                continue
+            if not m or m.end() != len(s) or not action.startswith('script-response-body '):
+                raise ValueError('Unsupported script rule: ' + s[:120])
             url = m.group(2)
-            if url.startswith(SELF_RAW):
-                new_lines.append(s)
-                stats['rewritten'] += 1
-                continue
-            name = url.split('/')[-1].split('?')[0]
-            if not name.endswith('.js'):
-                new_lines.append(s)
-                continue
+            name = url.split('/')[-1]
+            if not re.fullmatch(r'[\w-]+\.js', name):
+                raise ValueError('Invalid JS name')
+            origin = ('app2smile/rules/master/js/' if name == 'baidumap.js'
+                      else 'ddgksf2013/Scripts/master/')
+            if url.replace('/refs/heads/', '/') != GH + '/' + origin + name:
+                raise ValueError('Unapproved JS source: ' + name)
             path = os.path.join(JS_DIR, name)
             if SYNC_JS:
                 data = None
@@ -542,22 +542,20 @@ def mirror_scripts(rw_blocks):
                         data = None
                     if data:
                         break
-                if data:
-                    old = None
-                    if os.path.exists(path):
-                        with io.open(path, 'rb') as f:
-                            old = f.read()
-                    if old != data:
-                        with io.open(path, 'wb') as f:
-                            f.write(data)
-                        stats['refreshed'].append(name)
-            if os.path.exists(path):
-                new_lines.append(s[:m.start(2)] + SELF_RAW + '/scripts/js/' + name + s[m.end(2):])
-                stats['rewritten'] += 1
-            else:
-                stats['missing'].append(name)
-                stats['kept_external'] += 1
-                new_lines.append(s)
+                if not data:
+                    raise RuntimeError('Failed to refresh mirror: ' + name)
+                old = None
+                if os.path.exists(path):
+                    with io.open(path, 'rb') as f:
+                        old = f.read()
+                if old != data:
+                    with io.open(path, 'wb') as f:
+                        f.write(data)
+                    stats['refreshed'].append(name)
+            if not os.path.isfile(path) or os.path.getsize(path) < 8:
+                raise ValueError('Missing reviewed JS mirror: ' + name)
+            new_lines.append(s[:m.start(2)] + SELF_RAW + '/scripts/js/' + name)
+            stats['rewritten'] += 1
         out.append((label, new_lines))
     return out, stats
 
@@ -619,13 +617,15 @@ def fetch(key):
             try:
                 r = urllib.request.Request(u, headers={'User-Agent': ua})
                 with urllib.request.urlopen(r, timeout=60) as resp:
-                    return resp.read().decode('utf-8', errors='replace')
+                    if resp.geturl().split('/', 3)[:3] != u.split('/', 3)[:3]:
+                        raise ValueError('Unexpected upstream redirect: ' + key)
+                    text = resp.read().decode('utf-8-sig')
+                    if not text.strip() or text.lstrip().startswith('<'):
+                        raise ValueError('Empty or HTML upstream response: ' + key)
+                    return text
             except Exception as e:
                 last = e
         time.sleep(1 + attempt)
-    if key in OPTIONAL:
-        print('WARN: optional source %s unavailable (%s) — built without it' % (key, last), file=sys.stderr)
-        return ''
     raise RuntimeError('fetch failed %s: %s' % (key, last))
 
 
@@ -665,7 +665,7 @@ def parse_filter(text):
             continue
         tt = TYPE_MAP[t]
         if v.startswith('*') and tt == 'HOST':
-            tt, v = 'HOST-SUFFIX', v.lstrip('*')
+            tt, v = 'HOST-SUFFIX', v.lstrip('*.')
         if not v:
             continue
         rules.append((tt, v))
@@ -705,7 +705,7 @@ def parse_userscript(text):
                 t = {'host': 'HOST', 'host-suffix': 'HOST-SUFFIX', 'host-keyword': 'HOST-KEYWORD', 'ip-cidr': 'IP-CIDR'}[parts[0].lower()]
                 v = parts[1]
                 if v.startswith('*') and t == 'HOST':
-                    t, v = 'HOST-SUFFIX', v.lstrip('*')
+                    t, v = 'HOST-SUFFIX', v.lstrip('*.')
                 filters.append((t, v))
     return rewrites, filters, hosts
 
@@ -737,12 +737,77 @@ def parse_hostname_conf(text):
     return hosts
 
 
+# Source-specific minimum parsed entries, before deduplication.
+SOURCE_MIN = dict(splash=300, httpdns=30, splash_rw=60, mitm=100, moyu=300,
+                  shenji_list=400, shenji_rw=150, fanqie_snip=10, fanqie_rw=8, awa=600)
+
+
+def check_sources(src):
+    counts = {}
+    for key in SOURCES:
+        text = src[key].lstrip('\ufeff \r\n\t')
+        parser = (parse_mitm_list if key == 'mitm' else
+                  parse_rewrites if key.endswith('_rw') or key == 'moyu' else parse_filter)
+        counts[key] = len(set(parser(text)))
+        if text.startswith('<') or counts[key] < SOURCE_MIN[key]:
+            raise ValueError(f'{key}: invalid source or too few entries ({counts[key]})')
+    return counts
+
+
+def apply_allowlist(buckets):
+    path = os.path.join(ROOT, 'allowlist.txt')
+    with open(path, encoding='utf-8') as f:
+        allow = {line.split('#')[0].strip().lower() for line in f} - {''}
+    for host in allow:
+        if not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host):
+            raise ValueError('Expected a domain in allowlist.txt: ' + host)
+    for kind in ('HOST', 'HOST-SUFFIX'):
+        buckets[kind] = [h for h in buckets[kind] if h.lower() not in allow]
+    for host in allow:
+        if is_rejected(host, buckets):
+            raise ValueError('Allowlist still covered by broader rule: ' + host)
+
+
+def guard_release(r):
+    from pathlib import Path
+    root = Path(ROOT)
+    before = (root / 'QX-Splash-AdBlock.list').read_text().splitlines()
+    old_filter = {line for line in before if line and not line.startswith('#')}
+    new_filter = {f'{kind},{v},REJECT' for kind, vals in r['buckets'].items() for v in vals}
+    old_rw = set(parse_rewrites((root / 'QX-Splash-Rewrite.conf').read_text()))
+    new_rw = {line for _, lines in r['rw_blocks'] for line in lines}
+    old_hosts = set(parse_hostname_conf((root / 'QX-MITM-Hosts.conf').read_text()))
+    report = ['## 规则变更', '', '|类型|新增|删除|现有|', '|---|---:|---:|---:|']
+    failures = []
+    for label, old, new in [('分流', old_filter, new_filter), ('重写', old_rw, new_rw),
+                            ('MITM', old_hosts, set(r['keep_hosts']))]:
+        report.append(f'|{label}|{len(new-old)}|{len(old-new)}|{len(new)}|')
+        if not old or len(old-new) > len(old) * 0.15:
+            failures.append(label)
+    direct = {line.split(', ')[1] for line in routing_local_rules()
+              if line.startswith('host-suffix, ') and line.endswith(', direct')}
+    ads = r['buckets']['HOST'] + r['buckets']['HOST-SUFFIX']
+    overlaps = [h for h in ads if any(h == d or h.endswith('.' + d) for d in direct)]
+    report += ['', f'直连域名覆盖 {len(overlaps)} 条广告域名规则（不等于漏拦）。',
+               '去重及覆盖清理 ' + str(sum(map(len, r['dropped_rules'].values()))) + ' 条。',
+               '上游解析条数 ' + str(r['source_counts'])]
+    if failures:
+        report.append('停止发布 ' + ', '.join(failures))
+    print('\n'.join(report))
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write('\n'.join(report) + '\n')
+    if failures:
+        raise ValueError('Missing baseline or >15% of previous entries removed: ' + ', '.join(failures))
+
+
 # ---------- build merge ----------
 def build():
     keys = list(SOURCES.keys())
     src = fetch_all(keys)
     splash = src['splash']; httpdns = src['httpdns']; splash_rw = src['splash_rw']; mitm = src['mitm']
-    moyu_txt = src.get('moyu', ''); shenji_list = src['shenji_list']; shenji_rw = src['shenji_rw']
+    source_counts = check_sources(src)
+    moyu_txt = src['moyu']; shenji_list = src['shenji_list']; shenji_rw = src['shenji_rw']
     fq_snip = src['fanqie_snip']; fq_rw = src['fanqie_rw']; awa = src['awa']
 
     moyu_rw, moyu_filters, moyu_hosts = parse_userscript(moyu_txt)
@@ -771,6 +836,7 @@ def build():
             seen.add(k)
             buckets[t].append(v)
 
+    apply_allowlist(buckets)
     dropped_rules = dedupe_filter(buckets)
     counts = {t: len(buckets[t]) for t in order}
     total = sum(counts.values())
@@ -937,7 +1003,7 @@ def build():
     host_drop['risk'] = len(risk)
 
     today = datetime.date.today().isoformat()
-    return dict(counts=counts, total=total, buckets=buckets, rw_blocks=rw_blocks, rw_count=rw_count,
+    return dict(source_counts=source_counts, counts=counts, total=total, buckets=buckets, rw_blocks=rw_blocks, rw_count=rw_count,
                 keep_hosts=keep_hosts, MH=MH, host_drop=host_drop, today=today, mir=mir,
                 dropped_rules=dropped_rules, covered_hosts=covered_hosts, dead_rw=dead_rw,
                 dead_by_filter=dead_by_filter, bad_regex_dropped=bad_regex_dropped,
@@ -1152,6 +1218,69 @@ def render_lazy_local_conf(today, total, rw_count, mitm_count):
 SR_RW_ACTIONS = ('reject', 'reject-200', 'reject-img', 'reject-dict', 'reject-array')
 
 
+# Keep ad rules and service routing in the same ordered subscription.
+def service_routes():
+    by_label = {'Apple': 'Apple', 'Steam 下载': 'Games', 'Telegram': 'Telegram',
+                'GitHub': 'Dev', 'AI 服务': 'AI', '流媒体 / 音乐': 'Media',
+                '开发者 / 云服务': 'Dev'}
+    overrides = {
+        'AI': 'gemini.google.com aistudio.google.com generativelanguage.googleapis.com',
+        'Media': 'youtube.com youtu.be ytimg.com googlevideo.com disneyplus.com disney-plus.net dssott.com',
+        'Games': 'steamcommunity.com xbox.com xboxlive.com playstation.com playstation.net',
+        'Downloads': 'steamcontent.com windowsupdate.com dl.google.com dl.l.google.com update.googleapis.com',
+    }
+    routes = {domain: policy for policy, names in overrides.items() for domain in names.split()}
+    for groups, default in [(CN_DIRECT_GROUPS, 'direct'), (DIRECT_OVERSEAS_GROUPS, 'direct'),
+                            (PROXY_DOMAIN_GROUPS, 'Overseas')]:
+        for label, domains in groups:
+            for domain in domains:
+                routes.setdefault(domain, by_label.get(label, default))
+    routes['cn'] = 'direct'
+    return sorted(routes.items(), key=lambda pair: -pair[0].count('.'))
+
+
+def advanced_profiles(list_txt):
+    routes = service_routes()
+    rules = [line for line in list_txt.splitlines() if line and not line.startswith('#')]
+    blocked = {value.lower() for kind, value in parse_filter(list_txt) if kind == 'HOST-SUFFIX'}
+    services = [f'host-suffix, {h}, {p}' for h, p in routes
+                if not any(h == d or h.endswith('.' + d) for d in blocked)]
+    rules += ['# Service routing'] + services
+    files = {'QX-Service.list': '# QX-Service (Pro / Lite only)\n' + '\n'.join(rules) + '\n'}
+    policies = ['available=Failover, resource-tag-regex=^Airport$',
+                '# 可选测速，替换下行两个节点名后取消注释，并在需要的 static 组追加 Fastest',
+                '# url-latency-benchmark=Fastest, NodeA, NodeB, check-interval=600, alive-checking=false, tolerance=50']
+    for group in sorted({p for _, p in routes} - {'direct'} | {'Default'}):
+        choices = 'Failover, resource-tag-regex=^Airport$'
+        if group in ('Games', 'Downloads', 'Apple'):
+            choices = 'direct, ' + choices
+        policies.append(f'static={group}, {choices}')
+    lan = [line for line in routing_local_rules() if line.startswith(('ip-cidr,', 'ip6-cidr,'))]
+    lan += [f'host-suffix, {d}, direct' for d in LAN_DOMAINS]
+    for version in ('Pro', 'Lite'):
+        lines = [f'# QX-{version} | 请在 server_remote 填写订阅并保持 tag=Airport',
+                 '[general]', 'server_check_url = https://cp.cloudflare.com/generate_204',
+                 'network_check_url = http://www.apple.com/library/test/success.html',
+                 'fallback_udp_policy = reject',
+                 'dns_exclusion_list = *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, *.cmbchina.com']
+        if version == 'Pro':
+            lines.append('udp_drop_list = 443')
+        lines += ['', '[dns]', 'doh-server = https://dns.alidns.com/dns-query',
+                  'doh-server = /*.cn/https://doh.pub/dns-query',
+                  'server = /*.lan/system', 'server = /*.local/system', 'server = /*.home.arpa/system',
+                  '', '[server_remote]', '# https://example.com/sub, tag=Airport, enabled=true',
+                  '', '[policy]', *policies, '', '[filter_remote]',
+                  SELF_RAW + '/QX-Service.list, tag=Services, update-interval=86400, enabled=true',
+                  '', '[filter_local]', *lan, 'geoip, cn, direct', 'final, Default']
+        if version == 'Pro':
+            lines += ['', '[rewrite_remote]',
+                      SELF_RAW + '/QX-Splash-Rewrite.conf, tag=Rewrite, update-interval=86400, enabled=true',
+                      SELF_RAW + '/QX-MITM-Hosts.conf, tag=Hosts, update-interval=86400, enabled=true',
+                      '', '[mitm]', 'skip_validating_cert = false']
+        files[f'QX-{version}.conf'] = '\n'.join(lines) + '\n'
+    return files
+
+
 def emit(r):
     c = r['counts']; total = r['total']; today = r['today']
     changed = []
@@ -1231,6 +1360,10 @@ def emit(r):
     if write_if_changed(os.path.join(ROOT, 'QX-Lazy-Global-Local.conf'), local_global_txt):
         changed.append('QX-Lazy-Global-Local.conf')
 
+    for filename, data in advanced_profiles(list_txt).items():
+        if write_if_changed(os.path.join(ROOT, filename), data):
+            changed.append(filename)
+
     # ---------- 同步 QX-Lazy-Global.conf（静态文件）中的 [filter_local] 分流块（与 build.py 定义同源） ----------
     gpath = os.path.join(ROOT, 'QX-Lazy-Global.conf')
     if os.path.exists(gpath):
@@ -1243,22 +1376,6 @@ def emit(r):
             _blk = _m1 + '\n'.join(routing_local_rules()) + '\nfinal, proxy\n'
             if write_if_changed(gpath, gtxt[:_a] + _blk + gtxt[_b + len(_m2):]):
                 changed.append('QX-Lazy-Global.conf')
-
-    # ---------- 清理未被引用的孤儿/停用脚本镜像 ----------
-    jsd = os.path.join(ROOT, 'scripts', 'js')
-    used_js = set()
-    for _, lines in r['rw_blocks']:
-        for s in lines:
-            nm = script_name(s)
-            if nm:
-                used_js.add(nm)
-    orphan_js = []
-    if os.path.isdir(jsd):
-        for _nm in sorted(os.listdir(jsd)):
-            if _nm.endswith('.js') and _nm not in used_js:
-                os.remove(os.path.join(jsd, _nm))
-                orphan_js.append(_nm)
-                changed.append('scripts/js/%s (removed)' % _nm)
 
     # ---------- Shadowrocket ----------
     conv = {'HOST': 'DOMAIN', 'HOST-SUFFIX': 'DOMAIN-SUFFIX', 'HOST-KEYWORD': 'DOMAIN-KEYWORD', 'USER-AGENT': 'USER-AGENT'}
@@ -1323,7 +1440,7 @@ def emit(r):
     update_readme(r, changed, sr_rule_count=len(sr_rules), sr_rw_count=len(rw_lines), sr_skipped=sr_skipped)
     update_shadowrocket_readme(r, changed, sr_rule_count=len(sr_rules), sr_rw_count=len(rw_lines), sr_skipped=sr_skipped, sr_mh=sr_mh)
     return dict(changed=changed, total=total, counts=c, rw=r['rw_count'], MH=r['MH'],
-                sr_rw=len(rw_lines), sr_skipped=sr_skipped, sr_mh=sr_mh, orphan_js=orphan_js)
+                sr_rw=len(rw_lines), sr_skipped=sr_skipped, sr_mh=sr_mh)
 
 
 # ---------- README aggregates ----------
@@ -1371,7 +1488,7 @@ def update_shadowrocket_readme(r, changed, sr_rule_count=0, sr_rw_count=0, sr_sk
     if n:
         t = t2
     # 纯规则集条数
-    t = re.sub(r'纯规则集（\d+ 条', '纯规则集（%d 条' % sr_rule_count, t)
+    t = re.sub(r'纯规则集\*\*（\d+ 条', '纯规则集**（%d 条' % sr_rule_count, t)
     t = re.sub(r'（\d+ 条 `REJECT`）', '（%d 条 `REJECT`）' % sr_rule_count, t)
     t = re.sub(r'(\d+) 条 URL 重写需要 MITM', r'%d 条 URL 重写需要 MITM' % sr_rw_count, t)
     t = re.sub(r'已剔除 \*\*\d+\*\* 条', '已剔除 **%d** 条' % sr_skipped, t)
@@ -1385,6 +1502,7 @@ def update_shadowrocket_readme(r, changed, sr_rule_count=0, sr_rw_count=0, sr_sk
 
 if __name__ == '__main__':
     r = build()
+    guard_release(r)
     out = emit(r)
     print('BUILD total=%d  rw=%d  MH=%d' % (out['total'], out['rw'], out['MH']))
     print('counts:', out['counts'])
@@ -1396,6 +1514,5 @@ if __name__ == '__main__':
     print('dict_js_swapped:', r['dict_swapped'], 'offtopic_dropped:', r['offtopic_dropped'])
     print('bad_regex_dropped:', r['bad_regex_dropped'])
     print('js_mirror:', {k: (v if not isinstance(v, list) else len(v)) for k, v in r['mir'].items()})
-    print('orphan_js_removed:', out['orphan_js'])
     print('shadowrocket: rw=%d skipped_nonreject=%d MH=%d' % (out['sr_rw'], out['sr_skipped'], out['sr_mh']))
     print('changed:', out['changed'] if out['changed'] else '(none)')
