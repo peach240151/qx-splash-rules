@@ -755,10 +755,6 @@ def build():
         ('zqzess FanQieNovel.snippet', parse_filter(fq_snip)),
         ('TG-Twilight AWAvenue-Ads-Rule', parse_filter(awa)),
     ]
-    carrier_p = os.path.join(ROOT, 'QX-Carrier-Ads.list')
-    if os.path.exists(carrier_p):
-        with io.open(carrier_p, 'r', encoding='utf-8-sig') as f:
-            rule_sources.append(('qx-splash-rules QX-Carrier-Ads.list', parse_filter(f.read())))
     if moyu_filters:
         rule_sources.append(('ddgksf2013 StartUpAds.conf', moyu_filters))
 
@@ -1169,7 +1165,6 @@ def emit(r):
         '#   - hwind2021/QuantumultX-AdBlock-CN  BlockHttpDNS.list  (阻断 HTTPDNS 绕过)',
         '#   - ddgksf2013/ddgksf2013  StartUpAds.conf  墨鱼去开屏2.0',
         '#   - DivineEngine 神机规则  Advertising.list  (经 HengLiu2282/DivineEngine 镜像)',
-        '#   - privacy-protection-tools/anti-AD  → 运营商广告/统计域名（QX-Carrier-Ads.list）',
         '#   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告',
         '#   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）',
         '# UPDATED: %s (auto-sync)' % today,
@@ -1181,7 +1176,7 @@ def emit(r):
         '# IP6-CIDR : %d' % c['IP6-CIDR'],
         '# USER-AGENT : %d' % c['USER-AGENT'],
         '# TOTAL: %d' % total,
-        '# DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 运营商广告 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。',
+        '# DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。',
         '',
     ]
     body = []

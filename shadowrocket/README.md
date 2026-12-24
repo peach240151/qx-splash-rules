@@ -1,15 +1,15 @@
 # QX-Splash-AdBlock · Shadowrocket（小火箭）版
 
-由本仓库的 QX 综合去开屏规则（hwind2021 + 墨鱼去开屏2.0 + 神机/DivineEngine + 运营商广告 + 番茄小说 + AWAvenue）转换而来的 **Shadowrocket 原生格式**。
+由本仓库的 QX 综合去开屏规则（hwind2021 + 墨鱼去开屏2.0 + 神机/DivineEngine + 番茄小说 + AWAvenue）转换而来的 **Shadowrocket 原生格式**。
 
-规模：规则 **1747** 条｜URL 重写 **653** 条｜MITM 主机 **459** 个。
+规模：规则 **1732** 条｜URL 重写 **653** 条｜MITM 主机 **459** 个。
 
 ## 文件说明
 
 | 文件 | 用途 |
 |---|---|
 | `Shadowrocket-AdBlock.conf` | **完整配置**。含 `[General]` / `[Rule]` / `[URL Rewrite]` / `[MITM]`，默认 `FINAL,DIRECT`（纯去广告，不接管代理）。适合直接导入、开箱即用。 |
-| `Shadowrocket-AdBlock.list` | **纯规则集**（1745 条，Surge/Shadowrocket 规则格式，全部 `REJECT`）。用于远程 `RULE-SET` 订阅，或并入你自己已有的配置。 |
+| `Shadowrocket-AdBlock.list` | **纯规则集**（1732 条，Surge/Shadowrocket 规则格式，全部 `REJECT`）。用于远程 `RULE-SET` 订阅，或并入你自己已有的配置。 |
 
 ## 导入方式
 
@@ -31,7 +31,7 @@ RULE-SET,https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shad
 
 ## 重要注意事项
 
-1. **653 条 URL 重写需要 MITM**：不开启 MITM 并信任证书，重写（`- reject*`）不会生效；此时只有分流规则（1747 条 `REJECT`）起作用。
+1. **653 条 URL 重写需要 MITM**：不开启 MITM 并信任证书，重写（`- reject*`）不会生效；此时只有分流规则（1732 条 `REJECT`）起作用。
 2. **QX 专用动作已剔除，MITM 同步收拢**：QX 才支持的 `script-*` / `response-body` / `response-header` / `jsonjq-*` / `request-body` 等动作，Shadowrocket 不兼容，构建时按**白名单**（`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`）过滤并转为原生 `<pattern> - <action>` 语法，已剔除 **32** 条，其余 **653** 条重写正常；`[MITM]` 仅保留这些重写实际需要的 HTTPS 主机，不再为已剔除的 QX 脚本多做 TLS 解密。
 3. **动作沿用 Surge 语法**：`reject` / `reject-200` / `reject-img` / `reject-dict` 等为 Surge/Shadowrocket 通用写法；若极个别旧版 Shadowrocket 报错，可统一替换为 `reject`。
 4. **`FINAL,DIRECT` 表示不接管代理**：想要科学上网，请把 `FINAL,DIRECT` 改成你的策略组/节点，或改用你自己的主配置 + 方式 B/C 叠加去广告。

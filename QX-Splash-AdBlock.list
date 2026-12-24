@@ -5,19 +5,18 @@
 #   - hwind2021/QuantumultX-AdBlock-CN  BlockHttpDNS.list  (阻断 HTTPDNS 绕过)
 #   - ddgksf2013/ddgksf2013  StartUpAds.conf  墨鱼去开屏2.0
 #   - DivineEngine 神机规则  Advertising.list  (经 HengLiu2282/DivineEngine 镜像)
-#   - privacy-protection-tools/anti-AD  → 运营商广告/统计域名（QX-Carrier-Ads.list）
 #   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告
 #   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）
-# UPDATED: 2026-12-23 (auto-sync)
+# UPDATED: 2026-12-24 (auto-sync)
 # POLICY: REJECT
-# HOST : 923
-# HOST-SUFFIX : 725
+# HOST : 929
+# HOST-SUFFIX : 704
 # HOST-KEYWORD : 34
 # IP-CIDR : 60
 # IP6-CIDR : 4
 # USER-AGENT : 1
-# TOTAL: 1747
-# DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 运营商广告 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。
+# TOTAL: 1732
+# DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。
 
 # ---------- HOST ----------
 HOST,adapi.inlcorp.com,REJECT
@@ -94,6 +93,7 @@ HOST,appnext-a.akamaihd.net,REJECT
 HOST,business-cdn.shouji.sogou.com,REJECT
 HOST,g.ousns.net,REJECT
 HOST,ggs.myzaker.com,REJECT
+HOST,ggx.cmvideo.cn,REJECT
 HOST,itad.linetv.tw,REJECT
 HOST,ma-adx.ctrip.com,REJECT
 HOST,mads.suning.com,REJECT
@@ -501,6 +501,7 @@ HOST,click.liftoff.io,REJECT
 HOST,click.oneplus.cn,REJECT
 HOST,click4.chinaliftoff.io,REJECT
 HOST,client-upload.cn-shanghai.log.aliyuncs.com,REJECT
+HOST,clog.miguvideo.com,REJECT
 HOST,cloooud.com,REJECT
 HOST,cn-api-sec.anythinktech.com,REJECT
 HOST,cn-api.anythinktech.com,REJECT
@@ -567,6 +568,8 @@ HOST,g2.ganjing.world,REJECT
 HOST,game.loveota.com,REJECT
 HOST,geo.yahoo.com,REJECT
 HOST,getui.cn,REJECT
+HOST,ggx01.miguvideo.com,REJECT
+HOST,ggx03.miguvideo.com,REJECT
 HOST,googletagservices-cn.com,REJECT
 HOST,grs.dbankcloud.com,REJECT
 HOST,grs.hicloud.com,REJECT
@@ -693,6 +696,7 @@ HOST,lookup.api.bsb.baidu.com,REJECT
 HOST,luimg.baidu.com,REJECT
 HOST,m-adnet.hiaiabc.com,REJECT
 HOST,m.ad.zhangyue.com,REJECT
+HOST,m1.ad.10010.com,REJECT
 HOST,mapi.m.jd.com,REJECT
 HOST,masdkv6.3g.qq.com,REJECT
 HOST,mazu.m.qq.com,REJECT
@@ -822,6 +826,7 @@ HOST,skdisplay.jd.com,REJECT
 HOST,sl.hpplay.cn,REJECT
 HOST,slb-p2p.vcloud.ks-live.com,REJECT
 HOST,smad.ms.zhangyue.net,REJECT
+HOST,smartad.10010.com,REJECT
 HOST,smetrics.samsung.com,REJECT
 HOST,sngmta.qq.com,REJECT
 HOST,ssapi.anythinktech.com,REJECT
@@ -1645,27 +1650,6 @@ HOST-SUFFIX,ubixioe.com,REJECT
 HOST-SUFFIX,vlion.cn,REJECT
 HOST-SUFFIX,yfanads.com,REJECT
 HOST-SUFFIX,zhangyuyidong.cn,REJECT
-HOST-SUFFIX,ggc.cmvideo.cn,REJECT
-HOST-SUFFIX,ggv.cmvideo.cn,REJECT
-HOST-SUFFIX,ggx.cmvideo.cn,REJECT
-HOST-SUFFIX,clog.miguvideo.com,REJECT
-HOST-SUFFIX,crystalapp.miguvideo.com,REJECT
-HOST-SUFFIX,ggx01.miguvideo.com,REJECT
-HOST-SUFFIX,ggx02.miguvideo.com,REJECT
-HOST-SUFFIX,ggx03.miguvideo.com,REJECT
-HOST-SUFFIX,ggx10.miguvideo.com,REJECT
-HOST-SUFFIX,ggxwb.miguvideo.com,REJECT
-HOST-SUFFIX,v.miguvideo.com,REJECT
-HOST-SUFFIX,sdc.10086.cn,REJECT
-HOST-SUFFIX,www.10086.cn.baidu.cdn.yiwk.com,REJECT
-HOST-SUFFIX,m1.ad.10010.com,REJECT
-HOST-SUFFIX,smartad.10010.com,REJECT
-HOST-SUFFIX,nishub1.10010.com,REJECT
-HOST-SUFFIX,cten10010.com,REJECT
-HOST-SUFFIX,webwebfenxi.189.cn,REJECT
-HOST-SUFFIX,analytics.tv189.cn,REJECT
-HOST-SUFFIX,wscdns.com,REJECT
-HOST-SUFFIX,wscdns.net,REJECT
 HOST-SUFFIX,shenshiads.com,REJECT
 HOST-SUFFIX,iyes.youku.com,REJECT
 HOST-SUFFIX,innoads.cn,REJECT

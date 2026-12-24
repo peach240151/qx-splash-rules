@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-24 移除运营商广告规则源
+
+- 删除 `QX-Carrier-Ads.list`（原 22 条运营商广告/统计 HOST-SUFFIX 规则，来自 anti-AD 与 wscdns）。
+- `scripts/build.py` 不再加载该文件，合并快照 `QX-Splash-AdBlock.list` / `shadowrocket/*` 随之移除其独有规则（其他上游仍命中的域名照常保留）。
+- `QX-Lazy-Global.conf` 的 `[filter_remote]` 移除 `运营商广告` 订阅项（原指向本仓库 `QX-Carrier-Ads.list`）。
+- 同步更新 `README.md`、`shadowrocket/README.md` 的规则来源说明。
+
 ## 2026-12-24 分流改进：`[filter_local]` 分层（国内直连 / 直连白名单 / 海外代理）
 
 - 两份懒人配置 `QX-Lazy-Global.conf` / `QX-Lazy-Global-Local.conf` 的 `[filter_local]` 从原来的「局域网 + `geoip, cn, direct` + `final, proxy`」升级为五层分流，由 `scripts/build.py` 的 `routing_local_rules()` 统一生成，`emit()` 同时刷新两份配置（CI 校验一致）：

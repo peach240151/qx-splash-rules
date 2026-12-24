@@ -1,7 +1,7 @@
 # QX-Splash-AdBlock · Shadowrocket 版
 # 由 QX 综合去开屏规则转换
-# 规则 1747 条（全 REJECT）｜URL 重写 653 条｜MITM 主机 459 个
-# UPDATED: 2026-12-23 · 详见 NOTICE.md / LICENSE
+# 规则 1732 条（全 REJECT）｜URL 重写 653 条｜MITM 主机 459 个
+# UPDATED: 2026-12-24 · 详见 NOTICE.md / LICENSE
 
 DOMAIN,adapi.inlcorp.com,REJECT
 DOMAIN,ads-sdk.is.com,REJECT
@@ -77,6 +77,7 @@ DOMAIN,appnext-a.akamaihd.net,REJECT
 DOMAIN,business-cdn.shouji.sogou.com,REJECT
 DOMAIN,g.ousns.net,REJECT
 DOMAIN,ggs.myzaker.com,REJECT
+DOMAIN,ggx.cmvideo.cn,REJECT
 DOMAIN,itad.linetv.tw,REJECT
 DOMAIN,ma-adx.ctrip.com,REJECT
 DOMAIN,mads.suning.com,REJECT
@@ -484,6 +485,7 @@ DOMAIN,click.liftoff.io,REJECT
 DOMAIN,click.oneplus.cn,REJECT
 DOMAIN,click4.chinaliftoff.io,REJECT
 DOMAIN,client-upload.cn-shanghai.log.aliyuncs.com,REJECT
+DOMAIN,clog.miguvideo.com,REJECT
 DOMAIN,cloooud.com,REJECT
 DOMAIN,cn-api-sec.anythinktech.com,REJECT
 DOMAIN,cn-api.anythinktech.com,REJECT
@@ -550,6 +552,8 @@ DOMAIN,g2.ganjing.world,REJECT
 DOMAIN,game.loveota.com,REJECT
 DOMAIN,geo.yahoo.com,REJECT
 DOMAIN,getui.cn,REJECT
+DOMAIN,ggx01.miguvideo.com,REJECT
+DOMAIN,ggx03.miguvideo.com,REJECT
 DOMAIN,googletagservices-cn.com,REJECT
 DOMAIN,grs.dbankcloud.com,REJECT
 DOMAIN,grs.hicloud.com,REJECT
@@ -676,6 +680,7 @@ DOMAIN,lookup.api.bsb.baidu.com,REJECT
 DOMAIN,luimg.baidu.com,REJECT
 DOMAIN,m-adnet.hiaiabc.com,REJECT
 DOMAIN,m.ad.zhangyue.com,REJECT
+DOMAIN,m1.ad.10010.com,REJECT
 DOMAIN,mapi.m.jd.com,REJECT
 DOMAIN,masdkv6.3g.qq.com,REJECT
 DOMAIN,mazu.m.qq.com,REJECT
@@ -805,6 +810,7 @@ DOMAIN,skdisplay.jd.com,REJECT
 DOMAIN,sl.hpplay.cn,REJECT
 DOMAIN,slb-p2p.vcloud.ks-live.com,REJECT
 DOMAIN,smad.ms.zhangyue.net,REJECT
+DOMAIN,smartad.10010.com,REJECT
 DOMAIN,smetrics.samsung.com,REJECT
 DOMAIN,sngmta.qq.com,REJECT
 DOMAIN,ssapi.anythinktech.com,REJECT
@@ -1626,27 +1632,6 @@ DOMAIN-SUFFIX,ubixioe.com,REJECT
 DOMAIN-SUFFIX,vlion.cn,REJECT
 DOMAIN-SUFFIX,yfanads.com,REJECT
 DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
-DOMAIN-SUFFIX,ggc.cmvideo.cn,REJECT
-DOMAIN-SUFFIX,ggv.cmvideo.cn,REJECT
-DOMAIN-SUFFIX,ggx.cmvideo.cn,REJECT
-DOMAIN-SUFFIX,clog.miguvideo.com,REJECT
-DOMAIN-SUFFIX,crystalapp.miguvideo.com,REJECT
-DOMAIN-SUFFIX,ggx01.miguvideo.com,REJECT
-DOMAIN-SUFFIX,ggx02.miguvideo.com,REJECT
-DOMAIN-SUFFIX,ggx03.miguvideo.com,REJECT
-DOMAIN-SUFFIX,ggx10.miguvideo.com,REJECT
-DOMAIN-SUFFIX,ggxwb.miguvideo.com,REJECT
-DOMAIN-SUFFIX,v.miguvideo.com,REJECT
-DOMAIN-SUFFIX,sdc.10086.cn,REJECT
-DOMAIN-SUFFIX,www.10086.cn.baidu.cdn.yiwk.com,REJECT
-DOMAIN-SUFFIX,m1.ad.10010.com,REJECT
-DOMAIN-SUFFIX,smartad.10010.com,REJECT
-DOMAIN-SUFFIX,nishub1.10010.com,REJECT
-DOMAIN-SUFFIX,cten10010.com,REJECT
-DOMAIN-SUFFIX,webwebfenxi.189.cn,REJECT
-DOMAIN-SUFFIX,analytics.tv189.cn,REJECT
-DOMAIN-SUFFIX,wscdns.com,REJECT
-DOMAIN-SUFFIX,wscdns.net,REJECT
 DOMAIN-SUFFIX,shenshiads.com,REJECT
 DOMAIN-SUFFIX,iyes.youku.com,REJECT
 DOMAIN-SUFFIX,innoads.cn,REJECT
