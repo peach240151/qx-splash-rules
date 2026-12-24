@@ -8,14 +8,17 @@
 
 | 文件 | 用途 |
 |---|---|
-| `Shadowrocket-AdBlock.conf` | **完整配置**。含 `[General]` / `[Rule]` / `[URL Rewrite]` / `[MITM]`，默认 `FINAL,DIRECT`（纯去广告，不接管代理）。适合直接导入、开箱即用。 |
-| `Shadowrocket-AdBlock.list` | **纯规则集**（1732 条，Surge/Shadowrocket 规则格式，全部 `REJECT`）。用于远程 `RULE-SET` 订阅，或并入你自己已有的配置。 |
+| `Shadowrocket-Global.conf` | **分组完整版**（推荐）。含加密 DNS、8 个独立服务策略组、`RULE-SET` 去广告、URL 重写与 MITM，`FINAL,Proxy`。 |
+| `Shadowrocket-Lite.conf` | **分组轻量版**。含加密 DNS、8 个独立服务策略组、`RULE-SET` 去广告，无重写与 MITM，不解密流量。 |
+| `Shadowrocket-AdBlock.conf` | **纯去广告完整配置**。含 `[General]` / `[Rule]` / `[URL Rewrite]` / `[MITM]`，默认 `FINAL,DIRECT`（不接管代理）。 |
+| `Shadowrocket-AdBlock.list` | **纯规则集**（1732 条，Surge/Shadowrocket 规则格式，全部 `REJECT`，IPv6 使用标准 `IP-CIDR6`）。用于远程 `RULE-SET` 订阅。 |
+| `Shadowrocket-AdBlock.module` | **去开屏模块**。仅含 URL 重写与 MITM（`%APPEND%` 合并，不覆盖已有主机名），适合已有自用配置的用户。 |
 
 ## 导入方式
 
 ### 方式 A：直接导入完整配置（最省事）
 1. Shadowrocket → 底部「配置」→ 右上角 `+` → 「从 URL 下载」或「从文件导入」。
-2. 填：`https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.conf`
+2. 填分组完整版 `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Global.conf`（轻量版换为 `Shadowrocket-Lite.conf`，纯去广告版换为 `Shadowrocket-AdBlock.conf`）。
 3. 选中该配置 → 设为活动配置。
 4. 想「秒跳过」广告：首页 → 设置 → **MITM** → 开启 → 生成/安装证书 → 到 iOS「设置 → 通用 → 关于本机 → 证书信任设置」里信任该证书。
 
@@ -26,8 +29,8 @@ RULE-SET,https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shad
 ```
 或把 `Shadowrocket-AdBlock.list` 里的规则行直接粘贴进 `[Rule]`。
 
-### 方式 C：只加重写（已有配置不动）
-打开 `Shadowrocket-AdBlock.conf`，把里面 `[URL Rewrite]` 与 `[MITM]` 两段内容合并进你现有配置的同名段落后保存、重载。
+### 方式 C：导入去开屏模块（推荐给已有配置）
+Shadowrocket → 底部「配置」→「模块」→ 右上角 `+` → 填入 `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.module`（使用 `%APPEND%` 合并主机名，不会覆盖你原有的 MITM 列表）。
 
 ## 重要注意事项
 
@@ -36,7 +39,7 @@ RULE-SET,https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shad
 3. **动作沿用 Surge 语法**：`reject` / `reject-200` / `reject-img` / `reject-dict` 等为 Surge/Shadowrocket 通用写法；若极个别旧版 Shadowrocket 报错，可统一替换为 `reject`。
 4. **`FINAL,DIRECT` 表示不接管代理**：想要科学上网，请把 `FINAL,DIRECT` 改成你的策略组/节点，或改用你自己的主配置 + 方式 B/C 叠加去广告。
 5. **安全性**：MITM 会解密这些域名的流量；已剔除银行/政务/医疗/支付/证券/邮箱/SSO/网盘等敏感域名（见 `NOTICE.md`）。
-6. **自动更新**：这两个文件由 GitHub Actions 每天 04:00（UTC+8）跟随上游重建并提交，重新导入即可拿到最新版。
+6. **自动更新**：`shadowrocket/` 下所有文件均由 GitHub Actions 每天 04:00（UTC+8）跟随上游重建并提交。`Shadowrocket-Global.conf` 与 `Shadowrocket-Lite.conf` 通过 `RULE-SET` 自动拉取最新去广告规则。
 7. **授权**：规则数据版权归各上游作者，详见仓库根目录 `NOTICE.md` 与 `LICENSE`。墨鱼原项目禁止公众号/自媒体转载。
 
 ## 与 QX 版的字段映射
@@ -47,6 +50,6 @@ RULE-SET,https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shad
 | `HOST-SUFFIX,example.com,REJECT` | `DOMAIN-SUFFIX,example.com,REJECT` |
 | `HOST-KEYWORD,ads,REJECT` | `DOMAIN-KEYWORD,ads,REJECT` |
 | `IP-CIDR,1.2.3.0/24,REJECT` | `IP-CIDR,1.2.3.0/24,REJECT,no-resolve` |
-| `IP6-CIDR,...,REJECT` | `IP6-CIDR,...,REJECT,no-resolve` |
+| `IP6-CIDR,...,REJECT` | `IP-CIDR6,...,REJECT,no-resolve` |
 | `[rewrite_local]` + `pattern url reject` | `[URL Rewrite]` + `pattern - reject`（Surge/Shadowrocket 原生语法） |
 | `[mitm] hostname = ...` | `[MITM] hostname = ...` |

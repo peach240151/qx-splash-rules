@@ -9,6 +9,8 @@ req_files = [
     'QX-Splash-AdBlock.list', 'QX-Splash-Rewrite.conf', 'QX-MITM-Hosts.conf',
     'QX-Lazy-Global-Local.conf',
     'shadowrocket/Shadowrocket-AdBlock.conf', 'shadowrocket/Shadowrocket-AdBlock.list',
+    'shadowrocket/Shadowrocket-AdBlock.module', 'shadowrocket/Shadowrocket-Global.conf',
+    'shadowrocket/Shadowrocket-Lite.conf',
 ]
 for f in req_files:
     if not os.path.exists(f) or os.path.getsize(f) < 200:
@@ -31,6 +33,8 @@ for i, raw in enumerate(open('shadowrocket/Shadowrocket-AdBlock.conf', encoding=
         continue
     if bad_qx_act.search(s):
         errs.append(f'Shadowrocket-AdBlock.conf:{i} QX-only action leaked: {s[:80]}')
+    if s.startswith('IP6-CIDR,'):
+        errs.append(f'Shadowrocket-AdBlock.conf:{i} must use IP-CIDR6 instead of IP6-CIDR: {s[:80]}')
     if sec == '[Rule]' and not s.startswith('FINAL,'):
         sr_rule_count += 1
     elif sec == '[URL Rewrite]':
@@ -45,6 +49,37 @@ for i, raw in enumerate(open('shadowrocket/Shadowrocket-AdBlock.conf', encoding=
                 errs.append(f'Shadowrocket-AdBlock.conf:{i} invalid regex: {e}')
     elif sec == '[MITM]' and s.lower().startswith('hostname'):
         sr_mitm_hosts = [h.strip() for h in s.split('=', 1)[1].split(',') if h.strip()]
+
+# 2b) Shadowrocket 衍生文件一致性（IP-CIDR6、module、Global/Lite）
+sr_list_lines = [l.strip() for l in open('shadowrocket/Shadowrocket-AdBlock.list', encoding='utf-8')
+                 if l.strip() and not l.strip().startswith('#')]
+if any(l.startswith('IP6-CIDR,') for l in sr_list_lines):
+    errs.append('Shadowrocket-AdBlock.list must use IP-CIDR6 instead of IP6-CIDR')
+if len(sr_list_lines) != sr_rule_count:
+    errs.append(f'Shadowrocket list/conf rule count mismatch ({len(sr_list_lines)} vs {sr_rule_count})')
+
+sr_mod = Path('shadowrocket/Shadowrocket-AdBlock.module').read_text(encoding='utf-8')
+if not sr_mod.startswith('#!name=') or 'hostname = %APPEND% ' not in sr_mod:
+    errs.append('Shadowrocket-AdBlock.module missing #!name or %APPEND% hostname')
+if bad_qx_act.search(sr_mod):
+    errs.append('Shadowrocket-AdBlock.module leaked QX-only action')
+
+for sr_name, need_mitm in [('shadowrocket/Shadowrocket-Global.conf', True),
+                           ('shadowrocket/Shadowrocket-Lite.conf', False)]:
+    txt = Path(sr_name).read_text(encoding='utf-8')
+    if 'IP6-CIDR,' in txt:
+        errs.append(f'{sr_name} must use IP-CIDR6 instead of IP6-CIDR')
+    if bad_qx_act.search(txt):
+        errs.append(f'{sr_name} leaked QX-only action')
+    if ('[MITM]' in txt) != need_mitm or ('[URL Rewrite]' in txt) != need_mitm:
+        errs.append(f'{sr_name} MITM/Rewrite section mismatch')
+    if 'RULE-SET,' + build.SELF_RAW + '/shadowrocket/Shadowrocket-AdBlock.list,REJECT' not in txt:
+        errs.append(f'{sr_name} missing AdBlock RULE-SET')
+    if 'FINAL,Proxy' not in txt:
+        errs.append(f'{sr_name} missing FINAL,Proxy')
+    groups = set(re.findall(r'^([A-Za-z]+)\s*=\s*select,', txt, re.M))
+    if not ({'Proxy', *build.LAZY_GROUPS} <= groups):
+        errs.append(f'{sr_name} missing service proxy groups: {sorted(({"Proxy", *build.LAZY_GROUPS}) - groups)}')
 
 # 3) QX 重写: 正则合法、无坏字符类、无 offtopic 泄漏、JS 镜像完整无孤儿
 badcls = re.compile(r'\[[^]]*\\[wdsWDS]-\.')

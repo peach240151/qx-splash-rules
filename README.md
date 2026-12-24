@@ -64,8 +64,11 @@
 
 | 文件 | 用途 |
 |---|---|
-| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.conf` | 完整配置，直接导入（含 `[General]`/`[Rule]`/`[URL Rewrite]`/`[MITM]`，`FINAL,DIRECT` 纯去广告） |
-| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.list` | 规则集，用于 `RULE-SET` 远程订阅 |
+| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Global.conf` | 分组完整版（加密 DNS + 8 个服务策略组 + 去广告重写 + MITM） |
+| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Lite.conf` | 分组轻量版（加密 DNS + 8 个服务策略组 + 规则拦截，无 MITM） |
+| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.module` | 去开屏模块（仅重写 + `%APPEND%` MITM，适合叠加到已有配置） |
+| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.conf` | 纯去广告完整配置（`FINAL,DIRECT`，不接管代理） |
+| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.list` | 规则集（`IP-CIDR6` 标准语法），用于 `RULE-SET` 远程订阅 |
 
 导入步骤与注意事项见 [shadowrocket/README.md](shadowrocket/README.md)。
 

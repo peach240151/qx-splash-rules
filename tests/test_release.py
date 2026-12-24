@@ -112,3 +112,25 @@ class ReleaseTests(unittest.TestCase):
                                  ('icloud.com', 'Apple'), ('steamcommunity.com', 'Games')]:
             policy = next(p for _, h, p in rules if domain == h or domain.endswith('.' + h))
             self.assertEqual(policy, expected, domain)
+
+    def test_shadowrocket_outputs(self):
+        sr_list = Path('shadowrocket/Shadowrocket-AdBlock.list').read_text(encoding='utf-8')
+        self.assertNotIn('IP6-CIDR,', sr_list)
+        self.assertIn('IP-CIDR6,', sr_list)
+        mod = Path('shadowrocket/Shadowrocket-AdBlock.module').read_text(encoding='utf-8')
+        self.assertTrue(mod.startswith('#!name='))
+        self.assertIn('hostname = %APPEND% ', mod)
+        for name, with_mitm in [('Shadowrocket-Global.conf', True), ('Shadowrocket-Lite.conf', False)]:
+            text = Path('shadowrocket', name).read_text(encoding='utf-8')
+            self.assertNotIn('IP6-CIDR,', text)
+            self.assertIn('IP-CIDR6,', text)
+            self.assertIn('dns-server = https://', text)
+            self.assertEqual('[MITM]' in text, with_mitm)
+            self.assertEqual('[URL Rewrite]' in text, with_mitm)
+            rules = [l.split(',') for l in text.splitlines() if l.startswith('DOMAIN-SUFFIX,')]
+            for domain, expected in [('gemini.google.com', 'AI'), ('dl.google.com', 'Downloads'),
+                                     ('www.google.com', 'Overseas'), ('youtube.com', 'Media'),
+                                     ('github.com', 'Dev'), ('t.me', 'Telegram'),
+                                     ('icloud.com', 'Apple'), ('steamcommunity.com', 'Games')]:
+                policy = next(p for _, h, p in rules if domain == h or domain.endswith('.' + h))
+                self.assertEqual(policy, expected, f'{name}:{domain}')

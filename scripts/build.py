@@ -1270,6 +1270,116 @@ def advanced_profiles(list_txt):
     return files
 
 
+SR_SKIP_PROXY = (
+    '127.0.0.1, 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, '
+    '192.168.0.0/16, 224.0.0.0/4, ::1/128, fc00::/7, fe80::/10, '
+    'localhost, *.local, *.lan, *.home.arpa, *.localdomain'
+)
+SR_DNS_LINES = (
+    'dns-server = https://dns.alidns.com/dns-query, https://doh.pub/dns-query',
+    'fallback-dns-server = 223.5.5.5, 119.29.29.29, system',
+)
+
+
+def render_shadowrocket_files(sr_rules, rw_lines, sr_keep_hosts, today, list_txt):
+    sr_mh = len(sr_keep_hosts)
+    hosts_csv = ', '.join(sr_keep_hosts)
+    general = ['[General]', 'bypass-system = true', 'skip-proxy = ' + SR_SKIP_PROXY, *SR_DNS_LINES]
+
+    adblock_conf = '\n'.join([
+        '# QX-Splash-AdBlock · Shadowrocket 完整配置',
+        '# 导入：Shadowrocket → 配置文件 → 添加 → 从文件/URL 导入',
+        '# 规则 %d 条 + URL 重写 %d 条 + MITM %d 个主机' % (len(sr_rules), len(rw_lines), sr_mh),
+        '# 默认 FINAL,DIRECT（纯去广告、不接管代理）。',
+        '# UPDATED: %s' % today,
+        '',
+        *general,
+        '',
+        '[Rule]',
+        *sr_rules,
+        'FINAL,DIRECT',
+        '',
+        '[URL Rewrite]',
+        *rw_lines,
+        '',
+        '[MITM]',
+        'hostname = ' + hosts_csv,
+    ]) + '\n'
+
+    module_txt = '\n'.join([
+        '#!name=QX-Splash-AdBlock 去开屏模块',
+        '#!desc=仅包含 Shadowrocket 原生 URL 重写（%d 条）与 MITM 主机名（%d 个，使用 %%APPEND%% 合并，不覆盖已有主机名）。' % (len(rw_lines), sr_mh),
+        '#!system=ios',
+        '',
+        '[URL Rewrite]',
+        *rw_lines,
+        '',
+        '[MITM]',
+        'hostname = %APPEND% ' + hosts_csv,
+    ]) + '\n'
+
+    blocked = {value.lower() for kind, value in parse_filter(list_txt) if kind == 'HOST-SUFFIX'}
+    sr_services = [
+        'DOMAIN-SUFFIX,%s,%s' % (h, 'DIRECT' if p == 'direct' else p)
+        for h, p in service_routes()
+        if not any(h == d or h.endswith('.' + d) for d in blocked)
+    ]
+    sr_lan = (
+        ['DOMAIN-SUFFIX,%s,DIRECT' % d for d in LAN_DOMAINS]
+        + ['IP-CIDR,%s,DIRECT,no-resolve' % c for c in LAN_CIDRS]
+        + ['IP-CIDR6,%s,DIRECT,no-resolve' % c for c in LAN6_CIDRS]
+    )
+    proxy_groups = [
+        '[Proxy Group]',
+        '# 导入后可在 Shadowrocket 节点列表中为 Proxy 及各服务组选择实际节点',
+        'Proxy = select, DIRECT',
+        'AI = select, Proxy, DIRECT',
+        'Apple = select, DIRECT, Proxy',
+        'Media = select, Proxy, DIRECT',
+        'Telegram = select, Proxy, DIRECT',
+        'Dev = select, Proxy, DIRECT',
+        'Games = select, DIRECT, Proxy',
+        'Downloads = select, DIRECT, Proxy',
+        'Overseas = select, Proxy, DIRECT',
+        '# 可选自动测速（将节点名加入分组后取消注释，并在上方策略组中追加 Fastest）',
+        '# Fastest = url-test, url=http://www.gstatic.com/generate_204, interval=600, tolerance=50',
+    ]
+    rule_set_line = 'RULE-SET,' + SELF_RAW + '/shadowrocket/Shadowrocket-AdBlock.list,REJECT'
+    routing_rules = [
+        '[Rule]',
+        rule_set_line,
+        '# 独立服务分流（具体子域优先于父域）',
+        *sr_services,
+        '# 局域网直连',
+        *sr_lan,
+        'GEOIP,CN,DIRECT',
+        'FINAL,Proxy',
+    ]
+
+    files = {
+        'Shadowrocket-AdBlock.conf': adblock_conf,
+        'Shadowrocket-AdBlock.module': module_txt,
+    }
+    for name, desc, with_rewrite in [
+        ('Shadowrocket-Global.conf', '分组代理 + 去广告重写 + MITM（完整版）', True),
+        ('Shadowrocket-Lite.conf', '分组代理 + 规则拦截（轻量版，无重写/MITM）', False),
+    ]:
+        lines = [
+            '# Shadowrocket-%s | %s' % (name.split('-', 1)[1].split('.', 1)[0], desc),
+            '# UPDATED: %s' % today,
+            '',
+            *general,
+            '',
+            *proxy_groups,
+            '',
+            *routing_rules,
+        ]
+        if with_rewrite:
+            lines += ['', '[URL Rewrite]', *rw_lines, '', '[MITM]', 'hostname = ' + hosts_csv]
+        files[name] = '\n'.join(lines) + '\n'
+    return files
+
+
 def emit(r):
     c = r['counts']; total = r['total']; today = r['today']
     changed = []
@@ -1372,14 +1482,15 @@ def emit(r):
         changed.append('QX-Lazy-Global.conf')
 
     # ---------- Shadowrocket ----------
-    conv = {'HOST': 'DOMAIN', 'HOST-SUFFIX': 'DOMAIN-SUFFIX', 'HOST-KEYWORD': 'DOMAIN-KEYWORD', 'USER-AGENT': 'USER-AGENT'}
+    conv = {'HOST': 'DOMAIN', 'HOST-SUFFIX': 'DOMAIN-SUFFIX', 'HOST-KEYWORD': 'DOMAIN-KEYWORD',
+            'USER-AGENT': 'USER-AGENT', 'IP-CIDR': 'IP-CIDR', 'IP6-CIDR': 'IP-CIDR6'}
     sr_rules = []
     for t in ['HOST', 'HOST-SUFFIX', 'HOST-KEYWORD', 'USER-AGENT', 'IP-CIDR', 'IP6-CIDR']:
         for v in r['buckets'][t]:
-            if t in conv:
-                sr_rules.append('%s,%s,REJECT' % (conv[t], v))
+            if t in ('IP-CIDR', 'IP6-CIDR'):
+                sr_rules.append('%s,%s,REJECT,no-resolve' % (conv[t], v))
             else:
-                sr_rules.append('%s,%s,REJECT,no-resolve' % (t, v))
+                sr_rules.append('%s,%s,REJECT' % (conv[t], v))
     # rewrite: 只保留 Shadowrocket 原生支持的 reject* 动作（白名单过滤），并转为原生 "<pattern> - <action>" 语法
     rw_lines = []
     sr_pats = []
@@ -1418,18 +1529,9 @@ def emit(r):
         os.remove(_stale2)
         changed.append('shadowrocket/Shadowrocket-Rewrite.conf (removed)')
 
-    conf = ('# QX-Splash-AdBlock · Shadowrocket 完整配置\n'
-            '# 导入：Shadowrocket → 配置文件 → 添加 → 从文件/URL 导入\n'
-            '# 规则 %d 条 + URL 重写 %d 条 + MITM %d 个主机\n' % (len(sr_rules), len(rw_lines), sr_mh) +
-            '# 默认 FINAL,DIRECT（纯去广告、不接管代理）。\n'
-            '# UPDATED: %s\n\n' % today +
-            '[General]\nbypass-system = true\n'
-            'skip-proxy = 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 172.20.0.0/14, localhost, *.local\n'
-            'dns-server = system, 223.5.5.5, 119.29.29.29, 180.184.1.1\n\n'
-            '[Rule]\n' + '\n'.join(sr_rules) + '\nFINAL,DIRECT\n\n'
-            '[URL Rewrite]\n' + '\n'.join(rw_lines) + '\n\n[MITM]\nhostname = ' + hosts_csv + '\n')
-    if write_if_changed(os.path.join(sob, 'Shadowrocket-AdBlock.conf'), conf):
-        changed.append('shadowrocket/Shadowrocket-AdBlock.conf')
+    for filename, data in render_shadowrocket_files(sr_rules, rw_lines, sr_keep_hosts, today, list_txt).items():
+        if write_if_changed(os.path.join(sob, filename), data):
+            changed.append('shadowrocket/' + filename)
 
     update_readme(r, changed, sr_rule_count=len(sr_rules), sr_rw_count=len(rw_lines), sr_skipped=sr_skipped)
     update_shadowrocket_readme(r, changed, sr_rule_count=len(sr_rules), sr_rw_count=len(rw_lines), sr_skipped=sr_skipped, sr_mh=sr_mh)

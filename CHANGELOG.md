@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-24 Shadowrocket 优化
+
+- 修复 `Shadowrocket-AdBlock.list` 与 `Shadowrocket-AdBlock.conf` 中 IPv6 规则误用 QX 语法 `IP6-CIDR` 的问题，统一改为 Shadowrocket/Surge 标准的 `IP-CIDR6`。
+- 升级 Shadowrocket `[General]` 配置，启用加密 DNS（阿里/腾讯 DoH）与回退 DNS，补齐局域网与 IPv6 `skip-proxy` 网段并移除冗余子网 `172.20.0.0/14`。
+- 新增 `shadowrocket/Shadowrocket-Global.conf`（分组完整版）、`shadowrocket/Shadowrocket-Lite.conf`（分组轻量版）与 `shadowrocket/Shadowrocket-AdBlock.module`（`%APPEND%` 去开屏模块）。
+- 同步扩充 `scripts/validate.py`、`tests/test_release.py` 与文档。
+
 ## 2026-12-24 原版懒人配置新增独立策略组
 
 - 两份懒人配置共用八个服务组，保留 proxy 兜底。原版新增 QX-Lazy-Services.list，三订阅版内联服务规则。
