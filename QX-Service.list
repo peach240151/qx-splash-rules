@@ -285,6 +285,7 @@ HOST,ad.iot.360.cn,REJECT
 HOST,ad.jia.360.cn,REJECT
 HOST,ad.life.360.cn,REJECT
 HOST,ad.maoyan.com,REJECT
+HOST,ad.nbxskeji.com,REJECT
 HOST,ad.player.baidu.com,REJECT
 HOST,ad.qq.com,REJECT
 HOST,ad.richmob.cn,REJECT
@@ -533,7 +534,6 @@ HOST,events-drcn.op.dbankcloud.cn,REJECT
 HOST,events.reddit.com,REJECT
 HOST,events.redditmedia.com,REJECT
 HOST,eventv1.leidong.rayenergytech.com,REJECT
-HOST,fancyapi.com,REJECT
 HOST,fclog.baidu.com,REJECT
 HOST,feed-image.baidu.com,REJECT
 HOST,file.daihuo.qq.com,REJECT
@@ -543,7 +543,6 @@ HOST,fp-it.fengkongcloud.com,REJECT
 HOST,fxgate.baidu.com,REJECT
 HOST,g-adnet.hiaiabc.com,REJECT
 HOST,g-staic.ganjingworld.com,REJECT
-HOST,g.fancyapi.com,REJECT
 HOST,g2.ganjing.world,REJECT
 HOST,game.loveota.com,REJECT
 HOST,geo.yahoo.com,REJECT
@@ -622,11 +621,9 @@ HOST,ks-p2p.pull.yximgs.com,REJECT
 HOST,ks.ferlytc.com,REJECT
 HOST,ks.pull.yximgs.com,REJECT
 HOST,kwpush.kuwo.cn,REJECT
-HOST,l6.fancyapi.com,REJECT
 HOST,launcher.smart-tv.cn,REJECT
 HOST,launcherimg.smart-tv.cn,REJECT
 HOST,lf-event-manager.oceanengine.com,REJECT
-HOST,lftxali.fancyapi.com,REJECT
 HOST,litchiads.com,REJECT
 HOST,live-api.hktvmall.com,REJECT
 HOST,liveats-vod.video.ptqy.gitv.tv,REJECT
@@ -751,6 +748,7 @@ HOST,qqdata.ab.qq.com,REJECT
 HOST,recmd-cmp.hismarttv.com,REJECT
 HOST,recommend-drcn.hms.dbankcloud.cn,REJECT
 HOST,report.dxunion.cn,REJECT
+HOST,report.shunchangzhixing.com,REJECT
 HOST,report.tencentmusic.com,REJECT
 HOST,report.tv.kohesport.qq.com,REJECT
 HOST,resolve.umeng.com,REJECT
@@ -769,6 +767,7 @@ HOST,samsungads.com,REJECT
 HOST,saxysec.com,REJECT
 HOST,scs.openspeech.cn,REJECT
 HOST,sdk-ab-config.qquanquan.com,REJECT
+HOST,sdk-adx.shanghailingye.cn,REJECT
 HOST,sdk-cache.video.ptqy.gitv.tv,REJECT
 HOST,sdk-track.66mobi.com,REJECT
 HOST,sdk.1rtb.net,REJECT
@@ -828,7 +827,6 @@ HOST,szbdyd.com,REJECT
 HOST,t-adx.52qumao.com,REJECT
 HOST,t-dsp.pinduoduo.com,REJECT
 HOST,t002.ottcn.com,REJECT
-HOST,t2.fancyapi.com,REJECT
 HOST,target.ads.jihuoniao.com,REJECT
 HOST,tdc.qq.com,REJECT
 HOST,tdsdk.cpatrk.net,REJECT
@@ -837,6 +835,7 @@ HOST,tj.b.qq.com,REJECT
 HOST,tj.video.qq.com,REJECT
 HOST,tk.anythinktech.com,REJECT
 HOST,tk.statisticslinks.com,REJECT
+HOST,tm.sigmob.cn,REJECT
 HOST,tmead.y.qq.com,REJECT
 HOST,tmeadcomm.y.qq.com,REJECT
 HOST,tmfmazu-wangka.m.qq.com,REJECT
@@ -855,6 +854,7 @@ HOST,tracker.gitee.com,REJECT
 HOST,tracking-adnet.vivo.com.cn,REJECT
 HOST,tracking.miui.com,REJECT
 HOST,tracking.rus.miui.com,REJECT
+HOST,tstatic.66mobi.com,REJECT
 HOST,tuiguang.meitu.com,REJECT
 HOST,tvapp.hpplay.cn,REJECT
 HOST,tvuser-ch.cedock.com,REJECT
@@ -868,6 +868,7 @@ HOST,udc.yahoo.com,REJECT
 HOST,udcm.yahoo.com,REJECT
 HOST,uedas.qidian.com,REJECT
 HOST,uhabo.com,REJECT
+HOST,ulog-sdk.ksapisrv.com,REJECT
 HOST,ulogs.umeng.com,REJECT
 HOST,ulogs.umengcloud.com,REJECT
 HOST,umengacs.m.taobao.com,REJECT
@@ -875,6 +876,7 @@ HOST,umengjmacs.m.taobao.com,REJECT
 HOST,umini.shujupie.com,REJECT
 HOST,union-mlog.bigda.com,REJECT
 HOST,union-record.oss-cn-zhangjiakou.aliyuncs.com,REJECT
+HOST,union.eff.qq.com,REJECT
 HOST,upc.zztfly.com,REJECT
 HOST,update.avlyun.sec.miui.com,REJECT
 HOST,update.lejiao.tv,REJECT
@@ -1624,6 +1626,7 @@ HOST-SUFFIX,adintl.cn,REJECT
 HOST-SUFFIX,adsmoloco.com,REJECT
 HOST-SUFFIX,adx.adwangmai.com,REJECT
 HOST-SUFFIX,data.hicloud.com,REJECT
+HOST-SUFFIX,fancyapi.com,REJECT
 HOST-SUFFIX,ubixioe.com,REJECT
 HOST-SUFFIX,vlion.cn,REJECT
 HOST-SUFFIX,yfanads.com,REJECT
