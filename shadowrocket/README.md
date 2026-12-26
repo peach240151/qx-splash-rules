@@ -2,17 +2,23 @@
 
 由本仓库的 QX 综合去开屏规则（hwind2021 + 墨鱼去开屏2.0 + 神机/DivineEngine + 番茄小说 + AWAvenue）转换而来的 **Shadowrocket 原生格式**。
 
-规模：规则 **1732** 条｜URL 重写 **653** 条｜MITM 主机 **459** 个。
+规模：规则 **1732** 条｜URL 重写 **644** 条｜MITM 主机 **468** 个。
 
 ## 文件说明
 
 | 文件 | 用途 |
 |---|---|
-| `Shadowrocket-Global.conf` | **分组完整版**（推荐）。含加密 DNS、8 个独立服务策略组、`RULE-SET` 去广告、URL 重写与 MITM，`FINAL,Proxy`。 |
+| `Shadowrocket-Global.conf` | **分组完整版**（推荐）。含加密 DNS、8 个独立服务策略组、`RULE-SET` 去广告、URL 重写与 MITM，`FINAL,Gateway`。 |
 | `Shadowrocket-Lite.conf` | **分组轻量版**。含加密 DNS、8 个独立服务策略组、`RULE-SET` 去广告，无重写与 MITM，不解密流量。 |
 | `Shadowrocket-AdBlock.conf` | **纯去广告完整配置**。含 `[General]` / `[Rule]` / `[URL Rewrite]` / `[MITM]`，默认 `FINAL,DIRECT`（不接管代理）。 |
 | `Shadowrocket-AdBlock.list` | **纯规则集**（1732 条，Surge/Shadowrocket 规则格式，全部 `REJECT`，IPv6 使用标准 `IP-CIDR6`）。用于远程 `RULE-SET` 订阅。 |
 | `Shadowrocket-AdBlock.module` | **去开屏模块**。仅含 URL 重写与 MITM（`%APPEND%` 合并，不覆盖已有主机名），适合已有自用配置的用户。 |
+
+## 分组选节点
+
+先添加节点并将全局路由设为「配置」。分组版的 Gateway 默认选 PROXY（首页当前节点），也可以改用手选 Manual、自动测速 Fastest、故障切换 Failover 或地区组。AI 选择 AINodes、Media 选择 MediaNodes 后可分别指定不同节点。地区组按节点名称匹配，未匹配时使用手选。Apple、Games、Downloads 默认直连。
+
+配置启用 IPv6 但不优先使用。加密 DNS 不可用时会回退到普通 DNS。更新订阅列表仅更新拦截规则，修改组和内联重写需要更新配置。
 
 ## 导入方式
 
@@ -34,8 +40,8 @@ Shadowrocket → 底部「配置」→「模块」→ 右上角 `+` → 填入 `
 
 ## 重要注意事项
 
-1. **653 条 URL 重写需要 MITM**：不开启 MITM 并信任证书，重写（`- reject*`）不会生效；此时只有分流规则（1732 条 `REJECT`）起作用。
-2. **QX 专用动作已剔除，MITM 同步收拢**：QX 才支持的 `script-*` / `response-body` / `response-header` / `jsonjq-*` / `request-body` 等动作，Shadowrocket 不兼容，构建时按**白名单**（`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`）过滤并转为原生 `<pattern> - <action>` 语法，已剔除 **32** 条，其余 **653** 条重写正常；`[MITM]` 仅保留这些重写实际需要的 HTTPS 主机，不再为已剔除的 QX 脚本多做 TLS 解密。
+1. **HTTPS 重写**需要开启 MITM 并信任证书。明文 HTTP 重写不需要证书，Lite 无重写。
+2. **QX 专用动作已剔除，MITM 同步收拢**：QX 才支持的 `script-*` / `response-body` / `response-header` / `jsonjq-*` / `request-body` 等动作，Shadowrocket 不兼容，构建时按**白名单**（`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`）过滤并转为原生 `<pattern> - <action>` 语法，已剔除 **32** 条，其余 **644** 条重写正常；`[MITM]` 仅保留这些重写实际需要的 HTTPS 主机，不再为已剔除的 QX 脚本多做 TLS 解密。
 3. **动作沿用 Surge 语法**：`reject` / `reject-200` / `reject-img` / `reject-dict` 等为 Surge/Shadowrocket 通用写法；若极个别旧版 Shadowrocket 报错，可统一替换为 `reject`。
 4. **`FINAL,DIRECT` 表示不接管代理**：想要科学上网，请把 `FINAL,DIRECT` 改成你的策略组/节点，或改用你自己的主配置 + 方式 B/C 叠加去广告。
 5. **安全性**：MITM 会解密这些域名的流量；已剔除银行/政务/医疗/支付/证券/邮箱/SSO/网盘等敏感域名（见 `NOTICE.md`）。

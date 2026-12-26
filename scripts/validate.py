@@ -75,11 +75,11 @@ for sr_name, need_mitm in [('shadowrocket/Shadowrocket-Global.conf', True),
         errs.append(f'{sr_name} MITM/Rewrite section mismatch')
     if 'RULE-SET,' + build.SELF_RAW + '/shadowrocket/Shadowrocket-AdBlock.list,REJECT' not in txt:
         errs.append(f'{sr_name} missing AdBlock RULE-SET')
-    if 'FINAL,Proxy' not in txt:
-        errs.append(f'{sr_name} missing FINAL,Proxy')
+    if 'FINAL,Gateway' not in txt:
+        errs.append(f'{sr_name} missing FINAL,Gateway')
     groups = set(re.findall(r'^([A-Za-z]+)\s*=\s*select,', txt, re.M))
-    if not ({'Proxy', *build.LAZY_GROUPS} <= groups):
-        errs.append(f'{sr_name} missing service proxy groups: {sorted(({"Proxy", *build.LAZY_GROUPS}) - groups)}')
+    if not ({'Gateway', *build.LAZY_GROUPS} <= groups):
+        errs.append(f'{sr_name} missing service proxy groups: {sorted(({"Gateway", *build.LAZY_GROUPS}) - groups)}')
 
 # 3) QX 重写: 正则合法、无坏字符类、无 offtopic 泄漏、JS 镜像完整无孤儿
 badcls = re.compile(r'\[[^]]*\\[wdsWDS]-\.')
@@ -210,7 +210,7 @@ for rule in build.routing_local_rules():
                 errs.append(f'{parent} shadows {dom}')
         seen[dom] = pol
     elif kind in ('ip-cidr', 'ip6-cidr'):
-        if len(parts) != 4 or parts[3] != 'no-resolve' or parts[2] != 'direct':
+        if len(parts) != 3 or parts[2] != 'direct':
             errs.append(f'routing cidr rule malformed: {rule}')
     elif rule != 'geoip, cn, direct':
         errs.append(f'unexpected rule: {rule}')
@@ -261,7 +261,7 @@ for filename, expected in build.advanced_profiles(Path('QX-Splash-AdBlock.list')
 for line in build.parse_rewrites(Path('QX-Splash-Rewrite.conf').read_text()):
     action = re.split(r'\s+url\s+', line, maxsplit=1)[1]
     if action.lower().startswith('script') and not re.fullmatch(
-            r'script-response-body ' + re.escape(build.SELF_RAW) + r'/scripts/js/[\w-]+\.js', action):
+            r'script-response-body ' + re.escape(build.JS_RAW) + r'/scripts/js/[\w-]+\.js', action):
         errs.append('Unapproved executable rewrite: ' + action[:100])
 
 # 5) README 统计数字一致性

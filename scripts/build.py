@@ -22,6 +22,10 @@ Design notes (v2):
     避免上游被投毒时每日静默上线（见 NOTICE.md）。
 """
 import io, os, re, sys, time, json, fnmatch, datetime, hashlib, urllib.request, urllib.error
+if __package__:
+    from .policies import SERVICES as LAZY_GROUPS, qx_policies, shadowrocket_groups
+else:
+    from policies import SERVICES as LAZY_GROUPS, qx_policies, shadowrocket_groups
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.environ.get('QX_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +43,8 @@ RESOURCE_PARSER_URL = CDN + '/KOP-XIAO/QuantumultX@cce2996b0064361829b16c2866b5c
 # 本仓库地址：用于把重写里引用的第三方 JS 指向仓库内镜像（scripts/js/）
 SELF_REPO = os.environ.get('GITHUB_REPOSITORY') or 'peach240151/qx-splash-rules'
 SELF_RAW = GH + '/' + SELF_REPO + '/main'
+JS_REV = '2e33e207615950d354bda3e6bb05a7db62b938e3'
+JS_RAW = GH + '/peach240151/qx-splash-rules/' + JS_REV
 JS_DIR = os.path.join(ROOT, 'scripts', 'js')
 
 SOURCES = {
@@ -554,7 +560,7 @@ def mirror_scripts(rw_blocks):
                     stats['refreshed'].append(name)
             if not os.path.isfile(path) or os.path.getsize(path) < 8:
                 raise ValueError('Missing reviewed JS mirror: ' + name)
-            new_lines.append(s[:m.start(2)] + SELF_RAW + '/scripts/js/' + name)
+            new_lines.append(s[:m.start(2)] + JS_RAW + '/scripts/js/' + name)
             stats['rewritten'] += 1
         out.append((label, new_lines))
     return out, stats
@@ -869,6 +875,9 @@ def build():
             if r'\/\/\s.youtube.com/' in s:
                 s = s.replace(r'\/\/\s.youtube.com/', r'\/\/s\.youtube\.com/')
             pat = re.split(r'\s+url\s+', s)[0].strip()
+            # Unscoped path patterns can affect unrelated websites on the MITM list.
+            if not pat.startswith(('^http:', '^https:', '^https?:')):
+                continue
             if not pat or pat in seen_pat:
                 continue
             if pat.endswith('/*') and not pat.endswith('/.*'):
@@ -952,6 +961,12 @@ def build():
         raise RuntimeError('MITM prune risk nonzero (%d): %s' % (len(risk), risk[:10]))
 
     # ---- MITM 补全：仍有活重写的具体主机若未被覆盖，补进来（使规则真正生效）----
+    # Let exact backfill replace wildcard entries that only serve concrete hosts.
+    dynamic = [tk for _, lines in rw_blocks for line in lines
+               for pat in [line.split(' url ', 1)[0]] if _needs_https(pat)
+               for tk in _toks(pat) if tk[0] != 'exact']
+    keep_hosts = [h for h in keep_hosts if not ('*' in h or '?' in h)
+                  or (not h.endswith('.*') and any(_covers(h, tk) for tk in dynamic))]
     added_hosts = []
     seen_hosts = {h.lower() for h in keep_hosts}
     wild_globs = [h for h in keep_hosts if ('*' in h or '?' in h)]
@@ -1102,17 +1117,11 @@ PROXY_DOMAIN_GROUPS = [
 ]
 
 
-LAZY_GROUPS = ('AI', 'Apple', 'Media', 'Telegram', 'Dev', 'Games', 'Downloads', 'Overseas')
 LAZY_REMOTE = SELF_RAW + '/QX-Lazy-Services.list, tag=独立服务分流, update-interval=86400, enabled=true'
 
 
 def lazy_policies():
-    # QX forbids redefining built-in "proxy" or mixing candidate names with server-tag-regex.
-    lines = ['static=Nodes, server-tag-regex=.+']
-    for group in LAZY_GROUPS:
-        choices = 'direct, proxy, Nodes' if group in ('Apple', 'Games', 'Downloads') else 'proxy, Nodes, direct'
-        lines.append(f'static={group}, {choices}')
-    return lines
+    return qx_policies()
 
 
 def lazy_services():
@@ -1124,8 +1133,8 @@ def lazy_services():
 def routing_local_rules(inline=True):
     out = ['# 局域网直连']
     out += ['host-suffix, %s, direct' % d for d in LAN_DOMAINS]
-    out += ['ip-cidr, %s, direct, no-resolve' % c for c in LAN_CIDRS]
-    out += ['ip6-cidr, %s, direct, no-resolve' % c for c in LAN6_CIDRS]
+    out += ['ip-cidr, %s, direct' % c for c in LAN_CIDRS]
+    out += ['ip6-cidr, %s, direct' % c for c in LAN6_CIDRS]
     if inline:
         out += ['', '# 独立服务分流'] + lazy_services()
     out += ['', '# 国内域名及其他直连服务']
@@ -1134,11 +1143,16 @@ def routing_local_rules(inline=True):
     return out
 
 
+QX_DNS = ('doh-server = https://dns.alidns.com/dns-query',
+          'doh-server = /*.cn/https://doh.pub/dns-query',
+          'server = /*.lan/system', 'server = /*.local/system',
+          'server = /*.home.arpa/system', 'server = /*.localdomain/system')
+
+
 def lazy_setup():
-    return ('[server_remote]\n# 请替换订阅地址并取消注释，已有订阅可沿用原标签\n'
-            '# https://example.com/sub, tag=机场, enabled=true\n\n'
-            '[policy]\n# Nodes 汇总全部节点；proxy 为 QX 内置兜底策略，各服务组可单独切换\n'
-            + '\n'.join(lazy_policies()) + '\n\n')
+    return ('[policy]\n' + '\n'.join(lazy_policies()) + '\n\n'
+            '[server_remote]\n# 请替换订阅地址并取消注释，已有订阅可沿用原标签\n'
+            '# https://example.com/sub, tag=机场, enabled=true\n\n')
 
 
 def render_lazy_local_conf(today, total, rw_count, mitm_count):
@@ -1155,13 +1169,7 @@ def render_lazy_local_conf(today, total, rw_count, mitm_count):
         'excluded_routes = 239.255.255.250/32\n'
         'icmp_auto_reply = true\n\n'
         '[dns]\n'
-        'server=119.29.29.29\n'
-        'server=180.184.1.1\n'
-        'server=223.5.5.5\n'
-        'server=/dl.google.com/119.29.29.29\n'
-        'server=/dl.l.google.com/119.29.29.29\n'
-        'server=/update.googleapis.com/119.29.29.29\n'
-        'server=/*.dl.playstation.net/119.29.29.29\n'
+        + '\n'.join(QX_DNS) + '\n' +
         'circumvent-ipv4-answer = 127.0.0.1, 0.0.0.0, 61.160.148.90, 182.43.124.6, 124.236.16.201, 39.102.194.95, 106.74.25.198, 183.192.65.101, 36.135.17.248, 36.135.82.110, 39.105.1.17, 39.130.181.72, 39.130.181.73, 39.173.74.185, 47.92.198.202, 111.22.226.1, 111.28.0.32, 111.31.192.110, 111.44.246.131, 111.56.127.216, 111.63.132.170, 112.15.232.43, 112.17.14.211, 112.54.50.50, 117.156.25.11, 117.187.6.14, 117.187.10.42, 120.202.17.103, 120.204.204.201, 120.209.204.204, 120.222.19.204, 121.4.135.105, 183.203.36.19, 183.203.36.36, 183.207.72.18, 183.213.92.2, 183.220.145.129, 183.252.183.9, 211.137.54.227, 211.137.117.149, 211.137.133.69, 211.138.218.190, 211.139.25.61, 211.139.145.129, 218.201.25.129, 218.201.25.130, 218.203.122.98, 221.130.39.3, 221.180.160.221\n'
         'circumvent-ipv6-answer = ::\n\n'
     )
@@ -1236,15 +1244,7 @@ def advanced_profiles(list_txt):
                 if not any(h == d or h.endswith('.' + d) for d in blocked)]
     rules += ['# Service routing'] + services
     files = {'QX-Service.list': '# QX-Service (Pro / Lite only)\n' + '\n'.join(rules) + '\n'}
-    policies = ['available=Failover, resource-tag-regex=^Airport$',
-                'static=Manual, resource-tag-regex=^Airport$',
-                '# 可选测速，替换下行两个节点名后取消注释，并在需要的 static 组追加 Fastest',
-                '# url-latency-benchmark=Fastest, NodeA, NodeB, check-interval=600, alive-checking=false, tolerance=50']
-    for group in sorted({p for _, p in routes} - {'direct'} | {'Default'}):
-        choices = 'Failover, Manual, proxy'
-        if group in ('Games', 'Downloads', 'Apple'):
-            choices = 'direct, ' + choices
-        policies.append(f'static={group}, {choices}')
+    policies = qx_policies(airport=True)
     lan = [line for line in routing_local_rules() if line.startswith(('ip-cidr,', 'ip6-cidr,'))]
     lan += [f'host-suffix, {d}, direct' for d in LAN_DOMAINS]
     for version in ('Pro', 'Lite'):
@@ -1255,11 +1255,9 @@ def advanced_profiles(list_txt):
                  'dns_exclusion_list = *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, *.cmbchina.com']
         if version == 'Pro':
             lines.append('udp_drop_list = 443')
-        lines += ['', '[dns]', 'doh-server = https://dns.alidns.com/dns-query',
-                  'doh-server = /*.cn/https://doh.pub/dns-query',
-                  'server = /*.lan/system', 'server = /*.local/system', 'server = /*.home.arpa/system',
-                  '', '[server_remote]', '# https://example.com/sub, tag=Airport, enabled=true',
-                  '', '[policy]', *policies, '', '[filter_remote]',
+        lines += ['', '[dns]', *QX_DNS,
+                  '', '[policy]', *policies, '', '[server_remote]',
+                  '# https://example.com/sub, tag=Airport, enabled=true', '', '[filter_remote]',
                   SELF_RAW + '/QX-Service.list, tag=Services, update-interval=86400, enabled=true']
         if version == 'Pro':
             lines += ['', '[rewrite_remote]',
@@ -1332,21 +1330,7 @@ def render_shadowrocket_files(sr_rules, rw_lines, sr_keep_hosts, today, list_txt
         + ['IP-CIDR,%s,DIRECT,no-resolve' % c for c in LAN_CIDRS]
         + ['IP-CIDR6,%s,DIRECT,no-resolve' % c for c in LAN6_CIDRS]
     )
-    proxy_groups = [
-        '[Proxy Group]',
-        '# 导入后可在 Shadowrocket 节点列表中为 Proxy 及各服务组选择实际节点',
-        'Proxy = select, DIRECT',
-        'AI = select, Proxy, DIRECT',
-        'Apple = select, DIRECT, Proxy',
-        'Media = select, Proxy, DIRECT',
-        'Telegram = select, Proxy, DIRECT',
-        'Dev = select, Proxy, DIRECT',
-        'Games = select, DIRECT, Proxy',
-        'Downloads = select, DIRECT, Proxy',
-        'Overseas = select, Proxy, DIRECT',
-        '# 可选自动测速（将节点名加入分组后取消注释，并在上方策略组中追加 Fastest）',
-        '# Fastest = url-test, url=http://www.gstatic.com/generate_204, interval=600, tolerance=50',
-    ]
+    proxy_groups = shadowrocket_groups()
     rule_set_line = 'RULE-SET,' + SELF_RAW + '/shadowrocket/Shadowrocket-AdBlock.list,REJECT'
     routing_rules = [
         '[Rule]',
@@ -1356,7 +1340,7 @@ def render_shadowrocket_files(sr_rules, rw_lines, sr_keep_hosts, today, list_txt
         '# 局域网直连',
         *sr_lan,
         'GEOIP,CN,DIRECT',
-        'FINAL,Proxy',
+        'FINAL,Gateway',
     ]
 
     files = {
@@ -1371,7 +1355,7 @@ def render_shadowrocket_files(sr_rules, rw_lines, sr_keep_hosts, today, list_txt
             '# Shadowrocket-%s | %s' % (name.split('-', 1)[1].split('.', 1)[0], desc),
             '# UPDATED: %s' % today,
             '',
-            *general,
+            *general, 'ipv6 = true', 'prefer-ipv6 = false',
             '',
             *proxy_groups,
             '',
@@ -1473,7 +1457,9 @@ def emit(r):
     gpath = os.path.join(ROOT, 'QX-Lazy-Global.conf')
     with open(gpath, encoding='utf-8') as f:
         original = f.read()
-    header, sections = original.split('[server_remote]\n')
+    header, sections = re.split(r'^\[(?:policy|server_remote)\]\n', original, maxsplit=1, flags=re.M)
+    header = re.sub(r'(?ms)^\[dns\]\n.*?(?=^circumvent-ipv4-answer)',
+                    '[dns]\n' + '\n'.join(QX_DNS) + '\n', header)
     remotes, rest = sections.split('[filter_remote]\n')[1].split('[filter_local]\n')
     lines = [line for line in remotes.splitlines() if '/QX-Lazy-Services.list,' not in line]
     first = next(i for i, line in enumerate(lines) if '/ConnersHua/RuleGo/' in line)
@@ -1515,7 +1501,6 @@ def emit(r):
             sr_tokens.extend(_toks(pat))
     sr_keep_hosts = [h for h in r['keep_hosts'] if any(_covers(h, tk) for tk in sr_tokens)]
     sr_mh = len(sr_keep_hosts)
-    hosts_csv = ', '.join(sr_keep_hosts)
     sob = os.path.join(ROOT, 'shadowrocket')
     os.makedirs(sob, exist_ok=True)
 

@@ -44,7 +44,7 @@ class ReleaseTests(unittest.TestCase):
             file.write_text('// reviewed')
             with self.assertRaisesRegex(ValueError, 'Unapproved'):
                 mirror('https://example.org/sample.js')
-            self.assertIn(build.SELF_RAW + '/scripts/js/sample.js', mirror(url)[0][0][1][0])
+            self.assertIn(build.JS_RAW + '/scripts/js/sample.js', mirror(url)[0][0][1][0])
             self.assertEqual(file.read_text(), '// reviewed')
 
     def test_allowlist(self):
@@ -99,7 +99,8 @@ class ReleaseTests(unittest.TestCase):
         for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf'):
             text = Path(name).read_text()
             groups = re.findall(r'^static=([^,]+),', text, re.M)
-            self.assertCountEqual(groups, expected | {'Nodes'})
+            self.assertTrue(expected | {'Nodes'} <= set(groups))
+            self.assertEqual(len(groups), len(set(groups)))
             self.assertIn('geoip, cn, direct\nfinal, proxy', text)
             if name == 'QX-Lazy-Global.conf':
                 self.assertEqual(text.count('force-policy=Overseas'), 2)

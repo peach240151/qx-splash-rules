@@ -2,9 +2,28 @@
 
 一份面向 **Quantumult X** 与 **Shadowrocket** 的开屏广告拦截规则集（聚合 hwind2021 / 墨鱼 / 神机 DivineEngine / 番茄小说 / AWAvenue）。
 
+## 快速选择
+
+| 需求 | Quantumult X | Shadowrocket |
+|---|---|---|
+| 分流和广告拦截，无需安装证书 | [Lite](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Lite.conf) | [Lite](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Lite.conf) |
+| 另加开屏重写，HTTPS 需 MITM | [Pro](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Pro.conf) | [Global](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Global.conf) |
+| 保留自己的配置 | [纯拦截规则](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Splash-AdBlock.list) | [纯拦截规则](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.list) 或 [重写模块](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.module) |
+
+**升级先备份。** 完整配置请下载为新文件，迁移自己的节点订阅后再切换。仅刷新规则资源不会改变策略组。原有两份 QX 懒人配置地址不变，已有用户可直接沿用。
+
+### 分开选择节点
+
+例如让 AI 用美国节点、视频用日本节点，分别把 AI 选为 `AINodes`、Media 选为 `MediaNodes`，然后在这两个组内各选一个节点。也可以直接选 `USA` 或 `Japan` 等地区组。同一地区组内的选择由使用它的服务共享。
+
+- 地区组按节点名称筛选香港、日本、新加坡和美国。无匹配时请选择对应服务的手选组。不要在配置仓库提交订阅密钥。
+- `Failover` 按可用性切换，`Fastest` 用延迟测试选节点。测速会产生请求，默认间隔 600 秒，容差 50 毫秒。QX 的测速依赖客户端对动态节点筛选的支持，空组时可用手选组。
+- QX 四份配置默认用阿里 DoH，`.cn` 子域用腾讯 DoH，局域网后缀交给系统解析。Shadowrocket 分组版启用 IPv6 但不优先，DoH 故障时可能回退到明文 DNS。
+- [客户端验收清单](VERIFY.md) 涵盖导入、节点分组、IPv6 和去广告。仓库检查无法替代实机验收。
+
 ## 零、规则规模
 
-每日由 GitHub Actions 重建合并快照：共去重分流规则 **1732** 条（HOST 929 / HOST-SUFFIX 704 / HOST-KEYWORD 34 / IP-CIDR 60 / IP6-CIDR 4 / USER-AGENT 1），URL 重写 **685** 条，MITM 主机 **472** 个。
+每日由 GitHub Actions 重建合并快照：共去重分流规则 **1732** 条（HOST 929 / HOST-SUFFIX 704 / HOST-KEYWORD 34 / IP-CIDR 60 / IP6-CIDR 4 / USER-AGENT 1），URL 重写 **676** 条，MITM 主机 **481** 个。
 
 规则来源与许可见 [NOTICE.md](NOTICE.md)，版本更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -18,9 +37,9 @@
 | Pro 完整版 | 增加重写与 MITM 主机订阅，阻止 UDP 443 以便兼容 HTTPS 重写 | [QX-Pro.conf](https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/QX-Pro.conf) |
 
 1. 先导出当前配置备份。将上表链接作为新配置导入，切换前在本机修改 `[server_remote]`，去掉示例行开头的 `#`，换成自己的 QX 节点订阅地址，保留 `tag=Airport`。请勿把含密钥的地址提交到仓库。
-2. 更新节点和规则资源，检查 `Failover` 下有可用节点。它按顺序选择可用节点。各组可单独选择节点，Apple、Games、Downloads 另有直连选项。使用测速时，在配置中将 `NodeA` 和 `NodeB` 换为实际节点名，取消 `url-latency-benchmark` 行的注释，在需要的策略组中加入并选中 `Fastest`。活跃时按 600 秒间隔测速，容差 50 毫秒。
+2. 更新节点和规则资源，确认 Failover 已有可用节点。Pro 和 Lite 用 Default 兜底，Apple、Games、Downloads 默认直连。
 3. 两版共用 [QX-Service.list](QX-Service.list)，**不要强制指定 REJECT**。它先列出广告规则，再按域名细分 AI、Apple、Media、Telegram、Dev、Games、Downloads、Overseas 和国内直连，未匹配流量由本地 GeoIP 和 Default 处理。Telegram 仅按域名分组，直接使用 IP 的连接走兜底策略。
-4. 新版默认用阿里 DoH，`.cn` 子域用腾讯 DoH，局域网后缀用系统 DNS。网络不支持 DoH 时可调整 `[dns]`。Pro 的 HTTPS 重写需另行开启 MITM 并信任证书，启用前请阅读 [脚本说明](NOTICE.md)。不需要解密时可选 Lite。
+4. Pro 的 HTTPS 重写需要启用 MITM 并信任证书。请先阅读 [脚本说明](NOTICE.md)。不需要解密时可选 Lite。
 
 ### 误拦和更新保护
 
@@ -75,7 +94,7 @@
 ## 三、更新机制
 
 - **资源更新**。QX 快照默认每 24 小时检查更新，原版 ConnersHua 分流每 48 小时检查。Shadowrocket 的更新频率取决于客户端设置。
-- **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 两件，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
+- **仓库快照重建**：`QX-Splash-AdBlock.list` / `QX-Splash-Rewrite.conf` / `QX-MITM-Hosts.conf` 及 Shadowrocket 配置、规则和模块，由 GitHub Actions 每天 04:00（UTC+8）重新合并上游生成并提交。
 - 两份懒人配置由同一生成器维护。客户端刷新资源不会替换已导入的策略组或本地规则。
 - **脚本镜像**。日常构建不会下载、删除或覆盖脚本。来源不符或缺少镜像会阻止发布。手动运行工作流并勾选 `sync_js` 可生成待审核的 `review-js` 压缩包，该模式不推送。也可在本地运行 `QX_SYNC_JS=1 python3 scripts/build.py`，人工审核脚本差异后再提交。
 
@@ -99,7 +118,7 @@
 
 - `QX-Lazy-Global.conf` 在广告订阅之后、四条 ConnersHua 规则之前加载 [独立服务分流](QX-Lazy-Services.list)。请保留文件内的不同策略。ConnersHua 的两条代理列表交给 Overseas。
 - `QX-Lazy-Global-Local.conf` 将服务规则写入 `[filter_local]`，仍只订阅三条快照。服务域名调整后需重新下载配置或同步该段。
-- 两版均沿用原有 DNS、广告、重写和 MITM 设置。实际命中可在 QX 请求日志中检查。服务域名由 `scripts/build.py` 的 `service_routes()` 管理，具体子域优先于父域。
+- 原始上游订阅不经过快照过滤。实际命中可在 QX 请求日志中检查。服务域名由 `scripts/build.py` 的 `service_routes()` 管理，具体子域优先于父域。
 
 ---
 

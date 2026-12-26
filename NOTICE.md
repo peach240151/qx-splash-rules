@@ -30,7 +30,7 @@
 ## 远程可执行脚本
 
 `.conf` 快照中的 `script-response-body` / `script-response-header` / `script-analyze-echo-response`
-规则使用本仓库 main 分支的脚本镜像。以下为历史上游版本记录，不代表当前镜像的校验值。
+合并快照使用本仓库固定提交的镜像，版本见 scripts/build.py 的 JS_REV。审核并提交脚本后，再把 JS_REV 更新为该提交的完整 SHA 并重建，原始上游直订版除外。以下为历史上游版本记录，不代表当前镜像的校验值。
 - ddgksf2013/Scripts @ `203e38b7b8dd1082ececbd17de3aeb587ac2826c`
 - app2smile/rules @ `df6366a7024e0b3f0aa3510c5b791eea6f3cba89`
 

@@ -1,8 +1,16 @@
 # 更新记录 / Changelog
 
-## 2026-12-24 修复 QX 导入配置文件语法错误
+## 2026-12-26 客户端兼容与独立节点
 
-- 修复 `QX-Lazy-Global.conf` / `QX-Lazy-Global-Local.conf` 中重定义 QX 内置策略名 `proxy`，以及在 `[policy]` 中混用候选策略名与 `server-tag-regex` 导致的导入语法错误；改用独立的 `static=Nodes, server-tag-regex=.+` 供各服务组引用。
+- QX 四份配置遵循随应用分发的示例段落顺序，局域网 IP 使用三字段。此前推断的导入报错根因仍待客户端复现。
+- 八个服务可分别选节点，增加四地区、测速与故障切换。Shadowrocket 分组版改用 Gateway，默认跟随 PROXY。
+- QX 统一 DoH 和局域网解析，Shadowrocket 分组版支持 IPv6。原始上游直订保留。
+- 合并快照移除 9 条不限域名的重写，将 9 个通配条目收窄为 18 个具体主机，JS 使用固定提交。
+- 新增 scripts/policies.py、跨客户端配置测试与验收清单。
+
+## 2026-12-24 QX 策略组兼容性调整
+
+- 修复 `QX-Lazy-Global.conf` / `QX-Lazy-Global-Local.conf` 中重定义 QX 内置策略名 `proxy`，以及在 `[policy]` 中混用候选策略名与 `server-tag-regex` 可能引发的导入问题；改用独立的 `static=Nodes, server-tag-regex=.+` 供各服务组引用。
 - 修复 `QX-Pro.conf` / `QX-Lite.conf` 中混用候选策略名与 `resource-tag-regex` 的问题，拆出 `static=Manual, resource-tag-regex=^Airport$`，并补齐标准配置段落。
 - 在 `scripts/validate.py` 与 `tests/test_release.py` 增加 QX `[policy]` 严格语法校验。
 
