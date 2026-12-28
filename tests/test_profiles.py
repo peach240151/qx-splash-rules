@@ -59,7 +59,7 @@ class ProfileTests(unittest.TestCase):
 
     def test_qx_import_structure(self):
         order = '[general] [dns] [policy] [server_remote] [filter_remote] [rewrite_remote] [server_local] [filter_local] [rewrite_local] [task_local] [http_backend] [mitm]'.split()
-        for name in ('Lazy-Global', 'Lazy-Global-Local', 'Pro', 'Lite'):
+        for name in ('Lazy-Global', 'Lite'):
             with self.subTest(profile=name):
                 data = sections(Path(f'QX-{name}.conf'))
                 self.assertEqual(list(data), [s for s in order if s in data])

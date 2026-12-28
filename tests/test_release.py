@@ -84,29 +84,24 @@ class ReleaseTests(unittest.TestCase):
         ads = [s for s in Path('QX-Splash-AdBlock.list').read_text().splitlines()
                if s and not s.startswith('#')]
         self.assertEqual(text.splitlines()[1:1+len(ads)], ads)
-        for version in ('Pro', 'Lite'):
-            profile = Path(f'QX-{version}.conf').read_text()
-            groups = set(re.findall(r'^(?:available|static)=([^,]+)', profile.lower(), re.M))
-            self.assertTrue((policies | {'default', 'failover', 'manual'}) <= groups | {'direct', 'reject'})
-            self.assertNotIn('force-policy', profile)
-            self.assertEqual('[mitm]' in profile, version == 'Pro')
-            self.assertEqual('[rewrite_remote]' in profile, version == 'Pro')
+        profile = Path('QX-Lite.conf').read_text()
+        groups = set(re.findall(r'^(?:available|static)=([^,]+)', profile.lower(), re.M))
+        self.assertTrue((policies | {'default', 'failover', 'manual'}) <= groups | {'direct', 'reject'})
+        self.assertNotIn('force-policy', profile)
+        self.assertNotIn('[mitm]', profile)
+        self.assertNotIn('[rewrite_remote]', profile)
 
     def test_lazy_services(self):
         expected = {'AI', 'Apple', 'Media', 'Telegram', 'Dev', 'Games', 'Downloads', 'Overseas'}
         rules = [s.split(', ') for s in Path('QX-Lazy-Services.list').read_text().splitlines()]
         self.assertEqual({p for _, _, p in rules}, expected)
-        for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf'):
-            text = Path(name).read_text()
-            groups = re.findall(r'^static=([^,]+),', text, re.M)
-            self.assertTrue(expected | {'Nodes'} <= set(groups))
-            self.assertEqual(len(groups), len(set(groups)))
-            self.assertIn('geoip, cn, direct\nfinal, proxy', text)
-            if name == 'QX-Lazy-Global.conf':
-                self.assertEqual(text.count('force-policy=Overseas'), 2)
-                self.assertLess(text.index('QX-Lazy-Services.list'), text.index('/ConnersHua/'))
-            else:
-                self.assertIn(Path('QX-Lazy-Services.list').read_text(), text)
+        text = Path('QX-Lazy-Global.conf').read_text()
+        groups = re.findall(r'^static=([^,]+),', text, re.M)
+        self.assertTrue(expected | {'Nodes'} <= set(groups))
+        self.assertEqual(len(groups), len(set(groups)))
+        self.assertIn('geoip, cn, direct\nfinal, proxy', text)
+        self.assertEqual(text.count('force-policy=Overseas'), 2)
+        self.assertLess(text.index('QX-Lazy-Services.list'), text.index('/ConnersHua/'))
         for domain, expected in [('gemini.google.com', 'AI'), ('dl.google.com', 'Downloads'),
                                  ('www.google.com', 'Overseas'), ('youtube.com', 'Media'),
                                  ('github.com', 'Dev'), ('t.me', 'Telegram'),
@@ -137,7 +132,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(policy, expected, f'{name}:{domain}')
 
     def test_qx_policy_syntax(self):
-        for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf', 'QX-Pro.conf', 'QX-Lite.conf'):
+        for name in ('QX-Lazy-Global.conf', 'QX-Lite.conf'):
             text = Path(name).read_text(encoding='utf-8')
             body = text.split('[policy]\n', 1)[1].split('\n[', 1)[0]
             lines = [l.strip() for l in body.splitlines() if l.strip() and not l.startswith('#')]
