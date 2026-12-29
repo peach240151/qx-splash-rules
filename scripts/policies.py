@@ -4,23 +4,8 @@ SERVICES = ('AI', 'Overseas')
 DIRECT_FIRST = set()
 
 
-def qx_policies(airport=False):
-    scope = 'resource-tag-regex=^Airport$' if airport else 'server-tag-regex=.+'
-    manual = 'Manual' if airport else 'Nodes'
-    lines = [f'static={manual}, {scope}']
-    for service in SERVICES:
-        lines.append(f'static={service}Nodes, {scope}')
-    for service in (*SERVICES, *(['Default'] if airport else [])):
-        choices = ['proxy']
-        if service in SERVICES:
-            choices.append(service + 'Nodes')
-        choices.append(manual)
-        if service in DIRECT_FIRST:
-            choices.insert(0, 'direct')
-        elif not airport:
-            choices.append('direct')
-        lines.append(f'static={service}, ' + ', '.join(choices))
-    return lines
+def qx_policies():
+    return [f'static={service}, server-tag-regex=.+' for service in SERVICES]
 
 
 def shadowrocket_groups():

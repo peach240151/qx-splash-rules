@@ -1139,7 +1139,7 @@ def routing_local_rules(inline=True):
         out += ['', '# 独立服务分流'] + lazy_services()
     out += ['', '# 国内域名及其他直连服务']
     out += [f'host-suffix, {h}, direct' for h, group in service_routes() if group == 'direct']
-    out += ['', '# 国内 IP 直连，其余交给 proxy', 'geoip, cn, direct']
+    out += ['', '# 国内 IP 直连，其余交给 Overseas', 'geoip, cn, direct']
     return out
 
 
@@ -1200,14 +1200,14 @@ def render_lazy_local_conf(today, total, rw_count, mitm_count):
         '# DESC: Quantumult X 本地订阅版（分流 / 重写 / MITM 均指向本仓库合并快照，不订阅第三方上游；分流仅保留海外、直连、AI）\n'
         '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
         % stats +
-        '# ROUTING: 局域网直连 → AI / 海外分流 → 国内直连 → geoip, cn → final, proxy\n'
+        '# ROUTING: 局域网直连 → AI / 海外分流 → 国内直连 → geoip, cn → final, Overseas\n'
         '# USAGE: 填写 [server_remote] 后在策略组中选择节点。\n'
         '# NOTE: 分流 / 重写 / MITM 均只订阅本仓库快照（不订第三方上游）；机场节点需你自行填写，未填则代理不可用（去广告规则仍生效）。\n'
         '# UPDATED: %s (auto-sync)\n' % today +
         '# ============================================================\n\n'
         + general + lazy_setup()
         + tail +
-        'final, proxy\n\n'
+        'final, Overseas\n\n'
         + rw_mitm
     )
 
@@ -1420,9 +1420,9 @@ def emit(r):
     lines = [line for line in remotes.splitlines() if '/QX-Lazy-Services.list,' not in line]
     first = next(i for i, line in enumerate(lines) if '/ConnersHua/RuleGo/' in line)
     lines.insert(first, LAZY_REMOTE)
-    tail = rest.split('\nfinal, proxy\n')[1]
+    tail = rest.split('\nfinal, Overseas\n')[1]
     text = (header + lazy_setup() + '[filter_remote]\n' + '\n'.join(lines) + '\n[filter_local]\n'
-            + '\n'.join(routing_local_rules(inline=False)) + '\nfinal, proxy\n' + tail)
+            + '\n'.join(routing_local_rules(inline=False)) + '\nfinal, Overseas\n' + tail)
     if write_if_changed(gpath, text):
         changed.append('QX-Lazy-Global.conf')
 

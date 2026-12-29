@@ -125,7 +125,7 @@ expect_rw_subs = [
     build.SELF_RAW + '/QX-MITM-Hosts.conf',
 ]
 ll_sub_counts = {}
-for ll_file, ll_expect_tail in [('QX-Lazy-Global-Local.conf', 'final, proxy')]:
+for ll_file, ll_expect_tail in [('QX-Lazy-Global-Local.conf', 'final, Overseas')]:
     ll_sec = ''
     ll_has_parser = False
     ll_filter_remotes = []
@@ -147,7 +147,7 @@ for ll_file, ll_expect_tail in [('QX-Lazy-Global-Local.conf', 'final, proxy')]:
         elif ll_sec == '[rewrite_remote]':
             ll_rw_remotes.append(s.split(',', 1)[0].strip())
         elif ll_sec == '[filter_local]':
-            ll_filter_tail = s.lower()
+            ll_filter_tail = s
             if s.upper().endswith(',REJECT'):
                 errs.append(f'{ll_file}:{i} unexpected inline REJECT rule in [filter_local]: {s[:80]}')
         elif ll_sec == '[rewrite_local]':
@@ -174,7 +174,7 @@ def section(path, name):
 for path in ('QX-Lazy-Global-Local.conf', 'QX-Lazy-Global.conf'):
     inline = path.endswith('-Local.conf')
     expected = [s for s in build.routing_local_rules(inline) if s and not s.startswith('#')]
-    if section(path, 'filter_local') != expected + ['final, proxy']:
+    if section(path, 'filter_local') != expected + ['final, Overseas']:
         errs.append(f'{path} local routing mismatch')
     if section(path, 'policy') != build.lazy_policies():
         errs.append(f'{path} policy mismatch')

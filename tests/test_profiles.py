@@ -32,11 +32,16 @@ class ProfileTests(unittest.TestCase):
             name, kind = (left.strip(), first) if sr else (first, left.strip())
             self.assertNotIn(name, groups)
             groups[name] = (kind, rest)
-        for service in SERVICES:
-            selector = service + 'Nodes'
-            self.assertIn(selector, groups[service][1])
-            self.assertTrue(any('regex' in item for item in groups[selector][1]))
-            self.assertIn('Manual' if sr else 'Nodes', groups[service][1])
+        if sr:
+            for service in SERVICES:
+                selector = service + 'Nodes'
+                self.assertIn(selector, groups[service][1])
+                self.assertTrue(any('regex' in item for item in groups[selector][1]))
+                self.assertIn('Manual', groups[service][1])
+        else:
+            self.assertEqual(set(groups), {'AI', 'Overseas'})
+            for service in SERVICES:
+                self.assertEqual(groups[service], ('static', ['server-tag-regex=.+']))
         self.assertTrue({'HongKong', 'Japan', 'Singapore', 'USA', 'Fastest', 'Failover'}.isdisjoint(groups))
         def visit(name, parents):
             if name.lower() in ('direct', 'proxy', 'reject'):
@@ -59,7 +64,7 @@ class ProfileTests(unittest.TestCase):
                 groups = self.check_selectors(data['[policy]'], False)
                 for line in data['[filter_local]']:
                     fields = [s.strip() for s in line.split(',')]
-                    self.assertIn(fields[-1], groups | {'direct', 'proxy'})
+                    self.assertIn(fields[-1], groups | {'direct'})
                     if fields[0] in ('ip-cidr', 'ip6-cidr'):
                         self.assertEqual(len(fields), 3)
                         self.assertEqual(ipaddress.ip_network(fields[1]).version,

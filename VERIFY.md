@@ -4,7 +4,7 @@
 
 1. 记录应用版本、系统版本、提交号和文件名。备份原配置，用新文件导入，保留旧配置。若提示语法错误，记录原文、行号和附近两行，隐藏订阅密钥。
 2. QX 分别检查本地订阅版（`QX-Lazy-Global-Local.conf`）和上游直连版（`QX-Lazy-Global.conf`）。小火箭检查 Global、Lite，确认 Gateway 跟随首页当前节点。纯去广告版应保持 FINAL,DIRECT。
-3. 先检查节点列表和规则是否已更新。AI 选择 AINodes，Overseas 选择 OverseasNodes，分别指定不同节点。在请求日志中确认 api.openai.com 和 www.youtube.com 的策略。修改其中一个节点，另一个应保持不变。
+3. 先检查节点列表和规则是否已更新。QX 自定义策略应只有 AI 和 Overseas，分别在组内选择不同节点。确认未匹配的海外请求使用 Overseas。小火箭分别使用 AINodes 和 OverseasNodes 选节点。在请求日志中确认 api.openai.com 和 www.youtube.com 的策略。修改其中一个节点，另一个应保持不变。
 4. 检查 gemini.google.com 匹配 AI，www.google.com 匹配 Overseas，国内网站、Apple/Steam 下载与局域网设备可直连。双栈网络检查 IPv4 和 IPv6。
 5. 检查已知广告域名命中拒绝，正常登录和支付不应被解密。测试 HTTPS 重写仅使用已授权的测试证书和设备。检查普通网页不会仅因路径包含 splash 而被拒绝。
 6. 关闭测试配置，恢复备份。报告中不要提供证书私钥、完整订阅 URL 或请求正文。

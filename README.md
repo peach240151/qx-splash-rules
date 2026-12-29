@@ -67,11 +67,12 @@
 | 分流类型 | 策略组 | 覆盖范围 |
 |---|---|---|
 | **AI** | `AI` | ChatGPT / OpenAI、Claude / Anthropic、Gemini / AI Studio、HuggingFace |
-| **海外** | `Overseas`（及兜底 `proxy` / `Gateway`） | Google、YouTube、Meta、X、Telegram、GitHub、流媒体、社区及其他海外服务 |
+| **海外** | `Overseas`（QX 兜底也走此组，小火箭兜底走 `Gateway`） | Google、YouTube、Meta、X、Telegram、GitHub、流媒体、社区及其他海外服务 |
 | **直连** | `direct` / `DIRECT` | 国内常用域名、`.cn`、Apple / Microsoft / Steam 下载、局域网与 `geoip, cn` |
 
 **选节点方式**
-- 例如让 AI 与其他海外流量使用不同节点：将 `AI` 选为 `AINodes`、`Overseas` 选为 `OverseasNodes`，再分别在对应组内挑选节点；也可直接使用通用手选组（`Nodes` / `Manual`）。
+- **Quantumult X** 只显示 `AI` 和 `Overseas` 两个自定义策略。更新节点订阅后，在两个组中分别点选节点。国内和局域网流量使用内置 `direct`，未匹配流量跟随 `Overseas`。
+- **Shadowrocket** 在 `AI` 和 `Overseas` 中分别选择 `AINodes` 和 `OverseasNodes`，再进入对应组选择节点。
 - **DNS**：QX 配置默认使用阿里 DoH，`.cn` 子域使用腾讯 DoH，局域网后缀交给系统解析；Shadowrocket 分组版启用 IPv6 但不优先，DoH 故障时可能回退到明文 DNS。
 - **旧版升级**：请下载为新配置并迁移节点订阅与本地设置，仅刷新远程规则不会更新策略组结构。
 
