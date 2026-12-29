@@ -36,10 +36,8 @@ class ProfileTests(unittest.TestCase):
             selector = service + 'Nodes'
             self.assertIn(selector, groups[service][1])
             self.assertTrue(any('regex' in item for item in groups[selector][1]))
-            self.assertTrue({'Fastest', 'Failover'} <= set(groups[service][1]))
-        self.assertTrue({'HongKong', 'Japan', 'Singapore', 'USA'}.isdisjoint(groups))
-        self.assertEqual(groups['Fastest'][0], 'url-test' if sr else 'url-latency-benchmark')
-        self.assertEqual(groups['Failover'][0], 'fallback' if sr else 'available')
+            self.assertIn('Manual' if sr else 'Nodes', groups[service][1])
+        self.assertTrue({'HongKong', 'Japan', 'Singapore', 'USA', 'Fastest', 'Failover'}.isdisjoint(groups))
         def visit(name, parents):
             if name.lower() in ('direct', 'proxy', 'reject'):
                 return

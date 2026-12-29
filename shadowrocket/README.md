@@ -16,7 +16,7 @@
 
 ## 分组选节点
 
-先添加节点并将全局路由设为「配置」。分组版的 Gateway 默认选 PROXY（首页当前节点），也可以改用手选 Manual、自动测速 Fastest 或故障切换 Failover。AI 选择 AINodes、Overseas 选择 OverseasNodes 后可分别指定不同节点。国内网站及局域网默认直连。
+先添加节点并将全局路由设为「配置」。分组版的 Gateway 默认选 PROXY（首页当前节点），也可以改用手选 Manual。AI 选择 AINodes、Overseas 选择 OverseasNodes 后可分别指定不同节点。国内网站及局域网默认直连。
 
 配置启用 IPv6 但不优先使用。加密 DNS 不可用时会回退到普通 DNS。更新订阅列表仅更新拦截规则，修改组和内联重写需要更新配置。
 
