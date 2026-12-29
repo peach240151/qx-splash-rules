@@ -2,7 +2,7 @@
 
 由本仓库的 QX 综合去开屏规则（hwind2021 + 墨鱼去开屏2.0 + 神机/DivineEngine + 番茄小说 + AWAvenue）转换而来的 **Shadowrocket 原生格式**。
 
-规模：规则 **1735** 条｜URL 重写 **644** 条｜MITM 主机 **468** 个。
+规模：规则 **1752** 条｜URL 重写 **644** 条｜MITM 主机 **468** 个。
 
 ## 文件说明
 
@@ -11,7 +11,7 @@
 | `Shadowrocket-Global.conf` | **分组完整版**（推荐）。含加密 DNS、海外、直连、AI 分流策略组、`RULE-SET` 去广告、URL 重写与 MITM，`FINAL,Gateway`。 |
 | `Shadowrocket-Lite.conf` | **分组轻量版**。含加密 DNS、海外、直连、AI 分流策略组、`RULE-SET` 去广告，无重写与 MITM，不解密流量。 |
 | `Shadowrocket-AdBlock.conf` | **纯去广告完整配置**。含 `[General]` / `[Rule]` / `[URL Rewrite]` / `[MITM]`，默认 `FINAL,DIRECT`（不接管代理）。 |
-| `Shadowrocket-AdBlock.list` | **纯规则集**（1735 条，Surge/Shadowrocket 规则格式，全部 `REJECT`，IPv6 使用标准 `IP-CIDR6`）。用于远程 `RULE-SET` 订阅。 |
+| `Shadowrocket-AdBlock.list` | **纯规则集**（1752 条，Surge/Shadowrocket 规则格式，全部 `REJECT`，IPv6 使用标准 `IP-CIDR6`）。用于远程 `RULE-SET` 订阅。 |
 | `Shadowrocket-AdBlock.module` | **去开屏模块**。仅含 URL 重写与 MITM（`%APPEND%` 合并，不覆盖已有主机名），适合已有自用配置的用户。 |
 
 ## 分组选节点

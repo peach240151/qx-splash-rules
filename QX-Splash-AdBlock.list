@@ -7,15 +7,15 @@
 #   - DivineEngine 神机规则  Advertising.list  (经 HengLiu2282/DivineEngine 镜像)
 #   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告
 #   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）
-# UPDATED: 2026-12-26 (auto-sync)
+# UPDATED: 2026-12-29 (auto-sync)
 # POLICY: REJECT
-# HOST : 931
+# HOST : 948
 # HOST-SUFFIX : 705
 # HOST-KEYWORD : 34
 # IP-CIDR : 60
 # IP6-CIDR : 4
 # USER-AGENT : 1
-# TOTAL: 1735
+# TOTAL: 1752
 # DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。
 
 # ---------- HOST ----------
@@ -339,7 +339,6 @@ HOST,ads-vp5.xhscdn.com,REJECT
 HOST,ads.95516.com,REJECT
 HOST,ads.adfunlink.com,REJECT
 HOST,ads.cup.com.cn,REJECT
-HOST,ads.google.cn,REJECT
 HOST,ads.huan.tv,REJECT
 HOST,ads.huantest.com,REJECT
 HOST,ads.icloseli.cn,REJECT
@@ -351,7 +350,6 @@ HOST,ads.servebom.com,REJECT
 HOST,ads.v3mh.com,REJECT
 HOST,ads.zhinengxiyifang.cn,REJECT
 HOST,adse.test.ximalaya.com,REJECT
-HOST,adsense.google.cn,REJECT
 HOST,adsfilebssdlbig.ali.kugou.com,REJECT
 HOST,adsfileretry.service.kugou.com,REJECT
 HOST,adsfs-sdkconfig.heytapimage.com,REJECT
@@ -407,12 +405,14 @@ HOST,analysis.chatglm.cn,REJECT
 HOST,analysis.yozocloud.cn,REJECT
 HOST,analytics-api.samsunghealthcn.com,REJECT
 HOST,analytics.adjust.cn,REJECT
+HOST,analytics.map.qq.com,REJECT
 HOST,analytics.oceanengine.com,REJECT
 HOST,analytics.pinterest.com,REJECT
 HOST,analytics.pointdrive.linkedin.com,REJECT
 HOST,analytics.query.yahoo.com,REJECT
 HOST,analytics.s3.amazonaws.com,REJECT
 HOST,analytics.tiktok.com,REJECT
+HOST,analytics.us.tiktok.com,REJECT
 HOST,analytics.woozooo.com,REJECT
 HOST,analyticsengine.s3.amazonaws.com,REJECT
 HOST,analyze.lemurbrowser.com,REJECT
@@ -465,13 +465,14 @@ HOST,bes-mtj.baidu.com,REJECT
 HOST,bgg.baidu.com,REJECT
 HOST,bianxian.com,REJECT
 HOST,bid.shanghailingye.cn,REJECT
-HOST,biz.weibo.com,REJECT
 HOST,bj-td-menta-01-callback.advlion.com,REJECT
 HOST,bj.ad.track.66mobi.com,REJECT
 HOST,books-analytics-events.apple.com,REJECT
 HOST,boost-cmp.hismarttv.com,REJECT
 HOST,bootpreload.uve.weibo.com,REJECT
+HOST,bootrealtime.uve.weibo.com,REJECT
 HOST,brandadsstatic.vivo.com.cn,REJECT
+HOST,brandvideo.biz.weibo.com,REJECT
 HOST,browser.events.data.msn.cn,REJECT
 HOST,browser.events.data.msn.com,REJECT
 HOST,browsercfg-drcn.cloud.dbankcloud.cn,REJECT
@@ -495,6 +496,7 @@ HOST,cdn.liftoff-creatives.io,REJECT
 HOST,cdn.ynuf.aliapp.org,REJECT
 HOST,cfg.imtt.qq.com,REJECT
 HOST,chat1.jd.com,REJECT
+HOST,cheka.biz.weibo.com,REJECT
 HOST,chiq-cloud.com,REJECT
 HOST,click.chinaliftoff.io,REJECT
 HOST,click.googleanalytics.com,REJECT
@@ -554,6 +556,7 @@ HOST,events-drcn.op.dbankcloud.cn,REJECT
 HOST,events.reddit.com,REJECT
 HOST,events.redditmedia.com,REJECT
 HOST,eventv1.leidong.rayenergytech.com,REJECT
+HOST,ex.m.jd.com,REJECT
 HOST,fclog.baidu.com,REJECT
 HOST,feed-image.baidu.com,REJECT
 HOST,file.daihuo.qq.com,REJECT
@@ -607,6 +610,7 @@ HOST,iadcontent.apple.com,REJECT
 HOST,iadctest.qwapi.com,REJECT
 HOST,iadmoo.apple.com,REJECT
 HOST,ifacelog.iqiyi.com,REJECT
+HOST,im-x.jd.com,REJECT
 HOST,image.hpplay.cn,REJECT
 HOST,images.outbrainimg.com,REJECT
 HOST,imdns.hpplay.cn,REJECT
@@ -632,6 +636,7 @@ HOST,jpush.cn,REJECT
 HOST,jpush.html5.qq.com,REJECT
 HOST,jpush.io,REJECT
 HOST,jswebcollects.kugou.com,REJECT
+HOST,kadmimage.biz.weibo.com,REJECT
 HOST,kepler.jd.com,REJECT
 HOST,kl.67it.com,REJECT
 HOST,klink.volceapplog.com,REJECT
@@ -759,6 +764,8 @@ HOST,pkoplink.com,REJECT
 HOST,plbslog.umeng.com,REJECT
 HOST,pms.mb.qq.com,REJECT
 HOST,policy.video.ptqy.gitv.tv,REJECT
+HOST,preload-click.uve.weibo.com,REJECT
+HOST,preload-impression.uve.weibo.com,REJECT
 HOST,prom-sdkv2.jysper.net,REJECT
 HOST,proxy.advp.apple.com,REJECT
 HOST,qcwx.medproad.com,REJECT
@@ -798,13 +805,17 @@ HOST,sdk.cferw.com,REJECT
 HOST,sdk.hzsanjiaomao.com,REJECT
 HOST,sdk.hzzfcm.com,REJECT
 HOST,sdk.markmedia.com.cn,REJECT
+HOST,sdkaction.biz.weibo.com,REJECT
 HOST,sdkapi.cloooud.com,REJECT
 HOST,sdkapp.uve.weibo.com,REJECT
 HOST,sdkauth.hpplay.cn,REJECT
+HOST,sdkclick.biz.weibo.com,REJECT
+HOST,sdkclick.uve.weibo.com,REJECT
 HOST,sdkconf.avlyun.com,REJECT
 HOST,sdkconfig.ad.intl.xiaomi.com,REJECT
 HOST,sdkconfig.play.aiseet.atianqi.com,REJECT
 HOST,sdkconfig.video.qq.com,REJECT
+HOST,sdkmonitor.biz.weibo.com,REJECT
 HOST,sdkoptedge.chinanetcenter.com,REJECT
 HOST,sdownload.stargame.com,REJECT
 HOST,search.ixigua.com,REJECT
@@ -812,11 +823,13 @@ HOST,search3-search.ixigua.com,REJECT
 HOST,search5-search-hl.ixigua.com,REJECT
 HOST,search5-search.ixigua.com,REJECT
 HOST,securemetrics.apple.com,REJECT
+HOST,seeds-sina.xycdn.com,REJECT
 HOST,sensors-log.dongqiudi.com,REJECT
 HOST,sentry.music.163.com,REJECT
 HOST,service.changhong.upgrade2.huan.tv,REJECT
 HOST,service.vmos.cn,REJECT
 HOST,sf16-static.i18n-pglstatp.com,REJECT
+HOST,sh.jd.com,REJECT
 HOST,shihuo-new.log.shihuocdn.cn,REJECT
 HOST,shihuo.log.shihuocdn.cn,REJECT
 HOST,shouji.sogou.com,REJECT
@@ -862,6 +875,7 @@ HOST,tmfmazu-wangka.m.qq.com,REJECT
 HOST,tmfmazu.m.qq.com,REJECT
 HOST,tmfsdk.m.qq.com,REJECT
 HOST,tmfsdktcpv4.m.qq.com,REJECT
+HOST,toblog.volceapplog.com,REJECT
 HOST,tpa-hcdn.iqiyi.com,REJECT
 HOST,trace.aqyad.com,REJECT
 HOST,tracelog-debug.qquanquan.com,REJECT
@@ -913,11 +927,14 @@ HOST,vipgslb.hpplay.cn,REJECT
 HOST,virusinfo-cloudscan-cn.heytapmobi.com,REJECT
 HOST,vlive.qqvideo.tc.qq.com,REJECT
 HOST,volc.bj.ad.track.66mobi.com,REJECT
+HOST,vs.biz.weibo.com,REJECT
 HOST,w1.askwai.com,REJECT
 HOST,w1.gskwai.com,REJECT
 HOST,w1.kskwai.com,REJECT
 HOST,watson.microsoft.com,REJECT
 HOST,watson.telemetry.microsoft.com,REJECT
+HOST,wbapp.mobile.sina.cn,REJECT
+HOST,wbapp.uve.weibo.com,REJECT
 HOST,wcp.taobao.com,REJECT
 HOST,weather-analytics-events.apple.com,REJECT
 HOST,weather-community-drcn.weather.dbankcloud.cn,REJECT
