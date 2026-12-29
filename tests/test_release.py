@@ -82,7 +82,8 @@ class ReleaseTests(unittest.TestCase):
         for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf'):
             text = Path(name).read_text()
             groups = re.findall(r'^static=([^,]+),', text, re.M)
-            self.assertTrue(expected | {'Nodes', 'HongKong', 'Japan', 'Singapore', 'USA'} <= set(groups))
+            self.assertTrue(expected | {'Nodes'} <= set(groups))
+            self.assertTrue({'HongKong', 'Japan', 'Singapore', 'USA'}.isdisjoint(groups))
             self.assertEqual(len(groups), len(set(groups)))
             self.assertIn('geoip, cn, direct\nfinal, proxy', text)
             if name == 'QX-Lazy-Global.conf':

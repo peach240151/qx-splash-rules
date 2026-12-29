@@ -1051,7 +1051,7 @@ def write_if_changed(path, text):
 
 # ============================================================
 # 分流策略（国内外流量划分）
-# 本地订阅版与上游直连版共用分流分组（海外、直连、AI + 地区组），上游直连版在通用远程规则之前加载，本地订阅版内联。
+# 本地订阅版与上游直连版共用分流分组（海外、直连、AI），上游直连版在通用远程规则之前加载，本地订阅版内联。
 # 维护：直接增删下面的域名即可；所有 host-suffix 规则均为「域名后缀匹配」。
 # ============================================================
 LAN_DOMAINS = ('local', 'lan', 'home.arpa', 'localdomain')
@@ -1197,7 +1197,7 @@ def render_lazy_local_conf(today, total, rw_count, mitm_count):
     return (
         '# ============================================================\n'
         '# NAME: QX-Lazy-Global-Local\n'
-        '# DESC: Quantumult X 本地订阅版（分流 / 重写 / MITM 均指向本仓库合并快照，不订阅第三方上游；分流仅保留海外、直连、AI + 地区组）\n'
+        '# DESC: Quantumult X 本地订阅版（分流 / 重写 / MITM 均指向本仓库合并快照，不订阅第三方上游；分流仅保留海外、直连、AI）\n'
         '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
         % stats +
         '# ROUTING: 局域网直连 → AI / 海外分流 → 国内直连 → geoip, cn → final, proxy\n'

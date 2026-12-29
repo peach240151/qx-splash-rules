@@ -5,7 +5,6 @@ import unittest
 from pathlib import Path
 
 SERVICES = 'AI Overseas'.split()
-REGIONS = {'HongKong': '香港 HK01', 'Japan': 'JP02', 'Singapore': 'sg-03', 'USA': '美国 US4'}
 
 
 def sections(path):
@@ -37,12 +36,8 @@ class ProfileTests(unittest.TestCase):
             selector = service + 'Nodes'
             self.assertIn(selector, groups[service][1])
             self.assertTrue(any('regex' in item for item in groups[selector][1]))
-            self.assertTrue({'Fastest', 'Failover', *REGIONS} <= set(groups[service][1]))
-        for name, example in REGIONS.items():
-            pattern = next(s.split('=', 1)[1] for s in groups[name][1]
-                           if s.startswith(('server-tag-regex=', 'policy-regex-filter=')))
-            self.assertRegex(example, pattern)
-            self.assertNotRegex('Australia Russia', pattern)
+            self.assertTrue({'Fastest', 'Failover'} <= set(groups[service][1]))
+        self.assertTrue({'HongKong', 'Japan', 'Singapore', 'USA'}.isdisjoint(groups))
         self.assertEqual(groups['Fastest'][0], 'url-test' if sr else 'url-latency-benchmark')
         self.assertEqual(groups['Failover'][0], 'fallback' if sr else 'available')
         def visit(name, parents):

@@ -52,17 +52,17 @@
 
 | 文件 | 用途 |
 |---|---|
-| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Global.conf` | 分组完整版（海外 / 直连 / AI 分流 + 地区组 + 加密 DNS + `RULE-SET` 去广告 + 原生重写 + MITM，`FINAL,Gateway`） |
-| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Lite.conf` | 分组轻量版（海外 / 直连 / AI 分流 + 地区组 + 加密 DNS + `RULE-SET` 去广告，无重写与 MITM） |
+| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Global.conf` | 分组完整版（海外 / 直连 / AI 分流 + 加密 DNS + `RULE-SET` 去广告 + 原生重写 + MITM，`FINAL,Gateway`） |
+| `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-Lite.conf` | 分组轻量版（海外 / 直连 / AI 分流 + 加密 DNS + `RULE-SET` 去广告，无重写与 MITM） |
 | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.module` | 去开屏模块（仅重写 + `%APPEND%` MITM，适合叠加到已有配置） |
 | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.conf` | 纯去广告完整配置（`FINAL,DIRECT`，不接管代理） |
 | `https://raw.githubusercontent.com/peach240151/qx-splash-rules/main/shadowrocket/Shadowrocket-AdBlock.list` | 纯规则集（`IP-CIDR6` 标准语法），用于 `RULE-SET` 远程订阅 |
 
 详细导入步骤与注意事项见 [shadowrocket/README.md](shadowrocket/README.md)。
 
-## 三、分流策略与地区组
+## 三、分流策略
 
-分流精简为 **海外、直连、AI** 三类，并保留 **地区组** 与自动测速/故障切换组：
+分流精简为 **海外、直连、AI** 三类，配合手选节点与自动测速/故障切换组：
 
 | 分流类型 | 策略组 | 覆盖范围 |
 |---|---|---|
@@ -70,9 +70,8 @@
 | **海外** | `Overseas`（及兜底 `proxy` / `Gateway`） | Google、YouTube、Meta、X、Telegram、GitHub、流媒体、社区及其他海外服务 |
 | **直连** | `direct` / `DIRECT` | 国内常用域名、`.cn`、Apple / Microsoft / Steam 下载、局域网与 `geoip, cn` |
 
-**地区组与选节点**
-- 内置四个地区组：**`HongKong`**（香港）、**`Japan`**（日本）、**`Singapore`**（新加坡）、**`USA`**（美国），按节点名称自动筛选；无匹配时可改用对应手选组（`AINodes` / `OverseasNodes` / `Nodes` / `Manual`）。
-- 例如让 AI 走美国节点、其他海外流量走香港或日本节点：将 `AI` 选为 `USA`（或 `AINodes` 内单选）、将 `Overseas` 选为 `HongKong` / `Japan`（或 `OverseasNodes` 内单选）。
+**选节点方式**
+- 例如让 AI 与其他海外流量使用不同节点：将 `AI` 选为 `AINodes`、`Overseas` 选为 `OverseasNodes`，再分别在对应组内挑选节点；也可直接使用通用手选组（`Nodes` / `Manual`）。
 - `Failover` 按可用性自动切换，`Fastest` 按延迟测速选节点（默认间隔 600 秒、容差 50 毫秒）。
 - **DNS**：QX 配置默认使用阿里 DoH，`.cn` 子域使用腾讯 DoH，局域网后缀交给系统解析；Shadowrocket 分组版启用 IPv6 但不优先，DoH 故障时可能回退到明文 DNS。
 - **旧版升级**：请下载为新配置并迁移节点订阅与本地设置，仅刷新远程规则不会更新策略组结构。
