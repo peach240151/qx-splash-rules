@@ -7,6 +7,7 @@ errs = []
 # 1) 输出文件存在且非空
 req_files = [
     'QX-Splash-AdBlock.list', 'QX-Splash-Rewrite.conf', 'QX-MITM-Hosts.conf',
+    'QX-Lazy-Global-Local.conf', 'QX-Lazy-Global.conf',
     'shadowrocket/Shadowrocket-AdBlock.conf', 'shadowrocket/Shadowrocket-AdBlock.list',
     'shadowrocket/Shadowrocket-AdBlock.module', 'shadowrocket/Shadowrocket-Global.conf',
     'shadowrocket/Shadowrocket-Lite.conf',
@@ -116,27 +117,77 @@ for raw in open('QX-MITM-Hosts.conf', encoding='utf-8'):
         qx_mitm_hosts = [h.strip() for h in raw.split('=', 1)[1].split(',') if h.strip()]
         break
 
+# 4b) 本地订阅版（QX-Lazy-Global-Local.conf）：
+#     校验分流/重写/MITM 三条订阅均指向本仓库快照、内置已知资源解析器、无第三方上游与残留内联规则
+expect_filter_subs = [build.SELF_RAW + '/QX-Splash-AdBlock.list']
+expect_rw_subs = [
+    build.SELF_RAW + '/QX-Splash-Rewrite.conf',
+    build.SELF_RAW + '/QX-MITM-Hosts.conf',
+]
+ll_sub_counts = {}
+for ll_file, ll_expect_tail in [('QX-Lazy-Global-Local.conf', 'final, proxy')]:
+    ll_sec = ''
+    ll_has_parser = False
+    ll_filter_remotes = []
+    ll_rw_remotes = []
+    ll_filter_tail = ''
+    for i, raw in enumerate(open(ll_file, encoding='utf-8'), 1):
+        s = raw.strip()
+        if not s or s.startswith('#'):
+            continue
+        if s.startswith('[') and s.endswith(']'):
+            ll_sec = s.lower()
+            continue
+        if ll_sec == '[general]' and s.lower().startswith('resource_parser_url'):
+            ll_has_parser = True
+            if s.split('=', 1)[1].strip() != build.RESOURCE_PARSER_URL:
+                errs.append(f'{ll_file}:{i} resource_parser_url must be the bundled parser ({build.RESOURCE_PARSER_URL}); got: {s[:120]}')
+        elif ll_sec == '[filter_remote]':
+            ll_filter_remotes.append(s.split(',', 1)[0].strip())
+        elif ll_sec == '[rewrite_remote]':
+            ll_rw_remotes.append(s.split(',', 1)[0].strip())
+        elif ll_sec == '[filter_local]':
+            ll_filter_tail = s.lower()
+            if s.upper().endswith(',REJECT'):
+                errs.append(f'{ll_file}:{i} unexpected inline REJECT rule in [filter_local]: {s[:80]}')
+        elif ll_sec == '[rewrite_local]':
+            errs.append(f'{ll_file}:{i} [rewrite_local] should be empty (use [rewrite_remote]): {s[:80]}')
+        elif ll_sec == '[mitm]' and s.lower().startswith('hostname'):
+            errs.append(f'{ll_file}:{i} [mitm] should not inline hostname (subscribed via QX-MITM-Hosts.conf)')
+
+    if not ll_has_parser:
+        errs.append(f'{ll_file} missing resource_parser_url in [general]')
+    if ll_filter_remotes != expect_filter_subs:
+        errs.append(f'{ll_file} [filter_remote] mismatch: got {ll_filter_remotes}, expected {expect_filter_subs}')
+    if ll_rw_remotes != expect_rw_subs:
+        errs.append(f'{ll_file} [rewrite_remote] mismatch: got {ll_rw_remotes}, expected {expect_rw_subs}')
+    if ll_filter_tail != ll_expect_tail:
+        errs.append(f'{ll_file} [filter_local] must end with "{ll_expect_tail}" (got: {ll_filter_tail})')
+    ll_sub_counts[ll_file] = len(ll_filter_remotes) + len(ll_rw_remotes)
+
 # 4c) Shared policies and the two delivery modes of the service rules.
 def section(path, name):
     body = Path(path).read_text().split(f'[{name}]\n', 1)[1].split('\n[', 1)[0]
     return [line.strip() for line in body.splitlines() if line.strip() and not line.startswith('#')]
 
 
-path = 'QX-Lazy-Global.conf'
-expected = [s for s in build.routing_local_rules(False) if s and not s.startswith('#')]
-if section(path, 'filter_local') != expected + ['final, proxy']:
-    errs.append(f'{path} local routing mismatch')
-if section(path, 'policy') != build.lazy_policies():
-    errs.append(f'{path} policy mismatch')
-remotes = section(path, 'filter_remote')
-if remotes.count(build.LAZY_REMOTE) != 1:
-    errs.append('Missing or duplicated service list')
-else:
-    pos = remotes.index(build.LAZY_REMOTE)
-    if (not pos or len(remotes[pos+1:]) != 4
-            or any('force-policy=reject' not in l for l in remotes[:pos])
-            or any('/ConnersHua/RuleGo/' not in l for l in remotes[pos+1:])):
-        errs.append('Expected ad filters, service routes, then four RuleGo lists')
+for path in ('QX-Lazy-Global-Local.conf', 'QX-Lazy-Global.conf'):
+    inline = path.endswith('-Local.conf')
+    expected = [s for s in build.routing_local_rules(inline) if s and not s.startswith('#')]
+    if section(path, 'filter_local') != expected + ['final, proxy']:
+        errs.append(f'{path} local routing mismatch')
+    if section(path, 'policy') != build.lazy_policies():
+        errs.append(f'{path} policy mismatch')
+    if not inline:
+        remotes = section(path, 'filter_remote')
+        if remotes.count(build.LAZY_REMOTE) != 1:
+            errs.append('Missing or duplicated service list')
+        else:
+            pos = remotes.index(build.LAZY_REMOTE)
+            if (not pos or len(remotes[pos+1:]) != 4
+                    or any('force-policy=reject' not in l for l in remotes[:pos])
+                    or any('/ConnersHua/RuleGo/' not in l for l in remotes[pos+1:])):
+                errs.append('Expected ad filters, service routes, then four RuleGo lists')
 
 if Path('QX-Lazy-Services.list').read_text().splitlines() != build.lazy_services():
     errs.append('Stale lazy services list')
@@ -164,7 +215,7 @@ for rule in build.routing_local_rules():
         errs.append(f'unexpected rule: {rule}')
 
 # 4d) 严格校验所有 QX 配置的 [policy] 语法（禁止重定义内置策略、禁止混用候选策略与 regex 筛选）
-for qx_conf in ('QX-Lazy-Global.conf', 'QX-Lite.conf'):
+for qx_conf in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf'):
     pol_lines = section(qx_conf, 'policy')
     defined = set()
     parsed_pols = []
@@ -203,9 +254,6 @@ for name, hosts in [('QX-MITM-Hosts.conf', qx_mitm_hosts), ('Shadowrocket [MITM]
         if h.lower() in build.OFFTOPIC_HOSTS:
             errs.append(f'{name} offtopic host leaked: {h}')
 
-for filename, expected in build.advanced_profiles(Path('QX-Splash-AdBlock.list').read_text()).items():
-    if Path(filename).read_text() != expected:
-        errs.append(f'{filename} out of sync')
 for line in build.parse_rewrites(Path('QX-Splash-Rewrite.conf').read_text()):
     action = re.split(r'\s+url\s+', line, maxsplit=1)[1]
     if action.lower().startswith('script') and not re.fullmatch(
@@ -230,4 +278,4 @@ if expect_sr not in srd:
 
 if errs:
     print('\n'.join(errs)); sys.exit(1)
-print(f'validation OK (filter={qx_filter_count}, qx_rw={qx_rw_count}, qx_mh={len(qx_mitm_hosts)}, sr_rw={sr_rw_count}, sr_mh={len(sr_mitm_hosts)}, js={len(used_js)})')
+print(f'validation OK (filter={qx_filter_count}, qx_rw={qx_rw_count}, qx_mh={len(qx_mitm_hosts)}, gl_subs={ll_sub_counts["QX-Lazy-Global-Local.conf"]}, sr_rw={sr_rw_count}, sr_mh={len(sr_mitm_hosts)}, js={len(used_js)})')

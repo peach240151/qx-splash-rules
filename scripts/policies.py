@@ -1,7 +1,7 @@
 """Node selection policies shared by the QX and Shadowrocket generators."""
 
-SERVICES = ('AI', 'Apple', 'Media', 'Telegram', 'Dev', 'Games', 'Downloads', 'Overseas')
-DIRECT_FIRST = {'Apple', 'Games', 'Downloads'}
+SERVICES = ('AI', 'Overseas')
+DIRECT_FIRST = set()
 REGIONS = {
     'HongKong': '香港|港区|🇭🇰|Hong[ -]?Kong|HK',
     'Japan': '日本|东京|東京|大阪|🇯🇵|Japan|Tokyo|JP',

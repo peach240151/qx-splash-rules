@@ -64,48 +64,35 @@ class ReleaseTests(unittest.TestCase):
             self.assertTrue(build.bad_host(host))
 
     def test_service_routing(self):
-        text = Path('QX-Service.list').read_text()
-        policies = set()
-        suffixes = {}
-        for line in text.splitlines():
-            if line.startswith('#'):
-                continue
-            kind, domain, policy = map(str.strip, line.split(','))
-            policies.add(policy.lower())
-            if kind.lower() == 'host-suffix':
-                self.assertNotIn(domain, suffixes)
-                suffixes[domain] = policy
-        for domain, expected in [('gemini.google.com', 'AI'), ('www.youtube.com', 'Media'),
-                                 ('cdn.steamcontent.com', 'Downloads'), ('api.github.com', 'Dev'),
-                                 ('t.me', 'Telegram'), ('www.qq.com', 'direct'), ('api.openai.com', 'AI'),
-                                 ('www.apple.com', 'Apple'), ('xbox.com', 'Games')]:
+        routes = build.service_routes()
+        self.assertEqual({p for _, p in routes}, {'AI', 'Overseas', 'direct'})
+        suffixes = dict(routes)
+        for domain, expected in [('gemini.google.com', 'AI'), ('api.openai.com', 'AI'),
+                                 ('www.youtube.com', 'Overseas'), ('api.github.com', 'Overseas'),
+                                 ('t.me', 'Overseas'), ('www.google.com', 'Overseas'),
+                                 ('www.qq.com', 'direct'), ('www.apple.com', 'direct'),
+                                 ('cdn.steamcontent.com', 'direct')]:
             actual = next((p for h, p in suffixes.items() if domain == h or domain.endswith('.' + h)), None)
             self.assertEqual(actual, expected, domain)
-        ads = [s for s in Path('QX-Splash-AdBlock.list').read_text().splitlines()
-               if s and not s.startswith('#')]
-        self.assertEqual(text.splitlines()[1:1+len(ads)], ads)
-        profile = Path('QX-Lite.conf').read_text()
-        groups = set(re.findall(r'^(?:available|static)=([^,]+)', profile.lower(), re.M))
-        self.assertTrue((policies | {'default', 'failover', 'manual'}) <= groups | {'direct', 'reject'})
-        self.assertNotIn('force-policy', profile)
-        self.assertNotIn('[mitm]', profile)
-        self.assertNotIn('[rewrite_remote]', profile)
 
     def test_lazy_services(self):
-        expected = {'AI', 'Apple', 'Media', 'Telegram', 'Dev', 'Games', 'Downloads', 'Overseas'}
+        expected = {'AI', 'Overseas'}
         rules = [s.split(', ') for s in Path('QX-Lazy-Services.list').read_text().splitlines()]
         self.assertEqual({p for _, _, p in rules}, expected)
-        text = Path('QX-Lazy-Global.conf').read_text()
-        groups = re.findall(r'^static=([^,]+),', text, re.M)
-        self.assertTrue(expected | {'Nodes'} <= set(groups))
-        self.assertEqual(len(groups), len(set(groups)))
-        self.assertIn('geoip, cn, direct\nfinal, proxy', text)
-        self.assertEqual(text.count('force-policy=Overseas'), 2)
-        self.assertLess(text.index('QX-Lazy-Services.list'), text.index('/ConnersHua/'))
-        for domain, expected in [('gemini.google.com', 'AI'), ('dl.google.com', 'Downloads'),
-                                 ('www.google.com', 'Overseas'), ('youtube.com', 'Media'),
-                                 ('github.com', 'Dev'), ('t.me', 'Telegram'),
-                                 ('icloud.com', 'Apple'), ('steamcommunity.com', 'Games')]:
+        for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf'):
+            text = Path(name).read_text()
+            groups = re.findall(r'^static=([^,]+),', text, re.M)
+            self.assertTrue(expected | {'Nodes', 'HongKong', 'Japan', 'Singapore', 'USA'} <= set(groups))
+            self.assertEqual(len(groups), len(set(groups)))
+            self.assertIn('geoip, cn, direct\nfinal, proxy', text)
+            if name == 'QX-Lazy-Global.conf':
+                self.assertEqual(text.count('force-policy=Overseas'), 2)
+                self.assertLess(text.index('QX-Lazy-Services.list'), text.index('/ConnersHua/'))
+            else:
+                self.assertIn(Path('QX-Lazy-Services.list').read_text(), text)
+        for domain, expected in [('gemini.google.com', 'AI'), ('api.openai.com', 'AI'),
+                                 ('www.google.com', 'Overseas'), ('youtube.com', 'Overseas'),
+                                 ('github.com', 'Overseas'), ('t.me', 'Overseas')]:
             policy = next(p for _, h, p in rules if domain == h or domain.endswith('.' + h))
             self.assertEqual(policy, expected, domain)
 
@@ -124,15 +111,15 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual('[MITM]' in text, with_mitm)
             self.assertEqual('[URL Rewrite]' in text, with_mitm)
             rules = [l.split(',') for l in text.splitlines() if l.startswith('DOMAIN-SUFFIX,')]
-            for domain, expected in [('gemini.google.com', 'AI'), ('dl.google.com', 'Downloads'),
-                                     ('www.google.com', 'Overseas'), ('youtube.com', 'Media'),
-                                     ('github.com', 'Dev'), ('t.me', 'Telegram'),
-                                     ('icloud.com', 'Apple'), ('steamcommunity.com', 'Games')]:
+            for domain, expected in [('gemini.google.com', 'AI'), ('api.openai.com', 'AI'),
+                                     ('www.google.com', 'Overseas'), ('youtube.com', 'Overseas'),
+                                     ('github.com', 'Overseas'), ('t.me', 'Overseas'),
+                                     ('icloud.com', 'DIRECT'), ('www.qq.com', 'DIRECT')]:
                 policy = next(p for _, h, p in rules if domain == h or domain.endswith('.' + h))
                 self.assertEqual(policy, expected, f'{name}:{domain}')
 
     def test_qx_policy_syntax(self):
-        for name in ('QX-Lazy-Global.conf', 'QX-Lite.conf'):
+        for name in ('QX-Lazy-Global.conf', 'QX-Lazy-Global-Local.conf'):
             text = Path(name).read_text(encoding='utf-8')
             body = text.split('[policy]\n', 1)[1].split('\n[', 1)[0]
             lines = [l.strip() for l in body.splitlines() if l.strip() and not l.startswith('#')]

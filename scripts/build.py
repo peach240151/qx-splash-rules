@@ -1051,7 +1051,7 @@ def write_if_changed(path, text):
 
 # ============================================================
 # 分流策略（国内外流量划分）
-# 懒人配置使用服务分组，在通用远程规则之前加载。
+# 本地订阅版与上游直连版共用分流分组（海外、直连、AI + 地区组），上游直连版在通用远程规则之前加载，本地订阅版内联。
 # 维护：直接增删下面的域名即可；所有 host-suffix 规则均为「域名后缀匹配」。
 # ============================================================
 LAN_DOMAINS = ('local', 'lan', 'home.arpa', 'localdomain')
@@ -1156,19 +1156,70 @@ def lazy_setup():
 
 
 
+def render_lazy_local_conf(today, total, rw_count, mitm_count):
+    """生成 QX-Lazy-Global-Local.conf（本地订阅版：分流/重写/MITM 均订阅本仓库合并快照）。"""
+    stats = (total, rw_count, mitm_count)
+    general = (
+        '[general]\n'
+        'resource_parser_url = ' + RESOURCE_PARSER_URL + '\n'
+        'network_check_url = http://www.apple.com/library/test/success.html\n'
+        'server_check_url = http://cp.cloudflare.com/generate_204\n'
+        'dns_exclusion_list = *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, *.cmbchina.com\n'
+        'udp_drop_list = 443\n'
+        'fallback_udp_policy = reject\n'
+        'excluded_routes = 239.255.255.250/32\n'
+        'icmp_auto_reply = true\n\n'
+        '[dns]\n'
+        + '\n'.join(QX_DNS) + '\n' +
+        'circumvent-ipv4-answer = 127.0.0.1, 0.0.0.0, 61.160.148.90, 182.43.124.6, 124.236.16.201, 39.102.194.95, 106.74.25.198, 183.192.65.101, 36.135.17.248, 36.135.82.110, 39.105.1.17, 39.130.181.72, 39.130.181.73, 39.173.74.185, 47.92.198.202, 111.22.226.1, 111.28.0.32, 111.31.192.110, 111.44.246.131, 111.56.127.216, 111.63.132.170, 112.15.232.43, 112.17.14.211, 112.54.50.50, 117.156.25.11, 117.187.6.14, 117.187.10.42, 120.202.17.103, 120.204.204.201, 120.209.204.204, 120.222.19.204, 121.4.135.105, 183.203.36.19, 183.203.36.36, 183.207.72.18, 183.213.92.2, 183.220.145.129, 183.252.183.9, 211.137.54.227, 211.137.117.149, 211.137.133.69, 211.138.218.190, 211.139.25.61, 211.139.145.129, 218.201.25.129, 218.201.25.130, 218.203.122.98, 221.130.39.3, 221.180.160.221\n'
+        'circumvent-ipv6-answer = ::\n\n'
+    )
+    tail = (
+        '[filter_remote]\n'
+        '# 1) 分流规则订阅（本仓库合并快照，已安全过滤与去重）\n'
+        + SELF_RAW + '/QX-Splash-AdBlock.list, tag=QX综合去开屏, force-policy=reject, update-interval=86400, enabled=true\n\n'
+        '[rewrite_remote]\n'
+        '# 2) 重写规则订阅（本仓库合并快照）\n'
+        + SELF_RAW + '/QX-Splash-Rewrite.conf, tag=QX开屏重写, update-interval=86400, enabled=true\n'
+        '# 3) MITM 主机名订阅（自带占位重写行，QX 自动合并其中 hostname）\n'
+        + SELF_RAW + '/QX-MITM-Hosts.conf, tag=QX开屏MITM主机, update-interval=86400, enabled=true\n\n'
+        '[server_local]\n\n'
+        '[filter_local]\n'
+        + '\n'.join(routing_local_rules()) + '\n'
+    )
+    rw_mitm = (
+        '[rewrite_local]\n\n'
+        '[task_local]\n\n'
+        '[http_backend]\n\n'
+        '[mitm]\n'
+        'skip_validating_cert = false\n'
+    )
+    return (
+        '# ============================================================\n'
+        '# NAME: QX-Lazy-Global-Local\n'
+        '# DESC: Quantumult X 本地订阅版（分流 / 重写 / MITM 均指向本仓库合并快照，不订阅第三方上游；分流仅保留海外、直连、AI + 地区组）\n'
+        '# STATS: 订阅本仓库快照：分流规则 %d 条（全 REJECT）｜URL 重写 %d 条｜MITM 主机 %d 个\n'
+        % stats +
+        '# ROUTING: 局域网直连 → AI / 海外分流 → 国内直连 → geoip, cn → final, proxy\n'
+        '# USAGE: 填写 [server_remote] 后在策略组中选择节点。\n'
+        '# NOTE: 分流 / 重写 / MITM 均只订阅本仓库快照（不订第三方上游）；机场节点需你自行填写，未填则代理不可用（去广告规则仍生效）。\n'
+        '# UPDATED: %s (auto-sync)\n' % today +
+        '# ============================================================\n\n'
+        + general + lazy_setup()
+        + tail +
+        'final, proxy\n\n'
+        + rw_mitm
+    )
+
+
 SR_RW_ACTIONS = ('reject', 'reject-200', 'reject-img', 'reject-dict', 'reject-array')
 
 
-# Keep ad rules and service routing in the same ordered subscription.
+# Service routing: only AI, Overseas, and direct.
 def service_routes():
-    by_label = {'Apple': 'Apple', 'Steam 下载': 'Games', 'Telegram': 'Telegram',
-                'GitHub': 'Dev', 'AI 服务': 'AI', '流媒体 / 音乐': 'Media',
-                '开发者 / 云服务': 'Dev'}
+    by_label = {'AI 服务': 'AI'}
     overrides = {
         'AI': 'gemini.google.com aistudio.google.com generativelanguage.googleapis.com',
-        'Media': 'youtube.com youtu.be ytimg.com googlevideo.com disneyplus.com disney-plus.net dssott.com',
-        'Games': 'steamcommunity.com xbox.com xboxlive.com playstation.com playstation.net',
-        'Downloads': 'steamcontent.com windowsupdate.com dl.google.com dl.l.google.com update.googleapis.com',
     }
     routes = {domain: policy for policy, names in overrides.items() for domain in names.split()}
     for groups, default in [(CN_DIRECT_GROUPS, 'direct'), (DIRECT_OVERSEAS_GROUPS, 'direct'),
@@ -1178,32 +1229,6 @@ def service_routes():
                 routes.setdefault(domain, by_label.get(label, default))
     routes['cn'] = 'direct'
     return sorted(routes.items(), key=lambda pair: -pair[0].count('.'))
-
-
-def advanced_profiles(list_txt):
-    routes = service_routes()
-    rules = [line for line in list_txt.splitlines() if line and not line.startswith('#')]
-    blocked = {value.lower() for kind, value in parse_filter(list_txt) if kind == 'HOST-SUFFIX'}
-    services = [f'host-suffix, {h}, {p}' for h, p in routes
-                if not any(h == d or h.endswith('.' + d) for d in blocked)]
-    rules += ['# Service routing'] + services
-    files = {'QX-Service.list': '# QX-Service (Lite only)\n' + '\n'.join(rules) + '\n'}
-    policies = qx_policies(airport=True)
-    lan = [line for line in routing_local_rules() if line.startswith(('ip-cidr,', 'ip6-cidr,'))]
-    lan += [f'host-suffix, {d}, direct' for d in LAN_DOMAINS]
-    lines = ['# QX-Lite | 请在 server_remote 填写订阅并保持 tag=Airport',
-             '[general]', 'server_check_url = https://cp.cloudflare.com/generate_204',
-             'network_check_url = http://www.apple.com/library/test/success.html',
-             'fallback_udp_policy = reject',
-             'dns_exclusion_list = *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, *.cmbchina.com',
-             '', '[dns]', *QX_DNS,
-             '', '[policy]', *policies, '', '[server_remote]',
-             '# https://example.com/sub, tag=Airport, enabled=true', '', '[filter_remote]',
-             SELF_RAW + '/QX-Service.list, tag=Services, update-interval=86400, enabled=true',
-             '', '[server_local]', '', '[filter_local]', *lan, 'geoip, cn, direct', 'final, Default',
-             '', '[rewrite_local]', '', '[task_local]', '', '[http_backend]']
-    files['QX-Lite.conf'] = '\n'.join(lines) + '\n'
-    return files
 
 
 SR_SKIP_PROXY = (
@@ -1376,9 +1401,10 @@ def emit(r):
     if write_if_changed(os.path.join(ROOT, 'QX-Splash-Rewrite.conf'), rwconf_txt):
         changed.append('QX-Splash-Rewrite.conf')
 
-    for filename, data in advanced_profiles(list_txt).items():
-        if write_if_changed(os.path.join(ROOT, filename), data):
-            changed.append(filename)
+    # ---------- QX-Lazy-Global-Local.conf（本地订阅版） ----------
+    local_global_txt = render_lazy_local_conf(today, total, r['rw_count'], r['MH'])
+    if write_if_changed(os.path.join(ROOT, 'QX-Lazy-Global-Local.conf'), local_global_txt):
+        changed.append('QX-Lazy-Global-Local.conf')
 
     # Keep original upstream URLs. Service policies take precedence over broad RuleGo routes.
     filename = 'QX-Lazy-Services.list'

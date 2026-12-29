@@ -4,7 +4,7 @@ import re
 import unittest
 from pathlib import Path
 
-SERVICES = 'AI Apple Media Games Downloads Dev Telegram Overseas'.split()
+SERVICES = 'AI Overseas'.split()
 REGIONS = {'HongKong': '香港 HK01', 'Japan': 'JP02', 'Singapore': 'sg-03', 'USA': '美国 US4'}
 
 
@@ -59,7 +59,7 @@ class ProfileTests(unittest.TestCase):
 
     def test_qx_import_structure(self):
         order = '[general] [dns] [policy] [server_remote] [filter_remote] [rewrite_remote] [server_local] [filter_local] [rewrite_local] [task_local] [http_backend] [mitm]'.split()
-        for name in ('Lazy-Global', 'Lite'):
+        for name in ('Lazy-Global', 'Lazy-Global-Local'):
             with self.subTest(profile=name):
                 data = sections(Path(f'QX-{name}.conf'))
                 self.assertEqual(list(data), [s for s in order if s in data])

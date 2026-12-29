@@ -8,15 +8,15 @@
 
 | 文件 | 用途 |
 |---|---|
-| `Shadowrocket-Global.conf` | **分组完整版**（推荐）。含加密 DNS、8 个独立服务策略组、`RULE-SET` 去广告、URL 重写与 MITM，`FINAL,Gateway`。 |
-| `Shadowrocket-Lite.conf` | **分组轻量版**。含加密 DNS、8 个独立服务策略组、`RULE-SET` 去广告，无重写与 MITM，不解密流量。 |
+| `Shadowrocket-Global.conf` | **分组完整版**（推荐）。含加密 DNS、海外、直连、AI 分流与地区策略组、`RULE-SET` 去广告、URL 重写与 MITM，`FINAL,Gateway`。 |
+| `Shadowrocket-Lite.conf` | **分组轻量版**。含加密 DNS、海外、直连、AI 分流与地区策略组、`RULE-SET` 去广告，无重写与 MITM，不解密流量。 |
 | `Shadowrocket-AdBlock.conf` | **纯去广告完整配置**。含 `[General]` / `[Rule]` / `[URL Rewrite]` / `[MITM]`，默认 `FINAL,DIRECT`（不接管代理）。 |
 | `Shadowrocket-AdBlock.list` | **纯规则集**（1735 条，Surge/Shadowrocket 规则格式，全部 `REJECT`，IPv6 使用标准 `IP-CIDR6`）。用于远程 `RULE-SET` 订阅。 |
 | `Shadowrocket-AdBlock.module` | **去开屏模块**。仅含 URL 重写与 MITM（`%APPEND%` 合并，不覆盖已有主机名），适合已有自用配置的用户。 |
 
 ## 分组选节点
 
-先添加节点并将全局路由设为「配置」。分组版的 Gateway 默认选 PROXY（首页当前节点），也可以改用手选 Manual、自动测速 Fastest、故障切换 Failover 或地区组。AI 选择 AINodes、Media 选择 MediaNodes 后可分别指定不同节点。地区组按节点名称匹配，未匹配时使用手选。Apple、Games、Downloads 默认直连。
+先添加节点并将全局路由设为「配置」。分组版的 Gateway 默认选 PROXY（首页当前节点），也可以改用手选 Manual、自动测速 Fastest、故障切换 Failover 或地区组。AI 选择 AINodes、Overseas 选择 OverseasNodes 后可分别指定不同节点，也可直接选择港/日/新/美地区组。地区组按节点名称匹配，未匹配时使用手选。国内网站及局域网默认直连。
 
 配置启用 IPv6 但不优先使用。加密 DNS 不可用时会回退到普通 DNS。更新订阅列表仅更新拦截规则，修改组和内联重写需要更新配置。
 
