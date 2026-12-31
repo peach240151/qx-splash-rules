@@ -1,7 +1,7 @@
 # QX-Splash-AdBlock · Shadowrocket 版
 # 由 QX 综合去开屏规则转换
-# 规则 1752 条（全 REJECT）｜URL 重写 644 条｜MITM 主机 468 个
-# UPDATED: 2026-12-29 · 详见 NOTICE.md / LICENSE
+# 规则 1763 条（全 REJECT）｜URL 重写 644 条｜MITM 主机 468 个
+# UPDATED: 2026-12-31 · 详见 NOTICE.md / LICENSE
 
 DOMAIN,adapi.inlcorp.com,REJECT
 DOMAIN,ads-sdk.is.com,REJECT
@@ -451,6 +451,7 @@ DOMAIN,bianxian.com,REJECT
 DOMAIN,bid.shanghailingye.cn,REJECT
 DOMAIN,bj-td-menta-01-callback.advlion.com,REJECT
 DOMAIN,bj.ad.track.66mobi.com,REJECT
+DOMAIN,bjuser.jpush.cn,REJECT
 DOMAIN,books-analytics-events.apple.com,REJECT
 DOMAIN,boost-cmp.hismarttv.com,REJECT
 DOMAIN,bootpreload.uve.weibo.com,REJECT
@@ -478,6 +479,8 @@ DOMAIN,cdn.hpplay.com.cn,REJECT
 DOMAIN,cdn.iads.unitychina.cn,REJECT
 DOMAIN,cdn.liftoff-creatives.io,REJECT
 DOMAIN,cdn.ynuf.aliapp.org,REJECT
+DOMAIN,ce3e75d5-ipv6.jpush.cn,REJECT
+DOMAIN,ce3e75d5.jpush.cn,REJECT
 DOMAIN,cfg.imtt.qq.com,REJECT
 DOMAIN,chat1.jd.com,REJECT
 DOMAIN,cheka.biz.weibo.com,REJECT
@@ -502,6 +505,7 @@ DOMAIN,commdata.v.qq.com,REJECT
 DOMAIN,commercial.shouji.360.cn,REJECT
 DOMAIN,conf.hpplay.cn,REJECT
 DOMAIN,config.chsmarttv.com,REJECT
+DOMAIN,config.jpush.cn,REJECT
 DOMAIN,cpro.baidustatic.com,REJECT
 DOMAIN,crash2.zhihu.com,REJECT
 DOMAIN,crashlyticsreports-pa.googleapis.com,REJECT
@@ -595,6 +599,7 @@ DOMAIN,iadctest.qwapi.com,REJECT
 DOMAIN,iadmoo.apple.com,REJECT
 DOMAIN,ifacelog.iqiyi.com,REJECT
 DOMAIN,im-x.jd.com,REJECT
+DOMAIN,im64.jpush.cn,REJECT
 DOMAIN,image.hpplay.cn,REJECT
 DOMAIN,images.outbrainimg.com,REJECT
 DOMAIN,imdns.hpplay.cn,REJECT
@@ -615,8 +620,6 @@ DOMAIN,irc.qubiankeji.com,REJECT
 DOMAIN,ixav-cse.avlyun.com,REJECT
 DOMAIN,iyfbodn.com,REJECT
 DOMAIN,janapi.jd.com,REJECT
-DOMAIN,jiguang.cn,REJECT
-DOMAIN,jpush.cn,REJECT
 DOMAIN,jpush.html5.qq.com,REJECT
 DOMAIN,jpush.io,REJECT
 DOMAIN,jswebcollects.kugou.com,REJECT
@@ -769,6 +772,7 @@ DOMAIN,rms-drcn.platform.dbankcloud.cn,REJECT
 DOMAIN,roi.soulapp.cn,REJECT
 DOMAIN,rps.hpplay.cn,REJECT
 DOMAIN,rtb.adxsenmeng.com,REJECT
+DOMAIN,s.jpush.cn,REJECT
 DOMAIN,s1.cdn-sg.advlion.com,REJECT
 DOMAIN,saad.ms.zhangyue.net,REJECT
 DOMAIN,saas.hpplay.cn,REJECT
@@ -818,6 +822,7 @@ DOMAIN,shihuo-new.log.shihuocdn.cn,REJECT
 DOMAIN,shihuo.log.shihuocdn.cn,REJECT
 DOMAIN,shouji.sogou.com,REJECT
 DOMAIN,sigmob.com,REJECT
+DOMAIN,sis-ipv6.jpush.cn,REJECT
 DOMAIN,skdisplay.jd.com,REJECT
 DOMAIN,sl.hpplay.cn,REJECT
 DOMAIN,slb-p2p.vcloud.ks-live.com,REJECT
@@ -826,6 +831,8 @@ DOMAIN,smartad.10010.com,REJECT
 DOMAIN,smetrics.samsung.com,REJECT
 DOMAIN,sngmta.qq.com,REJECT
 DOMAIN,ssapi.anythinktech.com,REJECT
+DOMAIN,ssp-sdk-api.jiguang.cn,REJECT
+DOMAIN,ssp-sdk-status.jiguang.cn,REJECT
 DOMAIN,ssp.cloooud.com,REJECT
 DOMAIN,staging-notify.sec.miui.com,REJECT
 DOMAIN,stat.dongqiudi.com,REJECT
@@ -833,6 +840,8 @@ DOMAIN,stat.y.qq.com,REJECT
 DOMAIN,static-s.iqiyi.com,REJECT
 DOMAIN,statichf.shihuocdn.cn,REJECT
 DOMAIN,statics.woozooo.com,REJECT
+DOMAIN,stats-ipv6.jpush.cn,REJECT
+DOMAIN,stats.jpush.cn,REJECT
 DOMAIN,stats.wp.com,REJECT
 DOMAIN,statsigapi.net,REJECT
 DOMAIN,stg-data.ads.heytapmobi.com,REJECT
@@ -872,6 +881,7 @@ DOMAIN,tracker.gitee.com,REJECT
 DOMAIN,tracking-adnet.vivo.com.cn,REJECT
 DOMAIN,tracking.miui.com,REJECT
 DOMAIN,tracking.rus.miui.com,REJECT
+DOMAIN,tsis.jpush.cn,REJECT
 DOMAIN,tstatic.66mobi.com,REJECT
 DOMAIN,tuiguang.meitu.com,REJECT
 DOMAIN,tvapp.hpplay.cn,REJECT
@@ -900,6 +910,7 @@ DOMAIN,update.avlyun.sec.miui.com,REJECT
 DOMAIN,update.lejiao.tv,REJECT
 DOMAIN,upgrade-update.hismarttv.com,REJECT
 DOMAIN,uranus.jd.com,REJECT
+DOMAIN,user.jpush.cn,REJECT
 DOMAIN,utoken.umeng.com,REJECT
 DOMAIN,v.110route.cn,REJECT
 DOMAIN,v2-api-channel-launcher.hismarttv.com,REJECT

@@ -14,7 +14,7 @@
 
 ## 规则规模
 
-每日由 GitHub Actions 重建合并快照：共去重分流规则 **1752** 条（HOST 948 / HOST-SUFFIX 705 / HOST-KEYWORD 34 / IP-CIDR 60 / IP6-CIDR 4 / USER-AGENT 1），URL 重写 **676** 条，MITM 主机 **481** 个。
+每日由 GitHub Actions 重建合并快照：共去重分流规则 **1763** 条（HOST 959 / HOST-SUFFIX 705 / HOST-KEYWORD 34 / IP-CIDR 60 / IP6-CIDR 4 / USER-AGENT 1），URL 重写 **676** 条，MITM 主机 **481** 个。
 
 规则来源与许可见 [NOTICE.md](NOTICE.md)，版本更新记录见 [CHANGELOG.md](CHANGELOG.md)，实机检查见 [客户端验收清单](VERIFY.md)。
 

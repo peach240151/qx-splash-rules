@@ -7,15 +7,15 @@
 #   - DivineEngine 神机规则  Advertising.list  (经 HengLiu2282/DivineEngine 镜像)
 #   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告
 #   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）
-# UPDATED: 2026-12-29 (auto-sync)
+# UPDATED: 2026-12-31 (auto-sync)
 # POLICY: REJECT
-# HOST : 948
+# HOST : 959
 # HOST-SUFFIX : 705
 # HOST-KEYWORD : 34
 # IP-CIDR : 60
 # IP6-CIDR : 4
 # USER-AGENT : 1
-# TOTAL: 1752
+# TOTAL: 1763
 # DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。
 
 # ---------- HOST ----------
@@ -467,6 +467,7 @@ HOST,bianxian.com,REJECT
 HOST,bid.shanghailingye.cn,REJECT
 HOST,bj-td-menta-01-callback.advlion.com,REJECT
 HOST,bj.ad.track.66mobi.com,REJECT
+HOST,bjuser.jpush.cn,REJECT
 HOST,books-analytics-events.apple.com,REJECT
 HOST,boost-cmp.hismarttv.com,REJECT
 HOST,bootpreload.uve.weibo.com,REJECT
@@ -494,6 +495,8 @@ HOST,cdn.hpplay.com.cn,REJECT
 HOST,cdn.iads.unitychina.cn,REJECT
 HOST,cdn.liftoff-creatives.io,REJECT
 HOST,cdn.ynuf.aliapp.org,REJECT
+HOST,ce3e75d5-ipv6.jpush.cn,REJECT
+HOST,ce3e75d5.jpush.cn,REJECT
 HOST,cfg.imtt.qq.com,REJECT
 HOST,chat1.jd.com,REJECT
 HOST,cheka.biz.weibo.com,REJECT
@@ -518,6 +521,7 @@ HOST,commdata.v.qq.com,REJECT
 HOST,commercial.shouji.360.cn,REJECT
 HOST,conf.hpplay.cn,REJECT
 HOST,config.chsmarttv.com,REJECT
+HOST,config.jpush.cn,REJECT
 HOST,cpro.baidustatic.com,REJECT
 HOST,crash2.zhihu.com,REJECT
 HOST,crashlyticsreports-pa.googleapis.com,REJECT
@@ -611,6 +615,7 @@ HOST,iadctest.qwapi.com,REJECT
 HOST,iadmoo.apple.com,REJECT
 HOST,ifacelog.iqiyi.com,REJECT
 HOST,im-x.jd.com,REJECT
+HOST,im64.jpush.cn,REJECT
 HOST,image.hpplay.cn,REJECT
 HOST,images.outbrainimg.com,REJECT
 HOST,imdns.hpplay.cn,REJECT
@@ -631,8 +636,6 @@ HOST,irc.qubiankeji.com,REJECT
 HOST,ixav-cse.avlyun.com,REJECT
 HOST,iyfbodn.com,REJECT
 HOST,janapi.jd.com,REJECT
-HOST,jiguang.cn,REJECT
-HOST,jpush.cn,REJECT
 HOST,jpush.html5.qq.com,REJECT
 HOST,jpush.io,REJECT
 HOST,jswebcollects.kugou.com,REJECT
@@ -785,6 +788,7 @@ HOST,rms-drcn.platform.dbankcloud.cn,REJECT
 HOST,roi.soulapp.cn,REJECT
 HOST,rps.hpplay.cn,REJECT
 HOST,rtb.adxsenmeng.com,REJECT
+HOST,s.jpush.cn,REJECT
 HOST,s1.cdn-sg.advlion.com,REJECT
 HOST,saad.ms.zhangyue.net,REJECT
 HOST,saas.hpplay.cn,REJECT
@@ -834,6 +838,7 @@ HOST,shihuo-new.log.shihuocdn.cn,REJECT
 HOST,shihuo.log.shihuocdn.cn,REJECT
 HOST,shouji.sogou.com,REJECT
 HOST,sigmob.com,REJECT
+HOST,sis-ipv6.jpush.cn,REJECT
 HOST,skdisplay.jd.com,REJECT
 HOST,sl.hpplay.cn,REJECT
 HOST,slb-p2p.vcloud.ks-live.com,REJECT
@@ -842,6 +847,8 @@ HOST,smartad.10010.com,REJECT
 HOST,smetrics.samsung.com,REJECT
 HOST,sngmta.qq.com,REJECT
 HOST,ssapi.anythinktech.com,REJECT
+HOST,ssp-sdk-api.jiguang.cn,REJECT
+HOST,ssp-sdk-status.jiguang.cn,REJECT
 HOST,ssp.cloooud.com,REJECT
 HOST,staging-notify.sec.miui.com,REJECT
 HOST,stat.dongqiudi.com,REJECT
@@ -849,6 +856,8 @@ HOST,stat.y.qq.com,REJECT
 HOST,static-s.iqiyi.com,REJECT
 HOST,statichf.shihuocdn.cn,REJECT
 HOST,statics.woozooo.com,REJECT
+HOST,stats-ipv6.jpush.cn,REJECT
+HOST,stats.jpush.cn,REJECT
 HOST,stats.wp.com,REJECT
 HOST,statsigapi.net,REJECT
 HOST,stg-data.ads.heytapmobi.com,REJECT
@@ -888,6 +897,7 @@ HOST,tracker.gitee.com,REJECT
 HOST,tracking-adnet.vivo.com.cn,REJECT
 HOST,tracking.miui.com,REJECT
 HOST,tracking.rus.miui.com,REJECT
+HOST,tsis.jpush.cn,REJECT
 HOST,tstatic.66mobi.com,REJECT
 HOST,tuiguang.meitu.com,REJECT
 HOST,tvapp.hpplay.cn,REJECT
@@ -916,6 +926,7 @@ HOST,update.avlyun.sec.miui.com,REJECT
 HOST,update.lejiao.tv,REJECT
 HOST,upgrade-update.hismarttv.com,REJECT
 HOST,uranus.jd.com,REJECT
+HOST,user.jpush.cn,REJECT
 HOST,utoken.umeng.com,REJECT
 HOST,v.110route.cn,REJECT
 HOST,v2-api-channel-launcher.hismarttv.com,REJECT
