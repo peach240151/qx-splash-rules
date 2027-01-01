@@ -7,15 +7,15 @@
 #   - DivineEngine 神机规则  Advertising.list  (经 HengLiu2282/DivineEngine 镜像)
 #   - zqzess/rule_for_quantumultX  FanQieNovel.snippet  番茄小说去广告
 #   - TG-Twilight/AWAvenue-Ads-Rule  AWAvenue-Ads-Rule-QuantumultX.list  完整版（广告+隐私埋点+不受欢迎）
-# UPDATED: 2026-12-31 (auto-sync)
+# UPDATED: 2027-01-01 (auto-sync)
 # POLICY: REJECT
 # HOST : 959
-# HOST-SUFFIX : 705
+# HOST-SUFFIX : 706
 # HOST-KEYWORD : 34
 # IP-CIDR : 60
 # IP6-CIDR : 4
 # USER-AGENT : 1
-# TOTAL: 1763
+# TOTAL: 1764
 # DESC: 综合去广告规则：开屏广告 SDK + 墨鱼补充 + 阻断 HTTPDNS + 神机通用 + 番茄小说 + AWAvenue(完整版)。仅需分流规则，无需 MITM。
 
 # ---------- HOST ----------
@@ -1097,6 +1097,7 @@ HOST-SUFFIX,googlesyndication-cn.com,REJECT
 HOST-SUFFIX,googlesyndication.com,REJECT
 HOST-SUFFIX,googletagservices.com,REJECT
 HOST-SUFFIX,gtm.trycanadashrm.com,REJECT
+HOST-SUFFIX,gxchlpsgdtcbd.online,REJECT
 HOST-SUFFIX,h-adashx.ut.alibaba.com,REJECT
 HOST-SUFFIX,h-adashx.ut.amap.com,REJECT
 HOST-SUFFIX,h-adashx.ut.ele.me,REJECT
